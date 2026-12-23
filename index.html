@@ -1038,7 +1038,7 @@ function DECO() {
   return `<svg class="deco" viewBox="0 0 794 1123" preserveAspectRatio="none"><polygon points="660,0 794,0 794,72" fill="#F08A4B"/>
     <polygon points="0,1028 0,1123 166,1123" fill="#ED7D31"/><polygon points="660,1123 794,1043 794,1123" fill="#FBD5B5"/><polygon points="735,1123 794,1085 794,1123" fill="#FDE9D9"/><polygon points="760,1062 794,1040 794,1098" fill="#F08A4B"/></svg>`;
 }
-const PAGE = (inner, opts = {}) => `<section class="np${opts.cls ? ' ' + opts.cls : ''}">${opts.nodeco ? '' : DECO()}<div class="body">${inner}</div>${opts.nonum ? '' : `<div class="pno">${++PGNO}</div>`}</section>`;
+let PAGE = (inner, opts = {}) => `<section class="np${opts.cls ? ' ' + opts.cls : ''}">${opts.nodeco ? '' : DECO()}<div class="body">${inner}</div>${opts.nonum ? '' : `<div class="pno">${++PGNO}</div>`}</section>`;
 
 /* ---------- small drawings ---------- */
 function FACE(kind, on) {
@@ -3784,6 +3784,61 @@ h3.sech{margin:18px 0 6px;font-size:15px}
 table.cotab{table-layout:fixed;width:100%}
 table.cotab td,table.cotab th{white-space:normal !important;overflow-wrap:anywhere;vertical-align:top}
 .picksub{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748B;margin:12px 0 6px}
+.r6goal{border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;margin:10px 0;background:#FCFCFD}
+.r6comp{margin:8px 0 0 30px;padding:8px 10px;border-left:3px solid #C7D2FE;background:#fff;border-radius:0 8px 8px 0}
+.r6row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.r6row .r6t{flex:1;min-width:240px;line-height:1.4}
+.r6btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.r6code{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:6px;white-space:nowrap}
+.r6code.g,.r6chip.g{background:#DCFCE7;color:#166534}.r6code.c,.r6chip.c{background:#E0E7FF;color:#3730A3}.r6code.l,.r6chip.l{background:#FEF3C7;color:#92400E}
+.r6chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;background:#F1F5F9;margin:1px 0}
+ul.r6los{margin:6px 0 0 0;padding-left:20px;font-size:13px}ul.r6los li{margin:3px 0}
+.r6inl{flex:1;min-width:300px}.r6inl textarea{width:100%}
+.r6rub{margin-top:6px}
+.r6form .r6step{border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;margin:10px 0}
+.r6step.off,.t6step.off{opacity:.45}
+.r6ck{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.r6ck label{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:1.4}
+.t6step{display:flex;gap:12px;border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.t6step.done{border-color:#86EFAC;background:#F7FEF9}
+.t6n{flex:0 0 28px;height:28px;border-radius:50%;background:#1F3A5F;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.t6step.done .t6n{background:#16A34A}
+.t6b{flex:1;min-width:0}
+.t6grp{font-size:11px;font-weight:700;color:#64748B;margin:8px 0 2px;text-transform:uppercase}
+.t6own{margin-top:6px}.t6own textarea{width:100%;margin-top:4px}
+.t6sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.t6card{border:1px solid #E5E7EB;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px;cursor:pointer;font-size:13px}
+.t6card input{align-self:flex-start}.t6card span{color:#475569}.t6card em{font-size:11px;color:#3730A3;font-style:normal;font-weight:600}
+.t6card.on{border-color:#2563EB;background:#EFF6FF}
+.t6hpc{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.t6hpc.big{font-weight:700;background:#F0FDF4;border:1px solid #86EFAC;border-radius:8px;padding:6px 10px}
+.t6head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.t6links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;font-size:13px}
+.t6links b{display:block;font-size:12px;color:#475569;margin-bottom:4px}
+.t6edit{border-top:1px dashed #CBD5E1;margin-top:8px;padding-top:8px}
+tr.sel td{background:#F8FAFF}
+.pickm{display:flex;gap:10px;align-items:flex-start;border:1px solid #E5E7EB;border-radius:10px;padding:10px;margin:6px 0;cursor:pointer;font-size:13px}
+.pickm.on{border-color:#86EFAC;background:#F7FEF9}
+#rDoc .v{white-space:pre-line}
+[data-tip]{position:relative;cursor:help}
+.pkbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:0 0 12px}
+.pkchip{border:1px solid #E5E7EB;background:#fff;border-radius:10px;padding:8px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:13px;max-width:260px}
+.pkchip span{font-size:11px;color:#64748B}.pkchip.on{border-color:#2563EB;background:#EFF6FF}
+select.warn{border-color:#F59E0B;background:#FFFBEB}
+.pfwrap .pftop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.pfchips{display:flex;gap:6px}.pfchip{border:1px solid #E5E7EB;background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pfchip span{background:#F1F5F9;border-radius:10px;padding:0 7px;font-size:11px;font-weight:700}.pfchip.on{background:#1F3A5F;color:#fff;border-color:#1F3A5F}.pfchip.on span{background:rgba(255,255,255,.2);color:#fff}
+.pfsel{display:flex;gap:8px;flex-wrap:wrap}
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+.pfcard{border:1px solid #E5E7EB;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;background:#fff}
+.pfcard.open{border-left:4px solid #F59E0B}.pfcard.done{border-left:4px solid #16A34A;opacity:.85}
+.pfav{flex:0 0 42px;height:42px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}.pfav img{width:100%;height:100%;object-fit:cover}
+.pfb{flex:1;min-width:0}.pfa{font-size:13px;margin-top:2px}.pfa span{display:block;font-size:11px;color:#64748B}
+.pfr{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.a7box{margin-top:10px;border:1px dashed #CBD5E1;border-radius:10px;padding:8px 12px;background:#FCFCFD}.a7box summary{cursor:pointer}
+.photo.fam{width:200px;height:130px}.photo.fam img{width:100%;height:100%;object-fit:cover}
+#tipbox{position:fixed;z-index:9999;background:#111827;color:#F9FAFB;padding:9px 11px;border-radius:8px;max-width:380px;white-space:pre-line;font-size:12px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+#tipbox b{display:block;margin-bottom:2px}
 </style>
 <script>
 /* =====================================================================
@@ -4870,6 +4925,792 @@ table.cotab td,table.cotab th{white-space:normal !important;overflow-wrap:anywhe
     s.value = P().key; s.dataset.grouped = '1'; };
   const _r = render; render = function () { _r(); const s = $('#asSel'); if (s && !s.dataset.grouped) _syncSel(); else if (s && SESSION) s.value = P().key; };
   document.addEventListener('click', (e) => { if (e.target.closest('#bLogin') || e.target.closest('#bOut')) { const s = $('#asSel'); if (s) delete s.dataset.grouped; } }, true);
+})();
+
+/* =====================================================================
+   ext6 · (1) Curriculum repository as a hierarchy:
+              curricular goal → competencies → learning outcomes, and activities that
+              link to one or more goals, competencies and learning outcomes.
+          (2) Subject teachers set up an activity top-down: goal(s) → competencies → outcomes → activity,
+              and decide which of their activities print in the HPC.
+          (3) Class teachers choose which approved moments print in the HPC (Year Story shows all approved).
+          (4) Class teachers check and approve their class roster; the school admin fixes reported problems.
+   ===================================================================== */
+(function () {
+  const GRADES = ['BV1', 'BV2', 'BV3', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+  const gName = (g) => (/^BV/.test(g) ? 'Balvatika ' + g.slice(2) : 'Grade ' + g);
+  const stageOfGrade = (g) => (/^BV|^[12]$/.test(String(g)) ? 'foundational' : +g <= 5 ? 'preparatory' : +g <= 8 ? 'middle' : 'secondary');
+  const subjectsFor = (st) => (st === 'foundational' ? F_DNAMES : st === 'preparatory' ? P_SUBJ : STAGES[st].subjects);
+  const blankRub = () => Object.fromEntries(ABIL.map((ab) => [ab, { B: '', P: '', A: '' }]));
+  const rubN = (r) => ABIL.reduce((t, ab) => t + ['B', 'P', 'A'].filter((k) => (((r || {})[ab] || {})[k] || '').trim()).length, 0);
+  const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim().replace(/[.;:]+$/, '').toLowerCase();
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const uniq = (a) => [...new Set(a)];
+  const actTitle = (t) => { const s = String(t || ''); const i = s.indexOf(':'); return (i > 0 && i < 70 ? s.slice(0, i) : s.slice(0, 60)).trim(); };
+  const actDesc = (t) => { const s = String(t || ''); const i = s.indexOf(':'); return (i > 0 && i < 70 ? s.slice(i + 1) : s).trim(); };
+  const tog = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : arr.concat(v));
+
+  /* ---------------- the repository model ---------------- */
+  const R = (DB.R6 = { goals: [], comps: [], los: [], acts: [] });
+  const goalById = (id) => R.goals.find((x) => x.id === id), compById = (id) => R.comps.find((x) => x.id === id), loById = (id) => R.los.find((x) => x.id === id), ractById = (id) => R.acts.find((x) => x.id === id);
+  const goalsOf = (g, sub) => R.goals.filter((x) => x.grade === g && x.subject === sub).sort((a, b) => a.n - b.n);
+  const compsOf = (gid) => R.comps.filter((x) => x.goal === gid).sort((a, b) => a.n - b.n);
+  const losOf = (cid) => R.los.filter((x) => x.comp === cid).sort((a, b) => a.n - b.n);
+  const actsOf = (g, sub) => R.acts.filter((x) => x.grade === g && x.subject === sub);
+  const gCode = (x) => `CG-${x.n}`, cCode = (x) => `C-${goalById(x.goal).n}.${x.n}`, lCode = (x) => { const c = compById(x.comp); return `LO-${goalById(c.goal).n}.${c.n}.${x.n}`; };
+  const strip = (t, re) => String(t || '').replace(re, '').trim();
+  function addGoal(grade, subject, text) {
+    const m = /^CG\s*-?\s*(\d+)/i.exec(String(text).trim()), L = goalsOf(grade, subject);
+    const clean = strip(text, /^CG\s*-?\s*\d+\s*[–:.\-]?\s*/i);
+    const ex = L.find((x) => norm(x.text) === norm(clean)); if (ex) return ex;
+    let n = m ? +m[1] : 1; if (!m || L.some((x) => x.n === n)) { n = 1; while (L.some((x) => x.n === n)) n++; }
+    const g = { id: 'g' + uid(), grade, subject, n, text: clean }; R.goals.push(g); return g;
+  }
+  function addComp(goal, text, rub) {
+    const L = compsOf(goal.id), clean = strip(text, /^C\s*-?\s*\d+(\.\d+)?\s*[–:.\-]?\s*/i);
+    const ex = L.find((x) => norm(x.text) === norm(clean)); if (ex) { if (rub && rubN(rub) > rubN(ex.rub)) ex.rub = clone(rub); return ex; }
+    const m = /^C\s*-?\s*\d+\.(\d+)/i.exec(String(text).trim()); let n = m ? +m[1] : 0; if (!n || L.some((x) => x.n === n)) n = (L.length ? Math.max(...L.map((x) => x.n)) : 0) + 1;
+    const c = { id: 'c' + uid(), goal: goal.id, n, text: clean, rub: rub ? clone(rub) : blankRub() }; R.comps.push(c); return c;
+  }
+  function addLo(comp, text) {
+    const L = losOf(comp.id), ex = L.find((x) => norm(x.text) === norm(text)); if (ex) return ex;
+    const l = { id: 'l' + uid(), comp: comp.id, n: (L.length ? Math.max(...L.map((x) => x.n)) : 0) + 1, text: String(text).trim() }; R.los.push(l); return l;
+  }
+  function addAct(o) {
+    const ex = R.acts.find((x) => x.grade === o.grade && x.subject === o.subject && norm(x.title) === norm(o.title));
+    if (ex) { ex.goals = uniq(ex.goals.concat(o.goals)); ex.comps = uniq(ex.comps.concat(o.comps)); ex.los = uniq(ex.los.concat(o.los)); return ex; }
+    const a = Object.assign({ id: 'a' + uid(), desc: '', goals: [], comps: [], los: [], rub: blankRub(), src: 'EduBrisk team', updated: TODAY }, o); R.acts.push(a); return a;
+  }
+  /* bring the flat repository (one row per competency) into the hierarchy */
+  const map = {};
+  DB.repo.forEach((it) => {
+    const gt = String(it.cg || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    const gs = (gt.length ? gt : ['Curricular goal to be added']).map((t) => addGoal(it.grade, it.subject, t));
+    const parts = String(it.comp || 'Competency to be added').split(/\s+(?=C-\d+\.\d+\s)/).map((x) => x.replace(/\s*[-–]\s*/, ' ').trim());
+    const cps = parts.map((x) => addComp(gs[0], x, it.rub)), cp = cps[0];
+    const ls = String(it.lo || '').split(/\n+/).map((x) => x.trim()).filter(Boolean).map((t) => addLo(cp, t));
+    (it.acts || []).forEach((t, i) => { const a = addAct({ grade: it.grade, subject: it.subject, title: actTitle(t), desc: actDesc(t), goals: gs.map((g) => g.id), comps: cps.map((x) => x.id), los: ls.map((l) => l.id), rub: clone(it.rub), src: it.src, updated: it.updated }); if (!i) map[it.id] = a.id; });
+  });
+  /* a fuller demo hierarchy for a few grades: more competencies and outcomes under each goal */
+  const enrich = (g, sub, goalRe, compText, los, rub) => { const go = R.goals.find((x) => x.grade === g && x.subject === sub && goalRe.test(x.text)); if (!go) return; const cp = compText ? addComp(go, compText, rub) : null; return cp; };
+  const moreLo = (g, sub, compRe, los) => { const cp = R.comps.find((c) => { const go = goalById(c.goal); return go.grade === g && go.subject === sub && compRe.test(c.text); }); if (cp) los.forEach((t) => addLo(cp, t)); return cp; };
+  const R9 = (k) => ({ Awareness: { B: `Recalls ${k} with support`, P: `Explains ${k} correctly`, A: `Applies ${k} to new situations` }, Sensitivity: { B: 'Works alongside peers when reminded', P: 'Listens to and respects others’ ideas', A: 'Helps peers and links the idea to people around them' }, Creativity: { B: 'Follows the given example', P: 'Adds own ideas to the task', A: 'Designs an original approach or product' } });
+  [['10', 'Mathematics Education', /algebra/i, 'Solves pairs of linear equations graphically and algebraically', ['Represents two conditions in a situation as linear equations', 'Finds the solution from a graph and checks it algebraically'], 'linear equations'],
+    ['10', 'Mathematics Education', /mensuration/i, 'Calculates surface areas and volumes of combined solids', ['Finds the volume of a tank made of a cylinder and a hemisphere', 'Estimates the material needed for a container and compares costs'], 'surface area and volume'],
+    ['10', 'Mathematics Education', /statistics/i, 'Finds the probability of simple events', ['Calculates probabilities from dice and coin experiments and compares them with theory'], 'probability'],
+    ['7', 'Science Education', /matter/i, 'Separates mixtures using filtration, evaporation and decantation', ['Chooses a method to separate a given mixture and explains why', 'Records observations of each separation in a table'], 'separating mixtures'],
+    ['7', 'Science Education', /energy/i, 'Explains how electric circuits work and builds simple circuits', ['Builds a circuit with a switch and explains open and closed circuits'], 'electric circuits'],
+    ['4', 'Mathematics Education', /numbers/i, 'Multiplies and divides two-digit numbers in daily-life problems', ['Solves word problems on sharing and grouping', 'Explains the steps of multiplication using arrays'], 'multiplication and division']]
+    .forEach(([g, sub, re, t, los, k]) => { const cp = enrich(g, sub, re, t, los, R9(k)); if (cp) los.forEach((x) => addLo(cp, x)); });
+  moreLo('10', 'Mathematics Education', /quadratic/i, ['Forms a quadratic equation from a word problem and checks both roots make sense']);
+  moreLo('10', 'Mathematics Education', /areas and perimeters/i, ['Estimates the cost of fencing and soil from the plan’s perimeter and area']);
+  moreLo('10', 'Mathematics Education', /mean, median/i, ['Draws and reads a cumulative frequency graph']);
+  moreLo('10', 'Mathematics Education', /^Estimates and compares costs/i, ['Compares the cost of two designs and recommends one with reasons']);
+  moreLo('7', 'Science Education', /physical and chemical/i, ['Gives three everyday examples of each kind of change']);
+  moreLo('7', 'Science Education', /heat transfer/i, ['Predicts which material keeps a drink hot longest and tests it']);
+  moreLo('4', 'Mathematics Education', /four-digit|10,000/i, ['Rounds four-digit numbers to the nearest hundred']);
+  /* activities that serve more than one goal or competency (demo) */
+  const findC = (g, sub, re) => R.comps.find((c) => { const go = goalById(c.goal); return go.grade === g && go.subject === sub && re.test(c.text); });
+  const multi = (g, sub, title, desc, res, rub) => { const cs = res.map((re) => findC(g, sub, re)).filter(Boolean); if (cs.length < 2) return;
+    addAct({ grade: g, subject: sub, title, desc, comps: cs.map((c) => c.id), goals: uniq(cs.map((c) => c.goal)), los: cs.flatMap((c) => losOf(c.id).map((l) => l.id)), rub: rub || clone(cs[0].rub), src: 'Demo content', updated: '2026-12-01' }); };
+  multi('7', 'Science Education', 'Cooking lab: what changes when we cook?', 'Groups cook a simple snack, record which changes are physical or chemical, and how heat moved from the stove to the food.', [/physical and chemical/i, /heat transfer/i]);
+  multi('10', 'Mathematics Education', 'Design a school water tank', 'Groups design a tank of a given capacity from a cylinder and a hemisphere, cost the material and compare two designs.', [/combined solids/i, /areas and perimeters/i]);
+  multi('4', 'Mathematics Education', 'Class market day', 'Children price items in four-digit rupees, compare prices and make bills that add and subtract amounts.', [/four-digit|10,000/i, /adds and subtracts/i]);
+  multi('10', 'Mathematics Education', 'Our class in numbers and graphs', 'Groups collect travel-time data, find the averages and model how the time grows with distance.', [/mean, median/i, /quadratic/i]);
+  DB.classes.forEach((c) => c.acts.forEach((a) => {
+    const x = map[a.repoId] && ractById(map[a.repoId]); if (!x) return;
+    a.ractId = x.id; a.goalIds = x.goals.slice(); a.compIds = x.comps.slice(); a.loIds = x.los.slice(); a.cgOwn = a.compOwn = a.loOwn = ''; a.inHpc = a.inHpc !== false;
+  }));
+  DB.repo = [];
+  const usedBy = (id) => DB.classes.reduce((t, c) => t + c.acts.filter((a) => a.ractId === id).length, 0);
+
+  /* ---------------- text that prints on the HPC for an activity ---------------- */
+  const lines = (ids, by, code) => ids.map(by).filter(Boolean).map((x) => `${code(x)} ${x.text}`);
+  function syncText(c, a) {
+    const own = (t) => String(t || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    a.cg = lines(a.goalIds || [], goalById, gCode).concat(own(a.cgOwn)).join('\n') || a.cg || '';
+    a.comp = lines(a.compIds || [], compById, cCode).concat(own(a.compOwn)).join('\n') || a.comp || '';
+    a.lo = lines(a.loIds || [], loById, lCode).concat(own(a.loOwn)).join('\n') || a.lo || '';
+    if (c.stage === 'foundational') a.cgs = uniq((a.goalIds || []).map(goalById).filter(Boolean).map((g) => 'CG' + g.n).concat((String(a.cgOwn).match(/CG-?\s?\d+/gi) || []).map((x) => 'CG' + x.replace(/\D/g, ''))));
+  }
+
+  DB.classes.forEach((c) => c.acts.forEach((a) => { if (a.ractId) syncText(c, a); }));
+
+  /* =====================================================================
+     Backend · Curriculum repository
+     ===================================================================== */
+  VIEW.r6 = VIEW.r6 || { g: '10', sub: 'Mathematics Education' };
+  const beUser = () => DB.beUsers.find((u) => u.id === VIEW.beUser) || DB.beUsers[0];
+  const hod = () => !!beUser().hod;
+  const opts = (L, v, lab) => L.map((x) => `<option value="${esc(x)}" ${String(x) === String(v) ? 'selected' : ''}>${esc(lab ? lab(x) : x)}</option>`).join('');
+  const rubEd = (rub, attr) => `<table class="tbl rubed"><tr><th>Ability</th><th>Beginner</th><th>Proficient</th><th>Advanced</th></tr>${ABIL.map((ab) => `<tr><td><b>${ab}</b></td>${['B', 'P', 'A'].map((k) => `<td><textarea ${attr}="${ab}.${k}" rows="2">${esc(((rub || {})[ab] || {})[k] || '')}</textarea></td>`).join('')}</tr>`).join('')}</table>`;
+  const chip = (t, cls = '', tip = '') => `<span class="r6chip ${cls}"${tip ? ` data-tip="${esc(tip)}"` : ''}>${esc(t)}</span>`;
+  const tipG = (go) => `${gCode(go)} · Curricular goal\n${go.text}`, tipC = (cp) => `${cCode(cp)} · Competency\n${cp.text}${losOf(cp.id).length ? '\n\nLearning outcomes:\n' + losOf(cp.id).map((l) => '• ' + l.text).join('\n') : ''}`, tipL = (l) => `${lCode(l)} · Learning outcome\n${l.text}`;
+  window.r6tips = { goalById, compById, loById, tipG, tipC, tipL, gCode, cCode, lCode };
+  const inlineEd = (kind, id, val, ph) => `<div class="r6inl"><textarea rows="2" id="r6txt" placeholder="${ph}">${esc(val || '')}</textarea><div class="acts"><button class="btn pri sm" data-r6save="${kind}|${id}">Save</button><button class="btn sm" data-r6cancel="1">Cancel</button></div></div>`;
+  const ED = () => VIEW.r6ed || {};
+  function treeHtml(g, sub) {
+    const G = goalsOf(g, sub), e = ED();
+    return `<div class="panel"><h3>1 · Curricular goals → competencies → learning outcomes</h3><p class="h">Add a curricular goal first; competencies are added under a goal, and learning outcomes under a competency. Codes are given automatically.</p>
+      ${G.map((go) => `<div class="r6goal"><div class="r6row"><span class="r6code g">${gCode(go)}</span>${e.kind === 'goal' && e.id === go.id ? inlineEd('goal', go.id, go.text, 'Curricular goal') : `<b class="r6t">${esc(go.text)}</b>
+          <span class="r6btns"><button class="btn sm" data-r6edit="goal|${go.id}">Edit</button><button class="btn sm" data-r6edit="comp|new|${go.id}">+ Competency</button>${hod() ? `<button class="btn sm danger" data-r6del="goal|${go.id}">Delete</button>` : ''}</span>`}</div>
+        ${compsOf(go.id).map((cp) => `<div class="r6comp"><div class="r6row"><span class="r6code c" data-tip="${esc(tipC(cp))}">${cCode(cp)}</span>${e.kind === 'comp' && e.id === cp.id ? inlineEd('comp', cp.id, cp.text, 'Competency') : `<span class="r6t">${esc(cp.text)}</span>
+            <span class="r6btns"><span class="note">${R.acts.filter((a) => a.comps.includes(cp.id)).length} activit${R.acts.filter((a) => a.comps.includes(cp.id)).length === 1 ? 'y' : 'ies'} · rubric ${rubN(cp.rub)}/9</span><button class="btn sm" data-r6edit="comp|${cp.id}">Edit</button><button class="btn sm" data-r6edit="lo|new|${cp.id}">+ Learning outcome</button>${hod() ? `<button class="btn sm danger" data-r6del="comp|${cp.id}">Delete</button>` : ''}</span>`}</div>
+          ${e.kind === 'comp' && e.id === cp.id ? `<div class="r6rub"><div class="sub">Default rubric for this competency (activities start from it)</div>${rubEd(e.rub, 'data-r6erub')}</div>` : ''}
+          <ul class="r6los">${losOf(cp.id).map((l) => `<li><span class="r6code l">${lCode(l)}</span>${e.kind === 'lo' && e.id === l.id ? inlineEd('lo', l.id, l.text, 'Learning outcome') : `${esc(l.text)} <button class="lnk sm" data-r6edit="lo|${l.id}">edit</button>${hod() ? ` <button class="lnk sm danger" data-r6del="lo|${l.id}">delete</button>` : ''}`}</li>`).join('')}
+            ${!losOf(cp.id).length ? '<li class="note">No learning outcome yet</li>' : ''}${e.kind === 'lo' && e.id === 'new' && e.parent === cp.id ? `<li>${inlineEd('lo', 'new', '', 'New learning outcome')}</li>` : ''}</ul></div>`).join('')}
+        ${e.kind === 'comp' && e.id === 'new' && e.parent === go.id ? `<div class="r6comp">${inlineEd('comp', 'new', '', 'New competency under ' + gCode(go))}</div>` : ''}
+        ${!compsOf(go.id).length ? '<p class="note" style="margin:6px 0 0 34px">No competency yet: add one under this goal.</p>' : ''}</div>`).join('') || '<p class="note">No curricular goals yet for this subject.</p>'}
+      ${e.kind === 'goal' && e.id === 'new' ? inlineEd('goal', 'new', '', 'New curricular goal') : `<div class="acts"><button class="btn" data-r6edit="goal|new">+ Add a curricular goal</button></div>`}</div>`;
+  }
+  function actForm(g, sub) {
+    const D = VIEW.r6a, G = goalsOf(g, sub);
+    const cps = G.filter((go) => D.goals.includes(go.id)).flatMap((go) => compsOf(go.id).map((cp) => [go, cp]));
+    const lsx = cps.filter(([, cp]) => D.comps.includes(cp.id)).flatMap(([, cp]) => losOf(cp.id).map((l) => [cp, l]));
+    return `<div class="panel r6form"><h3>${D.id === 'new' ? 'Add an activity' : 'Edit activity'} · ${gName(g)} · ${esc(short(sub))}</h3>
+      <div class="r6step"><b>Step 1 · Curricular goal(s)</b> <span class="note">tick one or more</span><div class="r6ck">${G.map((go) => `<label><input type="checkbox" data-r6ag="${go.id}" ${D.goals.includes(go.id) ? 'checked' : ''}><span class="r6code g">${gCode(go)}</span> ${esc(go.text)}</label>`).join('') || '<span class="note">Add a curricular goal above first.</span>'}</div></div>
+      <div class="r6step ${D.goals.length ? '' : 'off'}"><b>Step 2 · Competencies</b> <span class="note">only those under the ticked goals</span><div class="r6ck">${cps.map(([go, cp]) => `<label><input type="checkbox" data-r6ac="${cp.id}" ${D.comps.includes(cp.id) ? 'checked' : ''}><span class="r6code c" data-tip="${esc(tipC(cp))}">${cCode(cp)}</span> ${esc(cp.text)}</label>`).join('') || '<span class="note">Tick a curricular goal first.</span>'}</div></div>
+      <div class="r6step ${D.comps.length ? '' : 'off'}"><b>Step 3 · Learning outcomes</b> <span class="note">only those under the ticked competencies</span><div class="r6ck">${lsx.map(([, l]) => `<label><input type="checkbox" data-r6al="${l.id}" ${D.los.includes(l.id) ? 'checked' : ''}><span class="r6code l">${lCode(l)}</span> ${esc(l.text)}</label>`).join('') || '<span class="note">Tick a competency first.</span>'}</div></div>
+      <div class="r6step ${D.comps.length ? '' : 'off'}"><b>Step 4 · The activity</b><div class="g g2" style="margin-top:6px"><div class="fld"><label class="l">Title *</label><input type="text" data-r6af="title" value="${esc(D.title)}"></div><div class="fld"><label class="l">What children do</label><textarea data-r6af="desc" rows="2">${esc(D.desc)}</textarea></div></div>
+        <div class="sub">Rubric ${D.comps.length ? `<button class="lnk sm" data-r6arubc="1">use the first competency’s rubric</button>` : ''}</div>${rubEd(D.rub, 'data-r6arub')}</div>
+      <div class="acts"><button class="btn pri" data-r6asave="1">Save activity</button><button class="btn" data-r6acancel="1">Cancel</button><span class="note">Saved activities appear for subject teachers of this grade and subject when they tick a matching competency.</span></div></div>`;
+  }
+  function actsHtml(g, sub) {
+    const A = actsOf(g, sub), codes = (ids, by, code) => ids.map(by).filter(Boolean);
+    return `<div class="panel"><h3>2 · Activities</h3><p class="h">Each activity links to one or more curricular goals, competencies and learning outcomes from the list above.</p>
+      ${A.length ? `<table class="tbl rptbl"><tr><th>Activity</th><th>Goals</th><th>Competencies</th><th>Learning outcomes</th><th>Rubric</th><th>Used in</th><th></th></tr>${A.map((a) => { const bad = !a.comps.length;
+        return `<tr class="${bad ? 'warn' : ''}"><td class="rpc"><b>${esc(a.title)}</b><div class="note">${esc(a.desc)}</div></td><td>${codes(a.goals, goalById).map((x) => chip(gCode(x), 'g', tipG(x))).join(' ')}</td><td>${codes(a.comps, compById).map((x) => chip(cCode(x), 'c', tipC(x))).join(' ') || '<span class="pill w">needs links</span>'}</td><td>${codes(a.los, loById).map((x) => chip(lCode(x), 'l', tipL(x))).join(' ') || '<span class="note">–</span>'}</td>
+          <td>${rubN(a.rub) === 9 ? '<span class="pill g">3 × 3 ✓</span>' : `<span class="pill o">${rubN(a.rub)}/9</span>`}</td><td>${usedBy(a.id) || '<span class="note">–</span>'}</td><td style="white-space:nowrap"><button class="btn sm" data-r6aedit="${a.id}">Edit</button>${hod() ? ` <button class="btn sm danger" data-r6del="act|${a.id}">Delete</button>` : ''}<div class="note">${esc(a.src)} · ${fmtD(a.updated)}</div></td></tr>`; }).join('')}</table>` : '<p class="note">No activities yet.</p>'}
+      ${VIEW.r6a ? actForm(g, sub) : `<div class="acts"><button class="btn pri" data-r6anew="1" ${goalsOf(g, sub).length ? '' : 'disabled'}>+ Add an activity</button>${goalsOf(g, sub).length ? '' : '<span class="note">Add a curricular goal and a competency first.</span>'}</div>`}</div>`;
+  }
+  PAGES['eb-repo'] = () => {
+    const F = VIEW.r6, st = stageOfGrade(F.g), subs = subjectsFor(st); if (!subs.includes(F.sub)) F.sub = subs.find((x) => goalsOf(F.g, x).length) || subs[0];
+    const u = beUser(), needs = R.comps.filter((c) => !losOf(c.id).length || !R.acts.some((a) => a.comps.includes(c.id))).length + R.acts.filter((a) => !a.comps.length).length;
+    return head('HPC · Curriculum repository', 'Kept by the EduBrisk team for all schools. Built top-down: curricular goal → competencies → learning outcomes. Activities link to one or more of them and carry a Beginner / Proficient / Advanced rubric. Subject teachers pick from it when they set up an HPC activity.') +
+      `<div class="fbar" style="align-items:center"><label class="fsel"><span>Signed in as (demo switch)</span><select data-beuser="1">${DB.beUsers.map((x) => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)} · ${esc(x.role)}</option>`).join('')}</select></label><span class="note">${u.hod ? 'As HOD you can delete goals, competencies, outcomes and activities.' : 'You can add and edit. Only the HOD can delete.'}</span></div>
+      <div class="tiles">${tile(R.goals.length, 'Curricular goals')}${tile(R.comps.length, 'Competencies')}${tile(R.los.length, 'Learning outcomes')}${tile(R.acts.length, 'Activities')}${tile(needs, 'Need details', needs ? 'o' : 'g')}</div>
+      <div class="panel"><h3>Add content by Excel</h3><p class="note">One workbook per grade. One sheet per subject in the layout of your Grade 5 sample: S No · Curricular Goals · Competency · Learning Outcome (one per line) · Activities (one per line) · Rubric rows · Beginner · Proficient · Advanced. An optional “Linked activities” sheet adds activities that cover more than one competency, using the S No numbers.</p>
+        <div class="acts"><button class="btn" data-r6dl="${F.g}">⬇ Template for ${gName(F.g)}</button><label class="btn pri">⬆ Upload filled Excel<input type="file" accept=".xlsx,.xls" data-r6up="1" hidden></label></div></div>
+      ${VIEW.r6imp ? importHtml() : ''}
+      <div class="fbar"><label class="fsel"><span>Grade</span><select data-r6f="g">${opts(GRADES, F.g, (g) => `${gName(g)}${R.goals.some((x) => x.grade === g) ? ' ●' : ''}`)}</select></label>
+        <label class="fsel"><span>${st === 'foundational' ? 'Domain' : 'Subject'}</span><select data-r6f="sub">${opts(subs, F.sub, (x) => `${short(x)}${goalsOf(F.g, x).length ? ' ●' : ''}`)}</select></label><span class="sp"></span>
+        <span class="fcount">${goalsOf(F.g, F.sub).length} goals · ${goalsOf(F.g, F.sub).reduce((t, go) => t + compsOf(go.id).length, 0)} competencies · ${actsOf(F.g, F.sub).length} activities</span></div>
+      ${treeHtml(F.g, F.sub)}${actsHtml(F.g, F.sub)}`;
+  };
+
+  /* ---------------- Excel: template and import ---------------- */
+  function template(g) {
+    const st = stageOfGrade(g), wb = XLSX.utils.book_new();
+    const ins = [['HPC curriculum repository · ' + gName(g)], [], ['How to fill'], ['1. One sheet per subject; the sheet name is the subject (Science, Maths, English…).'], ['2. Each competency takes three rows (Awareness, Sensitivity, Creativity). Write the curricular goal, competency, learning outcomes and activities in the first of the three rows. A goal repeated on several competencies is kept once.'],
+      ['3. Learning outcomes and activities: one per line (Alt+Enter). Activities as “Title: what children do”. Each activity links to that row’s goal, competency and outcomes.'], ['4. An activity that covers more than one competency goes on the “Linked activities” sheet: give the subject, the title, and the S No of each competency (e.g. 1, 3).'],
+      ['5. Upload in Backend › Management › HPC · Curriculum repository. You see a check screen before anything is imported.'], [], ['Subjects for this stage'], ...subjectsFor(st).map((x) => [x])];
+    const wi = XLSX.utils.aoa_to_sheet(ins); wi['!cols'] = [{ wch: 120 }]; XLSX.utils.book_append_sheet(wb, wi, 'Instructions');
+    subjectsFor(st).forEach((sb) => {
+      const rows = [['S No', 'Curricular Goals', 'Competency', 'Learning Outcome', 'Activities', 'Rubric', 'Beginner', 'Proficient', 'Advanced']], merges = []; let n = 0;
+      goalsOf(g, sb).forEach((go) => compsOf(go.id).forEach((cp) => { n++; const r0 = rows.length; const A = R.acts.filter((a) => a.comps.length === 1 && a.comps[0] === cp.id);
+        ABIL.forEach((ab, k) => rows.push(k === 0 ? [n, `${gCode(go)} ${go.text}`, `${cCode(cp)} ${cp.text}`, losOf(cp.id).map((l) => l.text).join('\n'), A.map((a) => `${a.title}: ${a.desc}`).join('\n'), ab, ...['B', 'P', 'A'].map((x) => cp.rub[ab][x])] : ['', '', '', '', '', ab, ...['B', 'P', 'A'].map((x) => cp.rub[ab][x])]));
+        for (let c = 0; c < 5; c++) merges.push({ s: { r: r0, c }, e: { r: r0 + 2, c } }); }));
+      for (let i = 0; i < 2; i++) { n++; const r0 = rows.length; ABIL.forEach((ab, k) => rows.push([k === 0 ? n : '', '', '', '', '', ab, '', '', ''])); for (let c = 0; c < 5; c++) merges.push({ s: { r: r0, c }, e: { r: r0 + 2, c } }); }
+      const ws = XLSX.utils.aoa_to_sheet(rows); ws['!merges'] = merges; ws['!cols'] = [{ wch: 6 }, { wch: 34 }, { wch: 40 }, { wch: 40 }, { wch: 40 }, { wch: 12 }, { wch: 28 }, { wch: 28 }, { wch: 28 }];
+      XLSX.utils.book_append_sheet(wb, ws, (SHORT[sb] || sb).replace(/[\\/?*[\]:]/g, '').slice(0, 31));
+    });
+    const la = [['Subject', 'Activity title', 'What children do', 'Competencies (S No on the subject sheet, e.g. 1, 3)', ...ABIL.flatMap((ab) => ['B', 'P', 'A'].map((k) => `${ab} · ${{ B: 'Beginner', P: 'Proficient', A: 'Advanced' }[k]}`))]];
+    subjectsFor(st).forEach((sb) => { const L = goalsOf(g, sb).flatMap((go) => compsOf(go.id)); R.acts.filter((a) => a.grade === g && a.subject === sb && a.comps.length > 1).forEach((a) => la.push([SHORT[sb] || sb, a.title, a.desc, a.comps.map((id) => L.findIndex((x) => x.id === id) + 1).join(', '), ...ABIL.flatMap((ab) => ['B', 'P', 'A'].map((k) => a.rub[ab][k]))])); });
+    const wl = XLSX.utils.aoa_to_sheet(la); wl['!cols'] = [{ wch: 14 }, { wch: 30 }, { wch: 40 }, { wch: 22 }]; XLSX.utils.book_append_sheet(wb, wl, 'Linked activities');
+    XLSX.writeFile(wb, `HPC_Repository_${gName(g).replace(' ', '_')}.xlsx`);
+  }
+  const SUBMAP = { science: (g) => (+g >= 3 && +g <= 5 ? 'The World Around Us' : 'Science Education'), evs: () => 'The World Around Us', maths: () => 'Mathematics Education', mathematics: () => 'Mathematics Education', english: () => 'Language Education (R1)', hindi: () => 'Language Education (R2)', malayalam: () => 'Language Education (R3)', 'social science': () => 'Social Science Education', art: () => 'Art Education', pe: () => 'Physical Education and Well-being' };
+  function mapSub(name, g) { const L = subjectsFor(stageOfGrade(g)), n = String(name || '').trim().toLowerCase(); const ex = L.find((x) => x.toLowerCase() === n || short(x).toLowerCase() === n || (SHORT[x] || '').toLowerCase() === n); if (ex) return ex; const f = SUBMAP[n] || SUBMAP[n.replace(/\s*\(r\d\)/, '')]; const v = f && f(g); return v && L.includes(v) ? v : ''; }
+  function parse(wb, file, g) {
+    const sheets = [], linked = [];
+    wb.SheetNames.forEach((sn) => {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+      if (/linked/i.test(sn)) { rows.slice(1).forEach((r, k) => { if (String(r[1] || '').trim()) linked.push({ row: k + 2, sub: String(r[0]).trim(), title: String(r[1]).trim(), desc: String(r[2] || '').trim(), refs: String(r[3] || '').split(/[,;\s]+/).map((x) => +x).filter(Boolean), rub: Object.fromEntries(ABIL.map((ab, i) => [ab, { B: String(r[4 + i * 3] || ''), P: String(r[5 + i * 3] || ''), A: String(r[6 + i * 3] || '') }])) }); }); return; }
+      const hi = rows.findIndex((r) => String(r[1] || '').toLowerCase().includes('curricular') || String(r[2] || '').toLowerCase().startsWith('competenc')); if (hi < 0) return;
+      const items = []; let cur = null, lastG = '';
+      rows.slice(hi + 1).forEach((r, k) => {
+        const v = Array.from({ length: 9 }, (_, i) => String(r[i] == null ? '' : r[i]).trim()); const [sno, cg, comp, lo, acts, ab, B, P2, A] = v;
+        if (cg) lastG = cg.replace(/\s+/g, ' ');
+        if (comp) { cur = { sno: +sno || items.length + 1, goal: cg ? cg.replace(/\s+/g, ' ') : lastG, comp: comp.replace(/\s+/g, ' '), los: lo.split(/\n+/).map((x) => x.replace(/^\s*(\d+[.)]|[-•*])\s*/, '').trim()).filter(Boolean), acts: acts.split(/\n+/).map((x) => x.replace(/^\s*(\d+[.)]|[-•*])\s*/, '').trim()).filter(Boolean), rub: blankRub(), row: hi + 2 + k }; items.push(cur); }
+        const abN = ABIL.find((x) => x.toLowerCase() === ab.toLowerCase()); if (cur && abN) cur.rub[abN] = { B, P: P2, A };
+      });
+      sheets.push({ sheet: sn, sub: mapSub(sn, g), items });
+    });
+    return { file, grade: g, sheets, linked };
+  }
+  function importHtml() {
+    const I = VIEW.r6imp, subs = subjectsFor(stageOfGrade(I.grade));
+    const ok = I.sheets.filter((s) => s.sub), nC = ok.reduce((t, s) => t + s.items.length, 0);
+    const linkChk = (x) => { const sh = I.sheets.find((s) => s.sub && (s.sub === mapSub(x.sub, I.grade) || s.sheet.toLowerCase() === x.sub.toLowerCase())); if (!sh) return 'Subject sheet not found'; const bad = x.refs.filter((n) => !sh.items.some((it) => it.sno === n)); return !x.refs.length ? 'No competency numbers' : bad.length ? `S No ${bad.join(', ')} not on the ${sh.sheet} sheet` : ''; };
+    return `<div class="panel review"><h3>Check before importing · ${esc(I.file)}</h3><p class="h">${gName(I.grade)}. Goals already in the repository (same wording) are reused; competencies are added under their goal; nothing changes until you import.</p>
+      <div class="fld" style="max-width:220px"><label class="l">Grade for this file</label><select data-r6ig="1">${opts(GRADES, I.grade, gName)}</select></div>
+      ${I.sheets.map((sh, si) => { const goals = uniq(sh.items.map((x) => norm(x.goal))); return `<div class="sub">Sheet “${esc(sh.sheet)}” → <select data-r6map="${si}"><option value="">Skip this sheet</option>${opts(subs, sh.sub, short)}</select> <span class="note">${goals.length} goal${goals.length === 1 ? '' : 's'} · ${sh.items.length} competenc${sh.items.length === 1 ? 'y' : 'ies'} · ${sh.items.reduce((t, x) => t + x.los.length, 0)} outcomes · ${sh.items.reduce((t, x) => t + x.acts.length, 0)} activities</span></div>
+        ${sh.items.length ? `<table class="tbl"><tr><th>S No</th><th>Curricular goal</th><th>Competency</th><th>Outcomes</th><th>Activities</th><th>Rubric</th><th>Check</th></tr>${sh.items.map((it) => { const blank = [!it.goal && 'goal', !it.los.length && 'learning outcome', !it.acts.length && 'activities', rubN(it.rub) < 9 && `rubric ${rubN(it.rub)}/9`].filter(Boolean); const exG = sh.sub && goalsOf(I.grade, sh.sub).some((x) => norm(x.text) === norm(strip(it.goal, /^CG\s*-?\s*\d+\s*[–:.\-]?\s*/i)));
+          return `<tr class="${blank.length ? 'warn' : ''}"><td>${it.sno}</td><td class="rpc">${esc(it.goal.slice(0, 90))}${it.goal.length > 90 ? '…' : ''} ${exG ? '<span class="pill">existing goal</span>' : '<span class="pill g">new goal</span>'}</td><td class="rpc">${esc(it.comp.slice(0, 110))}${it.comp.length > 110 ? '…' : ''}</td><td>${it.los.length}</td><td>${it.acts.length}</td><td>${rubN(it.rub)}/9</td><td>${blank.length ? `<span class="note">Blank: ${blank.join(', ')}</span>` : '✓'}</td></tr>`; }).join('')}</table>` : '<p class="note">No competency rows under the header.</p>'}`; }).join('')}
+      ${I.linked.length ? `<div class="sub">Sheet “Linked activities” · ${I.linked.length} activit${I.linked.length === 1 ? 'y' : 'ies'} covering more than one competency</div><table class="tbl"><tr><th>Row</th><th>Subject</th><th>Activity</th><th>Competencies (S No)</th><th>Check</th></tr>${I.linked.map((x) => { const e = linkChk(x); return `<tr class="${e ? 'warn' : ''}"><td>${x.row}</td><td>${esc(x.sub)}</td><td>${esc(x.title)}</td><td>${x.refs.join(', ')}</td><td>${e ? `<span class="pill w">${esc(e)}</span>` : '✓'}</td></tr>`; }).join('')}</table>` : ''}
+      <div class="acts"><button class="btn pri" data-r6imp="1" ${nC ? '' : 'disabled'}>Import ${nC} competenc${nC === 1 ? 'y' : 'ies'}${I.linked.length ? ` and ${I.linked.filter((x) => !linkChk(x)).length} linked activities` : ''}</button><button class="btn" data-r6icancel="1">Discard</button><span class="note">Rows with problems on the linked sheet are skipped.</span></div></div>`;
+  }
+  function doImport() {
+    const I = VIEW.r6imp; let nc = 0, na = 0;
+    const bySno = {};
+    I.sheets.filter((s) => s.sub).forEach((sh) => { bySno[sh.sheet] = {}; sh.items.forEach((it) => {
+      const go = addGoal(I.grade, sh.sub, it.goal || 'Curricular goal to be added'), cp = addComp(go, it.comp, it.rub), ls = it.los.map((t) => addLo(cp, t)); nc++;
+      bySno[sh.sheet][it.sno] = cp;
+      it.acts.forEach((t) => { addAct({ grade: I.grade, subject: sh.sub, title: actTitle(t), desc: actDesc(t), goals: [go.id], comps: [cp.id], los: ls.map((l) => l.id), rub: clone(it.rub), src: 'Excel · ' + I.file }); na++; });
+    }); });
+    I.linked.forEach((x) => { const sh = I.sheets.find((s) => s.sub && (s.sub === mapSub(x.sub, I.grade) || s.sheet.toLowerCase() === x.sub.toLowerCase())); if (!sh) return; const cps = x.refs.map((n) => bySno[sh.sheet][n]).filter(Boolean); if (!cps.length || cps.length !== x.refs.length) return;
+      addAct({ grade: I.grade, subject: sh.sub, title: x.title, desc: x.desc, goals: uniq(cps.map((c) => c.goal)), comps: cps.map((c) => c.id), los: cps.flatMap((c) => losOf(c.id).map((l) => l.id)), rub: rubN(x.rub) ? x.rub : clone(cps[0].rub), src: 'Excel · ' + I.file }); na++; });
+    VIEW.r6.g = I.grade; const first = I.sheets.find((s) => s.sub); if (first) VIEW.r6.sub = first.sub; VIEW.r6imp = null;
+    toast(`Imported ${nc} competencies and ${na} activities`); render();
+  }
+
+  /* =====================================================================
+     Subject teacher · set up an activity top-down, and choose what goes to the HPC
+     ===================================================================== */
+  const T6 = () => VIEW.t6;
+  function resetT6(c, sub) { VIEW.t6 = { cid: c.id, sub, strand: '', goals: [], comps: [], los: [], ract: null, title: '', desc: '', date: TODAY, rub: blankRub(), hpc: true, ownG: '', ownC: '', ownL: '' }; }
+  const stepCls = (on, done) => `t6step${on ? '' : ' off'}${done ? ' done' : ''}`;
+  function newFlow(c, subs) {
+    let D = T6(); if (!D || D.cid !== c.id || !subs.includes(D.sub)) { resetT6(c, subs[0]); D = T6(); }
+    const g = String(c.grade), G = goalsOf(g, D.sub), ms = window.myStrands ? myStrands(c, D.sub) : [];
+    if (ms.length && !ms.includes(D.strand)) D.strand = ms[0];
+    const goalOk = D.goals.length || D.ownG.trim(), compOk = D.comps.length || D.ownC.trim();
+    const cps = G.filter((go) => D.goals.includes(go.id)).map((go) => [go, compsOf(go.id)]);
+    const lsx = R.comps.filter((cp) => D.comps.includes(cp.id)).map((cp) => [cp, losOf(cp.id)]);
+    const sugg = actsOf(g, D.sub).filter((a) => a.comps.some((id) => D.comps.includes(id)));
+    return `<div class="panel t6"><h3>Set up a new activity · ${clsLabel(c)}</h3><p class="h">Work top-down: choose the curricular goal(s), then the competencies under them, then the learning outcomes; then pick an activity the repository suggests for them, or write your own.</p>
+      <div class="t6step done"><div class="t6n">1</div><div class="t6b"><b>${c.stage === 'foundational' ? 'Domain' : 'Subject'}</b><div class="g g3"><div class="fld"><select data-t6="sub">${opts(subs, D.sub, short)}</select></div>${ms.length ? `<div class="fld"><select data-t6="strand">${opts(ms, D.strand, (x) => 'Strand · ' + x)}</select></div>` : ''}</div></div></div>
+      <div class="${stepCls(true, goalOk)}"><div class="t6n">2</div><div class="t6b"><b>Curricular goal(s)</b> <span class="note">tick one or more</span>
+        <div class="r6ck">${G.map((go) => `<label><input type="checkbox" data-t6g="${go.id}" ${D.goals.includes(go.id) ? 'checked' : ''}><span class="r6code g">${gCode(go)}</span> ${esc(go.text)}</label>`).join('') || '<span class="note">No goals in the repository yet for this subject.</span>'}</div>
+        <details class="t6own" ${D.ownG ? 'open' : ''}><summary class="lnk sm">A goal that is not in the list</summary><textarea rows="2" data-t6="ownG" placeholder="One per line">${esc(D.ownG)}</textarea></details></div></div>
+      <div class="${stepCls(goalOk, compOk)}"><div class="t6n">3</div><div class="t6b"><b>Competencies</b> <span class="note">${goalOk ? 'under the goals you ticked' : 'tick a curricular goal first'}</span>
+        ${goalOk ? `${cps.map(([go, L]) => `<div class="t6grp">${gCode(go)}</div><div class="r6ck">${L.map((cp) => `<label><input type="checkbox" data-t6c="${cp.id}" ${D.comps.includes(cp.id) ? 'checked' : ''}><span class="r6code c" data-tip="${esc(tipC(cp))}">${cCode(cp)}</span> ${esc(cp.text)}</label>`).join('') || '<span class="note">No competencies under this goal yet.</span>'}</div>`).join('')}
+        <details class="t6own" ${D.ownC ? 'open' : ''}><summary class="lnk sm">A competency that is not in the list</summary><textarea rows="2" data-t6="ownC" placeholder="One per line">${esc(D.ownC)}</textarea></details>` : ''}</div></div>
+      <div class="${stepCls(compOk, D.los.length || D.ownL.trim())}"><div class="t6n">4</div><div class="t6b"><b>Learning outcomes</b> <span class="note">${compOk ? 'under the competencies you ticked' : 'tick a competency first'}</span>
+        ${compOk ? `${lsx.map(([cp, L]) => `<div class="t6grp">${cCode(cp)}</div><div class="r6ck">${L.map((l) => `<label><input type="checkbox" data-t6l="${l.id}" ${D.los.includes(l.id) ? 'checked' : ''}><span class="r6code l">${lCode(l)}</span> ${esc(l.text)}</label>`).join('') || '<span class="note">No outcomes listed for this competency.</span>'}</div>`).join('')}
+        <details class="t6own" ${D.ownL ? 'open' : ''}><summary class="lnk sm">An outcome that is not in the list</summary><textarea rows="2" data-t6="ownL" placeholder="One per line">${esc(D.ownL)}</textarea></details>` : ''}</div></div>
+      <div class="${stepCls(compOk, D.title.trim())}"><div class="t6n">5</div><div class="t6b"><b>The activity</b> <span class="note">${compOk ? `${sugg.length} suggested for the competencies you ticked` : 'tick a competency first'}</span>
+        ${compOk ? `<div class="t6sug">${sugg.map((a) => `<label class="t6card ${D.ract === a.id ? 'on' : ''}"><input type="radio" name="t6r" data-t6r="${a.id}" ${D.ract === a.id ? 'checked' : ''}><b>${esc(a.title)}</b><span>${esc(a.desc)}</span><em>${a.goals.map(goalById).filter(Boolean).map((x) => chip(gCode(x), 'g', tipG(x))).concat(a.comps.map(compById).filter(Boolean).map((x) => chip(cCode(x), 'c', tipC(x)))).join(' ')}</em></label>`).join('')}
+          <label class="t6card ${D.ract === '' ? 'on' : ''}"><input type="radio" name="t6r" data-t6r="" ${D.ract === '' ? 'checked' : ''}><b>Write my own activity</b><span>Rubric starts from the first competency you ticked.</span></label></div>
+        ${D.ract !== null ? `<div class="g g3" style="margin-top:10px">${c.stage === 'secondary' ? `<div class="fld"><label class="l">Type</label><select id="naType"><option value="project">Group project work</option><option value="inquiry">Problem-based inquiry</option><option value="interaction">Classroom interaction</option></select></div>` : ''}
+            <div class="fld"><label class="l">Title *</label><input type="text" data-t6="title" value="${esc(D.title)}"></div><div class="fld"><label class="l">Date</label><input type="date" data-t6="date" value="${esc(D.date)}"></div></div>
+          <div class="fld" style="margin-top:8px"><label class="l">What children do</label><textarea rows="2" data-t6="desc">${esc(D.desc)}</textarea></div>
+          <div class="sub">Assessment rubric · change anything for your class</div>${rubEd(D.rub, 'data-t6rub')}` : ''}` : ''}</div></div>
+      <div class="${stepCls(D.title.trim(), false)}"><div class="t6n">6</div><div class="t6b"><b>HPC</b><label class="t6hpc"><input type="checkbox" data-t6="hpc" ${D.hpc ? 'checked' : ''}> Print this activity in the students’ HPC</label><p class="note">You decide which of your activities go into the HPC; you can change this later. Activities left out still count for your own records.</p>
+        <div class="acts"><button class="btn pri" data-t6create="${c.id}">Create activity</button><button class="btn" data-t6cancel="1">Cancel</button><span class="note">Your changes stay in this activity; the repository is not changed.</span></div></div></div></div>`;
+  }
+  function details(c, a) {
+    const g = String(c.grade), G = goalsOf(g, a.subject), E = VIEW.t6edit === a.id, k = `${c.id}|${a.id}`;
+    const ch = (ids, by, code, cls) => (ids || []).map(by).filter(Boolean).map((x) => chip(code(x), cls, cls === 'g' ? tipG(x) : cls === 'c' ? tipC(x) : tipL(x))).join(' ');
+    return `<div class="panel"><div class="t6head"><div><h3 style="margin:0">${esc(a.title)}</h3><div class="note">${esc(short(a.subject))}${a.strand ? ' › ' + esc(a.strand) : ''} · ${fmtD(a.date)} ${a.ractId ? '<span class="pill g">from repository</span>' : '<span class="pill">own activity</span>'}</div></div>
+        <label class="t6hpc big"><input type="checkbox" data-inhpc="${k}" ${a.inHpc !== false ? 'checked' : ''}> In the HPC</label></div>
+      <div class="t6links"><div><b>Curricular goals</b> ${ch(a.goalIds, goalById, gCode, 'g') || ''}${a.cgOwn ? ' <span class="r6chip">own</span>' : ''}</div><div><b>Competencies</b> ${ch(a.compIds, compById, cCode, 'c')}${a.compOwn ? ' <span class="r6chip">own</span>' : ''}</div><div><b>Learning outcomes</b> ${ch(a.loIds, loById, lCode, 'l') || '<span class="note">–</span>'}${a.loOwn ? ' <span class="r6chip">own</span>' : ''}</div></div>
+      ${E ? `<div class="t6edit"><div class="sub">Curricular goals</div><div class="r6ck">${G.map((go) => `<label><input type="checkbox" data-t6eg="${k}|${go.id}" ${(a.goalIds || []).includes(go.id) ? 'checked' : ''}><span class="r6code g">${gCode(go)}</span> ${esc(go.text)}</label>`).join('')}</div>
+          <div class="sub">Competencies (under the ticked goals)</div><div class="r6ck">${G.filter((go) => (a.goalIds || []).includes(go.id)).flatMap((go) => compsOf(go.id)).map((cp) => `<label><input type="checkbox" data-t6ec="${k}|${cp.id}" ${(a.compIds || []).includes(cp.id) ? 'checked' : ''}><span class="r6code c" data-tip="${esc(tipC(cp))}">${cCode(cp)}</span> ${esc(cp.text)}</label>`).join('') || '<span class="note">Tick a goal first.</span>'}</div>
+          <div class="sub">Learning outcomes (under the ticked competencies)</div><div class="r6ck">${(a.compIds || []).map(compById).filter(Boolean).flatMap((cp) => losOf(cp.id)).map((l) => `<label><input type="checkbox" data-t6el="${k}|${l.id}" ${(a.loIds || []).includes(l.id) ? 'checked' : ''}><span class="r6code l">${lCode(l)}</span> ${esc(l.text)}</label>`).join('') || '<span class="note">Tick a competency first.</span>'}</div>
+          <div class="g g3" style="margin-top:8px"><div class="fld"><label class="l">Own goals (not in the list)</label><textarea rows="2" data-t6eo="${k}|cgOwn">${esc(a.cgOwn || '')}</textarea></div><div class="fld"><label class="l">Own competencies</label><textarea rows="2" data-t6eo="${k}|compOwn">${esc(a.compOwn || '')}</textarea></div><div class="fld"><label class="l">Own outcomes</label><textarea rows="2" data-t6eo="${k}|loOwn">${esc(a.loOwn || '')}</textarea></div></div>
+          <div class="g g2" style="margin-top:8px"><div class="fld"><label class="l">Title</label><input type="text" data-actp="${k}|title" value="${esc(a.title)}"></div><div class="fld"><label class="l">Date</label><input type="date" data-actp="${k}|date" value="${esc(a.date)}"></div></div>
+          <div class="fld" style="margin-top:8px"><label class="l">What children do</label><textarea rows="2" data-actp="${k}|desc">${esc(a.desc || '')}</textarea></div>
+          <div class="sub">Assessment rubric</div><table class="tbl rubed"><tr><th>Ability</th><th>Beginner</th><th>Proficient</th><th>Advanced</th></tr>${ABIL.map((ab) => `<tr><td><b>${ab}</b></td>${['B', 'P', 'A'].map((x) => `<td><textarea data-actp="${k}|rub.${ab}.${x}" rows="2">${esc(((a.rub || {})[ab] || {})[x] || '')}</textarea></td>`).join('')}</tr>`).join('')}</table>
+          <div class="acts"><button class="btn pri" data-t6edone="1">Done</button>${a.ractId && ractById(a.ractId) ? `<button class="btn" data-t6reset="${k}">Reset to the repository version</button>` : ''}<span class="note">Changes save as you type and stay in this activity only.</span></div></div>`
+        : `<div class="acts"><button class="btn sm" data-t6eopen="${a.id}">Change goals, competencies, outcomes or rubric</button></div>`}${window.actExtra ? actExtra(c, a) : ''}</div>`;
+  }
+  function assess(c, a) {
+    const s = S(), base = `as.${a.id}`; let form;
+    if (isFP(c)) form = fpTeacherAssess(c, s, a);
+    else if (c.stage === 'middle') form = `<table class="ov"><tr><th>Ability</th><th>Teacher’s level</th></tr>${ABIL.map((ab) => `<tr><td><b>${ab}</b></td><td>${level(`${base}.t.${ab}`)}</td></tr>`).join('')}</table><div style="margin-top:10px">${area('Teacher’s observations and recommendations', `${base}.obs`)}</div>`;
+    else { const T = typeOf(a), cfg = SCORE[T].roles.Teacher; form = cfg.parts.map(([p, bank, label]) => `<div class="stage"><h4>${label}</h4>${tickGrid(a, base, p, bank)}</div>`).join('') + (cfg.rubric ? `<div class="stage"><h4>Stage 3 rubric</h4><table class="ov">${ABIL.map((ab) => `<tr><td><b>${ab}</b></td><td>${level(`${base}.t3.${ABK[ab]}`)}</td></tr>`).join('')}</table></div>` : '') + overviewTable(a, s.as[a.id] || {}); }
+    if (window.assessExtra) form += assessExtra(c, a);
+    return `<div class="panel"><h3>Assess · ${esc(a.title)} ${window.rubTip ? rubTip(a) : ''}</h3><p class="h">Pick a student; levels feed the official HPC pages${a.inHpc === false ? ' (this activity is not in the HPC right now)' : ''}.</p>${stuPicker(c, s, { status: (x) => (teacherAssessed(c, a, x) ? 'done' : 'pending'), labels: ['Assessed', 'Not assessed yet'] })}${form}</div>`;
+  }
+  PAGES['st-acts'] = () => {
+    const L = myClasses(); if (!L.length) return '<div class="empty">No divisions mapped to you.</div>';
+    const c = clsById(VIEW.stCls) && L.includes(clsById(VIEW.stCls)) ? clsById(VIEW.stCls) : L[0]; VIEW.stCls = c.id; setCls(c);
+    const subs = mySubjects(c), acts = c.acts.filter((x) => subs.includes(x.subject) && (!window.stActOk || stActOk(c, x)));
+    const creating = VIEW.t6new || !acts.length, a = creating ? null : acts.find((x) => x.id === VIEW.actId) || acts[0];
+    return head('Activities & assessment', 'Set up an activity top-down from the curriculum repository, choose whether it prints in the HPC, then assess each student.') + secPicker(L, c, 'stCls') +
+      `<div class="panel"><h3>${clsLabel(c)} · my activities</h3>${acts.length ? `<table class="tbl"><tr><th>Activity</th><th>Subject</th><th>Goals · competencies</th><th>Assessed</th><th>In the HPC</th><th></th></tr>${acts.map((x) => `<tr class="${a && x.id === a.id ? 'sel' : ''}"><td><b>${esc(x.title)}</b><div class="note">${fmtD(x.date)}</div></td><td>${esc(short(x.subject))}${x.strand ? ' › ' + esc(x.strand) : ''}</td>
+          <td>${(x.goalIds || []).map(goalById).filter(Boolean).map((go) => chip(gCode(go), 'g', tipG(go))).join(' ')} ${(x.compIds || []).map(compById).filter(Boolean).map((cp) => chip(cCode(cp), 'c', tipC(cp))).join(' ')}</td><td>${c.students.filter((s) => teacherAssessed(c, x, s)).length} / ${c.students.length}</td>
+          <td><label class="t6hpc"><input type="checkbox" data-inhpc="${c.id}|${x.id}" ${x.inHpc !== false ? 'checked' : ''}> ${x.inHpc !== false ? 'Yes' : 'No'}</label></td><td><button class="btn sm" data-t6open="${x.id}">Open</button></td></tr>`).join('')}</table>` : '<p class="note">No activities yet.</p>'}
+        ${creating ? '' : '<div class="acts"><button class="btn pri" data-t6start="1">+ Set up a new activity</button></div>'}</div>` +
+      (creating ? newFlow(c, subs) : details(c, a) + assess(c, a));
+  };
+  /* class teacher's view of activities: who owns it and whether it prints */
+  PAGES['ct-acts'] = () => { const c = myClass(); setCls(c); return head(`Activities · ${clsLabel(c)}`, 'Activities subject and co-curricular teachers have set up for this class. The teacher who owns an activity assesses it and decides whether it prints in the HPC.') +
+    `<div class="panel"><table class="tbl"><tr><th>Activity</th><th>Subject › strand</th><th>Owner</th><th>Goals · competencies</th><th>Students assessed</th><th>In the HPC</th></tr>${c.acts.map((a) => `<tr><td><b>${esc(a.title)}</b><div class="note">${fmtD(a.date)}</div></td><td>${esc(short(a.subject))}${a.strand ? ' › ' + esc(a.strand) : ''}</td><td>${staffName(a.owner)}</td><td>${(a.goalIds || []).map(goalById).filter(Boolean).map((go) => chip(gCode(go), 'g', tipG(go))).join(' ')} ${(a.compIds || []).map(compById).filter(Boolean).map((cp) => chip(cCode(cp), 'c', tipC(cp))).join(' ')}</td><td>${c.students.filter((s) => teacherAssessed(c, a, s)).length} / ${c.students.length}</td><td>${a.inHpc !== false ? '<span class="pill g">Yes</span>' : '<span class="pill">No</span>'}</td></tr>`).join('')}</table></div>`; };
+
+  /* only activities the subject teacher marked for the HPC print */
+  const _open = openHpc;
+  openHpc = function (cid, sid) { const c = clsById(cid), keep = c.acts; c.acts = keep.filter((a) => a.inHpc !== false); try { return _open(cid, sid); } finally { c.acts = keep; } };
+
+  /* =====================================================================
+     Class teacher · choose which approved moments print in the HPC
+     ===================================================================== */
+  DB.entries.forEach((e) => { e.media = e.media || []; e.include = !e.private && (e.media.length > 0 || ENTRY_SRC(e) === 'teacher'); });
+  PAGES['ct-hpcpick'] = () => {
+    const c = myClass(); setCls(c); const s = S();
+    const ok = (x) => DB.entries.filter((e) => e.classId === c.id && e.sid === x.id && anecOk(e));
+    const M = ok(s).sort((a, b) => b.date.localeCompare(a.date)), n = M.filter((e) => e.include).length;
+    const A = c.acts;
+    return head('Choose for the HPC', 'Approved moments show in the student’s Year Story straight away. You choose which of them also print in the HPC’s “Year in Moments” pages. Activities are chosen by the teacher who owns them.') +
+      stuPicker(c, s, { status: (x) => (ok(x).some((e) => e.include) ? 'done' : 'pending'), labels: ['Moments chosen', 'None chosen yet'] }) +
+      `<div class="panel"><h3>${esc(s.info.name)} · approved moments <span class="note">· ${n} of ${M.length} chosen for the HPC</span></h3>
+        <div class="acts" style="margin:0 0 10px"><button class="btn sm" data-inclall="${c.id}|${s.id}|1">Choose all</button><button class="btn sm" data-inclall="${c.id}|${s.id}|0">Clear</button><span class="note">Private notes never print and are not listed.</span></div>
+        ${M.map((e) => `<label class="pickm ${e.include ? 'on' : ''}"><input type="checkbox" data-incl="${e.id}" ${e.include ? 'checked' : ''}><div><div class="note">${esc(entryAuthor(e))} · ${fmtD(e.date)}${e.tags.length ? ' · ' + e.tags.map(esc).join(', ') : ''}${e.media.length ? ` · ${e.media.length} photo/video` : ''}</div><div>${esc(e.text)}</div></div></label>`).join('') || '<p class="note">No approved moments yet.</p>'}</div>
+      <div class="panel"><h3>Activities in ${esc(s.info.name.split(' ')[0])}’s HPC <span class="note">· chosen by the subject teachers</span></h3><table class="tbl"><tr><th>Activity</th><th>Subject</th><th>Teacher</th><th>Assessed</th><th>In the HPC</th></tr>${A.map((a) => `<tr><td>${esc(a.title)}</td><td>${esc(short(a.subject))}${a.strand ? ' › ' + esc(a.strand) : ''}</td><td>${staffName(a.owner)}</td><td>${teacherAssessed(c, a, s) ? '✓' : '<span class="note">not yet</span>'}</td><td>${a.inHpc !== false ? '<span class="pill g">Yes</span>' : '<span class="pill">No</span>'}</td></tr>`).join('')}</table></div>`;
+  };
+  const _appr = PAGES['ct-approve'];
+  PAGES['ct-approve'] = () => _appr().replace(/<div class="acts"><button class="btn pri sm" data-appr2="([^"]+)">Approve<\/button>/g, (m, id) => { const e = DB.entries.find((x) => x.id === id); return `<label class="t6hpc" style="margin-top:6px"><input type="checkbox" data-incl="${id}" ${e && e.include ? 'checked' : ''}> Also print in the HPC once approved <span class="note">(the Year Story shows it either way)</span></label>${m}`; })
+    .replace("Anecdotes from classmates, the student, parents and support staff", 'Moments from classmates, the student, parents and support staff');
+
+  /* =====================================================================
+     Class teacher · check and approve the class roster
+     ===================================================================== */
+  DB.roster = { c10A: { state: 'approved', at: '2026-06-04' }, c7A: { state: 'approved', at: '2026-06-05' }, c4A: { state: 'waiting' }, c2A: { state: 'waiting' } };
+  DB.rosterIssues = [{ id: 'ri1', cid: 'c4A', sid: 'p3', kind: 'Wrong date of birth', note: 'Should be 14 Aug 2016 as in the admission register', state: 'open', at: '2026-06-06' },
+    { id: 'ri2', cid: 'c4A', sid: '', kind: 'Wrong subject teacher', note: 'Hindi (R2) is taught by Ms Rekha only from Term 2; Term 1 was Ms Deepa', state: 'fixed', at: '2026-06-06', fixed: '2026-06-07' }];
+  const NOPARENT = { f5: 1, p4: 1 };
+  const ISSUES = ['Wrong name spelling', 'Wrong date of birth', 'Wrong gender', 'Wrong APAAR ID', 'Not in my class', 'Photo missing or wrong', 'Parent details wrong'];
+  const openIss = (cid) => DB.rosterIssues.filter((x) => x.cid === cid && x.state === 'open');
+  PAGES['ct-roster'] = () => {
+    const c = myClass(); setCls(c); const r = DB.roster[c.id] || { state: 'waiting' }, OI = openIss(c.id);
+    const banner = r.state === 'approved' ? `<div class="callout ok">✓ You approved this roster on ${fmtD(r.at)}. If something changes, report it below; the school admin fixes it and the change is logged.</div>`
+      : `<div class="callout">Check every student and the subject teachers below, report anything wrong, then approve. Approving confirms to the school that this is your class for HPC.${OI.length ? ` <b>${OI.length} problem${OI.length > 1 ? 's are' : ' is'} still with the school admin.</b>` : ''}</div>`;
+    const subRows = Object.keys(c.subjectTeachers).flatMap((sub) => { const SD = (c.strands || {})[sub]; return SD ? [[`${short(sub)} · lead`, c.subjectTeachers[sub], sub]].concat(Object.entries(SD).map(([k, t]) => [`${short(sub)} › ${k}`, t, sub])) : [[short(sub), c.subjectTeachers[sub], sub]]; });
+    return head(`Class roster · ${clsLabel(c)}`, 'Students, their details and the teachers mapped to this class, as the school sent them. You are the one who confirms them.') + banner +
+      `<div class="panel"><h3>Students <span class="note">· ${c.students.length}</span></h3><table class="tbl"><tr><th>Roll</th><th>Admission no.</th><th>Name</th><th>Date of birth</th><th>Gender</th><th>APAAR ID</th><th>Parent login</th><th>Report a problem</th></tr>
+        ${c.students.map((s) => { const I = DB.rosterIssues.filter((x) => x.cid === c.id && x.sid === s.id && x.state === 'open'); return `<tr class="${I.length ? 'warn' : ''}"><td>${esc(s.info.roll)}</td><td>${esc(s.info.reg)}</td><td><b>${esc(s.info.name)}</b>${I.map((x) => `<div class="note">⚠ ${esc(x.kind)}: ${esc(x.note)} · with the school admin</div>`).join('')}</td><td>${fmtD(s.info.dob)}</td><td>${esc(s.info.gender)}</td><td>${esc(s.info.apaar || '–')}</td><td>${NOPARENT[s.id] ? '<span class="pill w">Not set up</span>' : '<span class="pill g">Active</span>'}</td>
+          <td><select id="rsk_${s.id}">${ISSUES.map((x) => `<option>${x}</option>`).join('')}</select> <input type="text" class="inl" id="rsn_${s.id}" placeholder="What is right?"> <button class="btn sm" data-rsrep="${c.id}|${s.id}">Report</button></td></tr>`; }).join('')}</table>
+        <div class="acts"><b class="note">A student missing from this list?</b> <input type="text" class="inl" id="rsMiss" placeholder="Name and admission no."><button class="btn sm" data-rsmiss="${c.id}">Report</button></div></div>
+      <div class="panel"><h3>Subjects and teachers</h3><table class="tbl"><tr><th>Subject</th><th>Teacher</th><th></th></tr>${subRows.map(([lab, t, sub]) => `<tr><td>${esc(lab)}</td><td>${t ? staffName(t) : '<span class="note">not offered</span>'}</td><td><button class="btn sm" data-rssub="${c.id}|${esc(lab)}">Wrong teacher</button></td></tr>`).join('')}</table></div>
+      ${DB.rosterIssues.filter((x) => x.cid === c.id).length ? `<div class="panel"><h3>Problems reported</h3><table class="tbl"><tr><th>Reported</th><th>About</th><th>Problem</th><th>Status</th></tr>${DB.rosterIssues.filter((x) => x.cid === c.id).map((x) => `<tr><td>${fmtD(x.at)}</td><td>${x.sid ? esc(stuOf(c, x.sid).info.name) : '–'}</td><td>${esc(x.kind)}: ${esc(x.note)}</td><td>${x.state === 'open' ? '<span class="pill o">With the school admin</span>' : `<span class="pill g">Fixed ${fmtD(x.fixed)}</span>`}</td></tr>`).join('')}</table></div>` : ''}
+      ${r.state !== 'approved' ? `<div class="acts"><button class="btn pri" data-rsappr="${c.id}" ${OI.length ? 'disabled' : ''}>Approve the roster for ${clsLabel(c)}</button>${OI.length ? '<span class="note">You can approve once the school admin has fixed the open problems.</span>' : ''}</div>` : ''}`;
+  };
+  const _saHome = PAGES['sa-home'];
+  PAGES['sa-home'] = () => _saHome() + `<div class="panel"><h3>Class rosters</h3><p class="h">Each class teacher checks the students and teachers of their class and approves. Problems they report come here.</p>
+    <table class="tbl"><tr><th>Division</th><th>Class teacher</th><th>Roster</th><th>Open problems</th></tr>${DB.classes.map((c) => { const r = DB.roster[c.id] || {}; return `<tr><td>${clsLabel(c)}</td><td>${staffName(c.ct)}</td><td>${r.state === 'approved' ? `<span class="pill g">Approved ${fmtD(r.at)}</span>` : '<span class="pill o">Waiting for the class teacher</span>'}</td><td>${openIss(c.id).length}</td></tr>`; }).join('')}</table>
+    ${DB.rosterIssues.filter((x) => x.state === 'open').map((x) => { const c = clsById(x.cid); return `<div class="bkrow"><div style="flex:1"><b>${clsLabel(c)}</b> · ${x.sid ? esc(stuOf(c, x.sid).info.name) + ' · ' : ''}${esc(x.kind)}: ${esc(x.note)} <span class="note">reported by ${staffName(c.ct)} on ${fmtD(x.at)}</span></div><button class="btn sm pri" data-rsfix="${x.id}">Mark fixed</button></div>`; }).join('')}</div>`;
+
+  /* ---------------- navigation and notifications ---------------- */
+  const _nav = navFor;
+  navFor = function () {
+    const n = _nav(), p = P();
+    if (p.role === 'ct') { const r = DB.roster[p.classId] || {}; n.splice(1, 0, ['ct-roster', `Class roster${r.state !== 'approved' ? ' <span class="cnt">!</span>' : ''}`]); const i = n.findIndex(([k]) => k === 'ct-approve'); n.splice(i + 1, 0, ['ct-hpcpick', 'Choose for the HPC']); }
+    return n;
+  };
+  const _notes = window.hpcNotes;
+  window.hpcNotes = function (p) {
+    const N = _notes(p);
+    if (p.role === 'ct') { const r = DB.roster[p.classId] || {}; if (r.state !== 'approved') N.todo.unshift({ src: 'e', todo: true, id: 'roster', ico: '🧾', title: 'Check and approve your class roster', sub: openIss(p.classId).length ? `${openIss(p.classId).length} problem(s) still with the school admin` : 'Students, details and subject teachers', go: 'ct-roster' });
+      DB.rosterIssues.filter((x) => x.cid === p.classId && x.state === 'fixed').forEach((x) => N.info.push({ src: 'e', todo: false, id: 'rf' + x.id, ico: '✅', title: `Roster problem fixed: ${x.kind}`, sub: x.note, date: x.fixed, go: 'ct-roster', unseen: !(DB.seen[p.key] || {})['rf' + x.id] })); }
+    if (p.role === 'schooladmin') { const L = DB.rosterIssues.filter((x) => x.state === 'open'); if (L.length) N.todo.unshift({ src: 'e', todo: true, id: 'rsi', ico: '🧾', title: `${L.length} roster problem${L.length > 1 ? 's' : ''} reported by class teachers`, sub: uniq(L.map((x) => clsLabel(clsById(x.cid)))).join(', '), go: 'sa-home', n: L.length }); }
+    if (p.role === 'edubrisk') { N.todo = N.todo.filter((x) => x.id !== 'repo'); const L = R.comps.filter((c) => !losOf(c.id).length); if (L.length) N.todo.push({ src: 'e', todo: true, id: 'repo6', ico: '🧭', title: `${L.length} competencies have no learning outcome`, sub: 'Curriculum repository', go: 'eb-repo', n: L.length }); }
+    return N;
+  };
+
+  /* ---------------- events ---------------- */
+  const pair = (v) => String(v).split('|');
+  const draftAct = (a) => ({ id: a ? a.id : 'new', title: a ? a.title : '', desc: a ? a.desc : '', goals: a ? a.goals.slice() : [], comps: a ? a.comps.slice() : [], los: a ? a.los.slice() : [], rub: a ? clone(a.rub) : blankRub() });
+  let nEntries = 0;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.addanec || d.anyanec) nEntries = DB.entries.length;
+  }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if ((d.addanec || d.anyanec) && DB.entries.length > nEntries) DB.entries.slice(nEntries).forEach((x) => { x.include = false; });
+    /* repository */
+    else if (d.r6edit) { const [kind, id, parent] = pair(d.r6edit); const cp = kind === 'comp' && id !== 'new' && compById(id); VIEW.r6ed = { kind, id, parent, rub: cp ? clone(cp.rub) : blankRub() }; rerender(); const t = $('#r6txt'); if (t) t.focus(); }
+    else if (d.r6cancel) { VIEW.r6ed = null; rerender(); }
+    else if (d.r6save) {
+      const [kind, id] = pair(d.r6save), v = ($('#r6txt') || {}).value || '', E = ED(), F = VIEW.r6; if (!v.trim()) { toast('Write it first'); return; }
+      if (kind === 'goal') { if (id === 'new') addGoal(F.g, F.sub, v); else goalById(id).text = v.trim(); }
+      if (kind === 'comp') { if (id === 'new') addComp(goalById(E.parent), v, E.rub); else Object.assign(compById(id), { text: v.trim(), rub: E.rub }); }
+      if (kind === 'lo') { if (id === 'new') addLo(compById(E.parent), v); else loById(id).text = v.trim(); }
+      VIEW.r6ed = null; toast('Saved to the repository'); rerender();
+    }
+    else if (d.r6del) {
+      if (!hod()) { toast('Only the HOD can delete'); return; }
+      const [kind, id] = pair(d.r6del);
+      const dropLo = (lid) => { R.los = R.los.filter((x) => x.id !== lid); R.acts.forEach((a) => { a.los = a.los.filter((x) => x !== lid); }); };
+      const dropComp = (cid) => { losOf(cid).forEach((l) => dropLo(l.id)); R.comps = R.comps.filter((x) => x.id !== cid); R.acts.forEach((a) => { a.comps = a.comps.filter((x) => x !== cid); }); };
+      if (kind === 'lo') dropLo(id);
+      if (kind === 'comp') dropComp(id);
+      if (kind === 'goal') { compsOf(id).forEach((c) => dropComp(c.id)); R.goals = R.goals.filter((x) => x.id !== id); R.acts.forEach((a) => { a.goals = a.goals.filter((x) => x !== id); }); }
+      if (kind === 'act') R.acts = R.acts.filter((x) => x.id !== id);
+      toast(kind === 'act' ? 'Activity removed · school activities keep their own copy' : 'Deleted · activities that used it lose that link; school activities keep their own copy'); rerender();
+    }
+    else if (d.r6anew) { VIEW.r6a = draftAct(null); rerender(); }
+    else if (d.r6aedit) { VIEW.r6a = draftAct(ractById(d.r6aedit)); rerender(); window.scrollTo(0, document.body.scrollHeight); }
+    else if (d.r6acancel) { VIEW.r6a = null; rerender(); }
+    else if (d.r6arubc) { const cp = compById(VIEW.r6a.comps[0]); if (cp) { VIEW.r6a.rub = clone(cp.rub); rerender(); } }
+    else if (d.r6asave) {
+      const D = VIEW.r6a, F = VIEW.r6; if (!D.title.trim()) { toast('Give the activity a title'); return; } if (!D.goals.length || !D.comps.length) { toast('Tick at least one curricular goal and one competency'); return; }
+      const vals = { title: D.title.trim(), desc: D.desc.trim(), goals: D.goals, comps: D.comps, los: D.los, rub: D.rub, updated: TODAY, src: 'Added in backend' };
+      if (D.id === 'new') R.acts.push(Object.assign({ id: 'a' + uid(), grade: F.g, subject: F.sub }, vals)); else Object.assign(ractById(D.id), vals);
+      VIEW.r6a = null; toast('Activity saved · teachers see it when they tick a matching competency'); rerender();
+    }
+    else if (d.r6dl) template(d.r6dl);
+    else if (d.r6icancel) { VIEW.r6imp = null; rerender(); }
+    else if (d.r6imp) doImport();
+    /* subject teacher */
+    else if (d.t6start) { VIEW.t6new = true; VIEW.t6 = null; rerender(); }
+    else if (d.t6cancel) { VIEW.t6new = false; VIEW.t6 = null; rerender(); }
+    else if (d.t6open) { VIEW.actId = d.t6open; VIEW.t6new = false; VIEW.t6edit = null; rerender(); }
+    else if (d.t6eopen) { VIEW.t6edit = d.t6eopen; rerender(); }
+    else if (d.t6edone) { VIEW.t6edit = null; rerender(); }
+    else if (d.t6reset) { const [cid, aid] = pair(d.t6reset), c = clsById(cid), a = c.acts.find((x) => x.id === aid), x = ractById(a.ractId); Object.assign(a, { goalIds: x.goals.slice(), compIds: x.comps.slice(), loIds: x.los.slice(), cgOwn: '', compOwn: '', loOwn: '', rub: clone(x.rub), desc: x.desc }); syncText(c, a); toast('Reset to the repository version'); rerender(); }
+    else if (d.t6create) {
+      const c = clsById(d.t6create), D = T6();
+      if (!D.goals.length && !D.ownG.trim()) { toast('Choose at least one curricular goal'); return; }
+      if (!D.comps.length && !D.ownC.trim()) { toast('Choose at least one competency'); return; }
+      if (!D.title.trim()) { toast('Give the activity a title'); return; }
+      const a = blankAct(c.stage === 'secondary' ? ($('#naType') || {}).value : '');
+      Object.assign(a, { _stage: c.stage, subject: D.sub, strand: D.strand || '', title: D.title.trim(), date: D.date || TODAY, desc: D.desc, rub: clone(D.rub), owner: P().staff, ractId: D.ract || null, goalIds: D.goals.slice(), compIds: D.comps.slice(), loIds: D.los.slice(), cgOwn: D.ownG, compOwn: D.ownC, loOwn: D.ownL, inHpc: !!D.hpc });
+      syncText(c, a); c.acts.push(a); VIEW.actId = a.id; VIEW.t6new = false; VIEW.t6 = null; toast(`Activity created${a.inHpc ? ' · it will print in the HPC' : ''}; assess each student below`); render();
+    }
+    /* moments for the HPC */
+    else if (d.inclall) { const [cid, sid, on] = pair(d.inclall); DB.entries.filter((x) => x.classId === cid && x.sid === sid && anecOk(x)).forEach((x) => { x.include = on === '1'; }); toast(on === '1' ? 'All chosen for the HPC' : 'None chosen'); rerender(); }
+    /* roster */
+    else if (d.rsrep) { const [cid, sid] = pair(d.rsrep), note = ($('#rsn_' + sid) || {}).value || ''; if (!note.trim()) { toast('Say what is right'); return; } DB.rosterIssues.push({ id: 'ri' + uid(), cid, sid, kind: $('#rsk_' + sid).value, note: note.trim(), state: 'open', at: TODAY }); notify('schooladmin', `Roster problem reported by ${staffName(clsById(cid).ct)}`); toast('Sent to the school HPC admin'); rerender(); }
+    else if (d.rsmiss) { const v = ($('#rsMiss') || {}).value || ''; if (!v.trim()) { toast('Give the name and admission no.'); return; } DB.rosterIssues.push({ id: 'ri' + uid(), cid: d.rsmiss, sid: '', kind: 'Student missing', note: v.trim(), state: 'open', at: TODAY }); toast('Sent to the school HPC admin'); rerender(); }
+    else if (d.rssub) { const [cid, lab] = pair(d.rssub); DB.rosterIssues.push({ id: 'ri' + uid(), cid, sid: '', kind: 'Wrong subject teacher', note: lab, state: 'open', at: TODAY }); toast('Sent to the school HPC admin'); rerender(); }
+    else if (d.rsappr) { DB.roster[d.rsappr] = { state: 'approved', at: TODAY }; notify('schooladmin', `${clsLabel(clsById(d.rsappr))} roster approved`); toast('Roster approved'); rerender(); }
+    else if (d.rsfix) { const x = DB.rosterIssues.find((y) => y.id === d.rsfix); x.state = 'fixed'; x.fixed = TODAY; notify('ct-' + clsById(x.cid).ct, `Roster problem fixed: ${x.kind}`); toast(`Fixed · ${staffName(clsById(x.cid).ct)} is told`); rerender(); }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.r6af) VIEW.r6a[d.r6af] = t.value;
+    else if (d.r6arub) { const [ab, k] = d.r6arub.split('.'); VIEW.r6a.rub[ab][k] = t.value; }
+    else if (d.r6erub) { const [ab, k] = d.r6erub.split('.'); ED().rub[ab][k] = t.value; }
+    else if (d.t6rub) { const [ab, k] = d.t6rub.split('.'); T6().rub[ab][k] = t.value; }
+    else if (d.t6 && ['title', 'desc', 'ownG', 'ownC', 'ownL'].includes(d.t6)) { T6()[d.t6] = t.value; }
+    else if (d.t6eo) { const [cid, aid, k] = pair(d.t6eo), c = clsById(cid), a = c.acts.find((x) => x.id === aid); a[k] = t.value; syncText(c, a); }
+    else if (d.actp) { const [cid, aid] = pair(d.actp), c = clsById(cid); const a = c && c.acts.find((x) => x.id === aid); if (a) syncText(c, a); }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.r6f) { VIEW.r6[d.r6f] = t.value; VIEW.r6ed = null; VIEW.r6a = null; rerender(); }
+    else if (d.r6up && t.files[0]) {
+      const f = t.files[0], rd = new FileReader(), gm = /grade[\s_-]*(\d+)/i.exec(f.name);
+      rd.onload = () => { try { const wb = XLSX.read(rd.result, { type: 'array' }); VIEW.r6imp = parse(wb, f.name, gm ? gm[1] : VIEW.r6.g); if (!VIEW.r6imp.sheets.length) { VIEW.r6imp = null; toast('No sheet with the repository columns was found'); } render(); window.scrollTo(0, 0); } catch (x) { toast('Could not read that file'); } };
+      rd.readAsArrayBuffer(f); t.value = '';
+    }
+    else if (d.r6map) { VIEW.r6imp.sheets[+d.r6map].sub = t.value; rerender(); }
+    else if (d.r6ig) { const I = VIEW.r6imp; I.grade = t.value; I.sheets.forEach((sh) => { sh.sub = mapSub(sh.sheet, t.value); }); rerender(); }
+    else if (d.r6ag) { const D = VIEW.r6a; D.goals = tog(D.goals, d.r6ag); if (!D.goals.includes(d.r6ag)) { const drop = compsOf(d.r6ag).map((c) => c.id); D.comps = D.comps.filter((x) => !drop.includes(x)); D.los = D.los.filter((x) => drop.includes((loById(x) || {}).comp) === false); } rerender(); }
+    else if (d.r6ac) { const D = VIEW.r6a; D.comps = tog(D.comps, d.r6ac); if (!D.comps.includes(d.r6ac)) D.los = D.los.filter((x) => (loById(x) || {}).comp !== d.r6ac); else if (!rubN(D.rub)) D.rub = clone(compById(d.r6ac).rub); rerender(); }
+    else if (d.r6al) { VIEW.r6a.los = tog(VIEW.r6a.los, d.r6al); }
+    else if (d.t6 === 'sub') { const c = clsById(T6().cid); resetT6(c, t.value); rerender(); }
+    else if (d.t6 === 'strand') { T6().strand = t.value; }
+    else if (d.t6 === 'date') { T6().date = t.value; }
+    else if (d.t6 === 'hpc') { T6().hpc = t.checked; }
+    else if (d.t6g) { const D = T6(); D.goals = tog(D.goals, d.t6g); if (!D.goals.includes(d.t6g)) { const drop = compsOf(d.t6g).map((c) => c.id); D.comps = D.comps.filter((x) => !drop.includes(x)); D.los = D.los.filter((x) => !drop.includes((loById(x) || {}).comp)); } D.ract = D.ract && ractById(D.ract) && ractById(D.ract).comps.some((x) => D.comps.includes(x)) ? D.ract : null; rerender(); }
+    else if (d.t6c) { const D = T6(); D.comps = tog(D.comps, d.t6c); if (!D.comps.includes(d.t6c)) D.los = D.los.filter((x) => (loById(x) || {}).comp !== d.t6c); else { losOf(d.t6c).forEach((l) => { if (!D.los.includes(l.id)) D.los.push(l.id); }); if (!rubN(D.rub)) D.rub = clone(compById(d.t6c).rub); } rerender(); }
+    else if (d.t6l) { T6().los = tog(T6().los, d.t6l); }
+    else if (d.t6r !== undefined) {
+      const D = T6(); D.ract = d.t6r; const a = ractById(d.t6r);
+      if (a) { Object.assign(D, { title: a.title, desc: a.desc, rub: clone(a.rub) }); D.goals = uniq(D.goals.concat(a.goals)); D.comps = uniq(D.comps.concat(a.comps)); D.los = uniq(D.los.concat(a.los)); }
+      else { const cp = compById(D.comps[0]); Object.assign(D, { title: '', desc: '', rub: cp ? clone(cp.rub) : blankRub() }); }
+      rerender();
+    }
+    else if (d.t6eg || d.t6ec || d.t6el) {
+      const v = d.t6eg || d.t6ec || d.t6el, [cid, aid, id] = pair(v), c = clsById(cid), a = c.acts.find((x) => x.id === aid);
+      if (d.t6eg) { a.goalIds = tog(a.goalIds || [], id); if (!a.goalIds.includes(id)) { const drop = compsOf(id).map((x) => x.id); a.compIds = (a.compIds || []).filter((x) => !drop.includes(x)); a.loIds = (a.loIds || []).filter((x) => !drop.includes((loById(x) || {}).comp)); } }
+      if (d.t6ec) { a.compIds = tog(a.compIds || [], id); if (!a.compIds.includes(id)) a.loIds = (a.loIds || []).filter((x) => (loById(x) || {}).comp !== id); }
+      if (d.t6el) a.loIds = tog(a.loIds || [], id);
+      syncText(c, a); rerender();
+    }
+    else if (d.inhpc) { const [cid, aid] = pair(d.inhpc), a = clsById(cid).acts.find((x) => x.id === aid); a.inHpc = t.checked; toast(t.checked ? `“${a.title}” will print in the HPC` : `“${a.title}” left out of the HPC · its assessments stay`); rerender(); }
+    else if (d.incl) rerender();
+  });
+})();
+
+/* =====================================================================
+   ext7 · (1) Class teacher pairs who gives peer feedback to whom, per activity;
+              students see only their assigned feedback, with filters.
+          (2) Hover: codes show the goal / competency / outcome text; rubric levels show their descriptors.
+          (3) Data capture that the HPC pages need but no screen collected yet:
+              activity page details (pedagogies, assessment, other subjects, guiding questions,
+              inquiry and interaction parameters), the learner's own write-ups for secondary activities,
+              the teacher's comments for middle and secondary activities, peer appreciation,
+              Parts E–F (courses, skills, hours), the competency profile and the family photo.
+   ===================================================================== */
+(function () {
+  const pair = (v) => String(v).split('|');
+  const me = () => P().staff;
+
+  /* =====================================================================
+     1 · Peer feedback pairs
+     ===================================================================== */
+  DB.peerAlloc = {};
+  const KEYS = (c) => (c.stage === 'preparatory' ? [['card', 'Peer feedback page (two classmates per student)']] : c.acts.map((a) => [a.id, a.title]));
+  const slots = (c) => (c.stage === 'preparatory' ? 2 : 1);
+  const byName = (c, nm) => c.students.find((x) => x.info.name === nm);
+  const givenBy = (c, key, pr, i) => {
+    if (key === 'card') { const p = (pr.fp.peers || [])[i]; return p && p.name; }
+    const as = pr.as[key] || {}; return c.stage === 'foundational' ? (as.fpeer || {}).by : as.peerName;
+  };
+  function autoPair(c, key, off) {
+    const n = c.students.length, A = {};
+    c.students.forEach((pr, i) => { A[pr.id] = []; for (let k = 0; k < slots(c); k++) { const r = c.students[(i + off + k) % n]; if (r !== pr) A[pr.id].push(r.id); } });
+    return A;
+  }
+  DB.classes.forEach((c) => {
+    const M = (DB.peerAlloc[c.id] = {});
+    KEYS(c).forEach(([key], ki) => {
+      const A = autoPair(c, key, 1 + (ki % Math.max(1, c.students.length - 1)));
+      c.students.forEach((pr) => { for (let i = 0; i < slots(c); i++) { const g = byName(c, givenBy(c, key, pr, i)); if (g && g !== pr) A[pr.id][i] = g.id; } });
+      M[key] = A;
+    });
+  });
+  /* one activity per class left unpaired, so the class teacher's task shows */
+  DB.classes.forEach((c) => { const L = KEYS(c); if (L.length > 1) { const k = L[L.length - 1][0]; if (!c.students.some((pr) => givenBy(c, k, pr, 0))) delete DB.peerAlloc[c.id][k]; } });
+
+  const allocOf = (c, key) => (DB.peerAlloc[c.id] || {})[key];
+  peerItems = function (c, s) {
+    const out = [];
+    KEYS(c).forEach(([key]) => { const A = allocOf(c, key); if (!A) return;
+      c.students.forEach((pr) => { (A[pr.id] || []).forEach((rid, i) => { if (rid !== s.id) return;
+        const a = key === 'card' ? null : c.acts.find((x) => x.id === key);
+        out.push({ pr, a, slot: i, state: givenBy(c, key, pr, i) === s.info.name ? 'done' : 'open', by: givenBy(c, key, pr, i) }); }); });
+    });
+    return out;
+  };
+
+  /* class teacher: who gives feedback to whom */
+  VIEW.pk = VIEW.pk || {};
+  PAGES['ct-peers'] = () => {
+    const c = myClass(); setCls(c); const L = KEYS(c);
+    let key = VIEW.pk[c.id]; if (!L.some(([k]) => k === key)) key = (L.find(([k]) => !allocOf(c, k)) || L[0] || [])[0]; VIEW.pk[c.id] = key;
+    if (!key) return head('Peer feedback pairs') + '<div class="panel empty">No activities yet.</div>';
+    const A = allocOf(c, key), n = slots(c), cnt = {};
+    if (A) Object.values(A).forEach((L2) => L2.forEach((r) => { if (r) cnt[r] = (cnt[r] || 0) + 1; }));
+    const opt = (pr, v) => `<option value="">— choose —</option>${c.students.filter((x) => x !== pr).map((x) => `<option value="${x.id}" ${x.id === v ? 'selected' : ''}>${esc(x.info.name)}</option>`).join('')}`;
+    const status = (pr, i) => { const g = givenBy(c, key, pr, i), want = A && A[pr.id] && A[pr.id][i] && stuOf(c, A[pr.id][i]); if (!want) return '<span class="pill w">No one chosen</span>'; if (!g) return '<span class="pill o">Pending</span>'; return g === want.info.name ? '<span class="pill g">Done</span>' : `<span class="pill">Done by ${esc(g)}</span>`; };
+    const prev = L.filter(([k]) => k !== key && allocOf(c, k));
+    return head(`Peer feedback pairs · ${clsLabel(c)}`, 'Choose who gives feedback to whom for each activity. A student sees only the classmates you assign; each student gives and gets the same number of reviews when you pair automatically.') +
+      `<div class="pkbar">${L.map(([k, t]) => { const a = allocOf(c, k), done = a ? c.students.filter((pr) => (a[pr.id] || []).every((r, i) => !r || givenBy(c, k, pr, i))).length : 0;
+        return `<button class="pkchip ${k === key ? 'on' : ''}" data-pkset="${c.id}|${k}"><b>${esc(t)}</b><span>${a ? `${done}/${c.students.length} done` : 'not paired yet'}</span></button>`; }).join('')}</div>
+      <div class="panel"><h3>${esc((L.find(([k]) => k === key) || [])[1])}</h3>
+        ${A ? '' : '<div class="callout">Not paired yet. Students see nothing for this activity until you pair them.</div>'}
+        <div class="acts" style="margin:0 0 10px"><button class="btn pri sm" data-pkauto="${c.id}|${key}">Pair automatically</button><button class="btn sm" data-pkshuf="${c.id}|${key}">Shuffle</button>${prev.length ? `<select id="pkCopy">${prev.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select><button class="btn sm" data-pkcopy="${c.id}|${key}">Copy pairs from it</button>` : ''}${A ? `<button class="btn sm danger" data-pkclear="${c.id}|${key}">Clear</button>` : ''}</div>
+        <table class="tbl"><tr><th>Student who gets feedback</th>${Array.from({ length: n }, (_, i) => `<th>Feedback from${n > 1 ? ` (${i + 1})` : ''}</th><th>Status</th>`).join('')}<th>Gives</th></tr>
+        ${c.students.map((pr) => `<tr><td><b>${esc(pr.info.name)}</b></td>${Array.from({ length: n }, (_, i) => { const v = A && A[pr.id] ? A[pr.id][i] : ''; return `<td><select data-pkpair="${c.id}|${key}|${pr.id}|${i}" class="${v && cnt[v] > n ? 'warn' : ''}">${opt(pr, v)}</select></td><td>${status(pr, i)}</td>`; }).join('')}
+          <td>${cnt[pr.id] || 0}${(cnt[pr.id] || 0) > n ? ' <span class="pill w">too many</span>' : ''}</td></tr>`).join('')}</table>
+        <p class="note">“Gives” is how many reviews that student writes for this activity. Changing a pair after feedback is written keeps what was written; the status shows who wrote it.</p></div>`;
+  };
+
+  /* student: only what is assigned, with filters */
+  VIEW.pf = VIEW.pf || { st: 'open', sub: 'all', who: 'all', q: '' };
+  const ini = (n) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
+  const _peerForm = peerForm;
+  peerForm = function (c, s, it) {
+    let h = _peerForm(c, s, it);
+    if (c.stage === 'secondary' && it.a && ['inquiry', 'interaction'].includes(typeOf(it.a))) {
+      const pr = it.pr, base = `as.${it.a.id}`, v = getP(pr, `${base}.pWords`) || '';
+      h = h.replace('</div><div class="acts"><button class="btn pri" data-peerdone="1">', `<div class="fld" style="margin-top:8px"><label class="l">Words of appreciation / encouragement for ${esc(pr.info.name.split(' ')[0])}</label><textarea data-p="${base}.pWords" rows="2">${esc(v)}</textarea></div></div><div class="acts"><button class="btn pri" data-peerdone="1">`);
+    }
+    return h;
+  };
+  PAGES['stu-peer'] = () => {
+    const [c, s] = me2(); setCls(c, s.id);
+    const all = peerItems(c, s), F = VIEW.pf;
+    const subs = [...new Set(all.filter((x) => x.a).map((x) => x.a.subject))];
+    const L = all.filter((x) => (F.st === 'all' || x.state === F.st) && (F.sub === 'all' || (x.a && x.a.subject === F.sub)) && (F.who === 'all' || x.pr.id === F.who) && (!F.q || (x.pr.info.name + ' ' + (x.a ? x.a.title : '')).toLowerCase().includes(F.q.toLowerCase())));
+    const sel = VIEW.peerKey && all.find((x) => `${x.pr.id}|${x.a ? x.a.id : ''}` === VIEW.peerKey);
+    const n = (st) => all.filter((x) => x.state === st).length;
+    const chipB = (k, lab, cnt) => `<button class="pfchip ${F.st === k ? 'on' : ''}" data-pfst="${k}">${lab}<span>${cnt}</span></button>`;
+    return head('Peer feedback', `Your class teacher has chosen the classmates you give feedback to${c.stage === 'preparatory' ? '' : ', activity by activity'}. Your feedback appears only in that classmate’s HPC, with your name.`) +
+      (sel ? peerForm(c, s, sel) + '<div class="acts" style="margin:-4px 0 14px"><button class="btn sm" data-pfclose="1">← Back to the list</button></div>' : '') +
+      `<div class="panel pfwrap"><div class="pftop"><div class="pfchips">${chipB('open', 'To do', n('open'))}${chipB('done', 'Done', n('done'))}${chipB('all', 'All', all.length)}</div>
+        <div class="pfsel">${subs.length ? `<label class="fsel"><span>Subject</span><select data-pf="sub"><option value="all">All subjects</option>${subs.map((x) => `<option value="${esc(x)}" ${F.sub === x ? 'selected' : ''}>${esc(short(x))}</option>`).join('')}</select></label>` : ''}
+          <label class="fsel"><span>Classmate</span><select data-pf="who"><option value="all">Everyone assigned</option>${[...new Set(all.map((x) => x.pr))].map((x) => `<option value="${x.id}" ${F.who === x.id ? 'selected' : ''}>${esc(x.info.name)}</option>`).join('')}</select></label>
+          <label class="fsel fq"><span>Search</span><input type="search" data-pf="q" value="${esc(F.q)}" placeholder="Name or activity"></label></div></div>
+        ${L.length ? `<div class="pfgrid">${L.map((x) => { const k = `${x.pr.id}|${x.a ? x.a.id : ''}`;
+          return `<div class="pfcard ${x.state}"><div class="pfav">${x.pr.info.photo ? `<img src="${x.pr.info.photo}" alt="">` : esc(ini(x.pr.info.name))}</div><div class="pfb"><b>${esc(x.pr.info.name)}</b>
+            <div class="pfa">${x.a ? `${esc(x.a.title)}<span>${esc(short(x.a.subject))} · ${staffName(x.a.owner)} · ${fmtD(x.a.date)}</span>` : `Peer feedback page<span>place ${x.slot + 1} of 2</span>`}</div></div>
+            <div class="pfr"><span class="pill ${x.state === 'done' ? 'g' : 'o'}">${x.state === 'done' ? 'Done' : 'To do'}</span><button class="btn sm ${x.state === 'open' ? 'pri' : ''}" data-peeropen="${k}">${x.state === 'open' ? 'Give feedback' : 'Edit'}</button></div></div>`; }).join('')}</div>`
+          : `<div class="empty">${all.length ? 'Nothing matches these filters.' : 'No feedback assigned to you yet. Your class teacher pairs classmates for each activity.'}</div>`}</div>`;
+  };
+  const me2 = () => { const c = clsById(P().classId); return [c, stuOf(c, P().sid)]; };
+
+  /* =====================================================================
+     2 · Hover text for rubric levels
+     ===================================================================== */
+  window.rubTip = (a) => `<span class="r6chip" data-tip="${esc(ABIL.map((ab) => `${ab}\nBeginner: ${((a.rub || {})[ab] || {}).B || '–'}\nProficient: ${((a.rub || {})[ab] || {}).P || '–'}\nAdvanced: ${((a.rub || {})[ab] || {}).A || '–'}`).join('\n\n'))}">Rubric ⓘ</span>`;
+  const ABfrom = (k) => (ABIL.includes(k) ? k : { A: 'Awareness', S: 'Sensitivity', C: 'Creativity' }[k]);
+  function decorate() {
+    if (!SESSION || !['st-acts', 'ct-student'].includes(VIEW.page)) return;
+    document.querySelectorAll('.lvl').forEach((el) => {
+      const inp = el.querySelector('input[data-p]'); if (!inp) return; const ks = inp.dataset.p.split('.'); const ab = ABfrom(ks[ks.length - 1]); if (!ab) return;
+      const aid = ks[1], a = (DATA.acts || []).find((x) => x.id === aid); if (!a) return; const r = (a.rub || {})[ab] || {};
+      el.querySelectorAll('label').forEach((lb) => { const k = lb.className.trim(); if (['B', 'P', 'A'].includes(k) && r[k]) lb.setAttribute('data-tip', `${ab} · ${{ B: 'Beginner', P: 'Proficient', A: 'Advanced' }[k]}\n${r[k]}`); });
+      const row = el.closest('tr, .lrow'); const lab = row && row.querySelector('td b, span > b'); if (lab && !lab.dataset.tip && (r.B || r.P || r.A)) lab.setAttribute('data-tip', `${ab}\nBeginner: ${r.B || '–'}\nProficient: ${r.P || '–'}\nAdvanced: ${r.A || '–'}`);
+    });
+  }
+
+  /* =====================================================================
+     3 · Data capture the HPC pages need
+     ===================================================================== */
+  const v7 = (o, p) => { const x = getP(o, p); return x == null ? '' : x; };
+  const aT = (c, a, lab, p, rows) => `<div class="fld"><label class="l">${lab}</label>${rows ? `<textarea rows="${rows}" data-a7="${c.id}|${a.id}|${p}">${esc(v7(a, p))}</textarea>` : `<input type="text" data-a7="${c.id}|${a.id}|${p}" value="${esc(v7(a, p))}">`}</div>`;
+  const aChk = (c, a, lab, p, opts) => `<div class="fld"><label class="l">${lab}</label><div class="chk">${opts.map((x) => `<label><input type="checkbox" data-a7arr="${c.id}|${a.id}|${p}" value="${esc(x)}" ${(getP(a, p) || []).includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>`;
+  const aSel = (c, a, lab, p, opts) => `<div class="fld"><label class="l">${lab}</label><select data-a7="${c.id}|${a.id}|${p}"><option value="">—</option>${opts.map((x) => `<option ${x === v7(a, p) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`;
+  const params = (c, a, p, bank, n, title) => `<div><div class="note" style="margin-bottom:4px"><b>${title}</b></div>${Array.from({ length: n }, (_, i) => `<input class="pinp" list="dl7_${bank}" data-a7="${c.id}|${a.id}|${p}.${i}" value="${esc((getP(a, p) || [])[i] || '')}" placeholder="Parameter ${i + 1}" style="width:100%;margin-bottom:4px">`).join('')}</div>`;
+  const KAB2 = { A: 'Awareness', S: 'Sensitivity', C: 'Creativity' };
+  function missingAct(c, a) {
+    const m = [];
+    if (['foundational', 'preparatory', 'middle'].includes(c.stage) && !String(a.assess || '').trim()) m.push('assessment');
+    if (['middle', 'secondary'].includes(c.stage) && !(a.approach || []).length) m.push(c.stage === 'middle' ? 'approach' : 'pedagogies');
+    if (c.stage === 'secondary') { const T = typeOf(a);
+      if (T === 'project' && !String(a.guideQ || '').trim()) m.push('guiding questions');
+      if (T === 'inquiry' && [1, 2, 3].some((st) => ['A', 'S', 'C'].some((k) => !((((a.extra || {})[st] || {})[k]) || []).filter(Boolean).length))) m.push('stage parameters');
+      if (T === 'interaction') { if (!a.itype) m.push('type of interaction'); if (['A', 'S', 'C'].some((k) => (((a.params || {})[k]) || []).filter(Boolean).length < 5)) m.push('5 parameters per ability'); } }
+    return m;
+  }
+  window.actExtra = (c, a) => {
+    const st = c.stage, T = st === 'secondary' ? typeOf(a) : '', miss = missingAct(c, a);
+    let f = '';
+    if (st !== 'secondary') f += `<div class="g g2">${aT(c, a, st === 'middle' ? 'Assessment (how you will assess this activity)' : 'Assessment (what you will look for)', 'assess', 3)}<div></div></div>`;
+    if (st === 'middle' || st === 'secondary') f += `<div class="g g2" style="margin-top:8px;grid-template-columns:3fr 1fr">${aChk(c, a, st === 'middle' ? 'Approach of the activity' : 'Pedagogies (tick all that apply)', 'approach', SHARED.APPROACH)}${aT(c, a, 'Any other', 'approachOther')}</div>`;
+    if (st === 'secondary') {
+      f += `<div style="margin-top:8px">${aChk(c, a, 'Other subjects this activity covers', 'subjects2', STAGES.secondary.subjects.filter((x) => x !== a.subject))}</div>`;
+      if (T === 'project') f += `<div style="margin-top:8px">${aT(c, a, 'Guiding questions (printed on the project page)', 'guideQ', 3)}</div>`;
+      if (T === 'inquiry') f += `<div class="sub">Additional teacher parameters · two per ability for each stage (NCERT suggestions in the list, or write your own)</div>${[1, 2, 3].map((n) => `<div class="stage"><h4>Stage ${n}</h4><div class="grid3">${['A', 'S', 'C'].map((k) => params(c, a, `extra.${n}.${k}`, `inqx${n}${k}`, 2, KAB2[k])).join('')}</div></div>`).join('')}`;
+      if (T === 'interaction') f += `<div class="g g4" style="margin-top:8px">${aSel(c, a, 'Type of interaction', 'itype', SHARED.INTER_TYPES.concat(['Any other']))}${aT(c, a, 'If any other', 'itypeOther')}${aT(c, a, 'Duration', 'duration')}<div></div></div>
+        <div class="g g2" style="margin-top:8px">${aT(c, a, 'Prior preparation / planning / review / recap', 'prep', 3)}${aT(c, a, 'Materials needed', 'materials', 3)}</div>
+        <div class="sub">Teacher assessment parameters · five per ability</div><div class="grid3">${['A', 'S', 'C'].map((k) => params(c, a, `params.${k}`, `intbank${k}`, 5, KAB2[k])).join('')}</div>`;
+    }
+    const dl = [];
+    [1, 2, 3].forEach((n) => ['A', 'S', 'C'].forEach((k) => dl.push([`inqx${n}${k}`, ((BANKS[`inq.x${n}`] || {})[k]) || []])));
+    ['A', 'S', 'C'].forEach((k) => dl.push([`intbank${k}`, ((BANKS['int.bank'] || {})[k]) || []]));
+    return `<details class="a7box" ${VIEW.a7open === a.id ? 'open' : ''} data-a7open="${a.id}"><summary><b>Activity page details</b> <span class="note">printed on the HPC page for this activity</span> ${miss.length ? `<span class="pill o">Missing: ${miss.join(', ')}</span>` : '<span class="pill g">Complete</span>'}</summary>
+      ${dl.map(([id, o]) => `<datalist id="dl7_${id}">${o.map((x) => `<option value="${esc(x)}">`).join('')}</datalist>`).join('')}<div style="margin-top:8px">${f}</div></details>`;
+  };
+  /* teacher's comments on each student's work (middle and secondary) */
+  window.assessExtra = (c, a) => {
+    const base = `as.${a.id}`;
+    if (c.stage === 'middle') return `<div class="stage"><h4>Teacher’s feedback</h4>${checks('Areas of strength', `${base}.str`, SHARED.STRENGTHS)}<div style="margin-top:6px">${txt('Any other', `${base}.strOther`)}</div>
+      <div style="margin-top:8px">${checks('Barrier(s) to success', `${base}.bar`, SHARED.BARRIERS)}</div><div style="margin-top:6px">${txt('Any other', `${base}.barOther`)}</div>
+      <div class="g g2" style="margin-top:8px">${area('How I can help the student progress further?', `${base}.help`, { rows: 3 })}<div></div></div></div>`;
+    if (c.stage !== 'secondary') return '';
+    const T = typeOf(a);
+    if (T === 'project') return `<div class="stage"><h4>Teacher’s comments</h4><div class="g g2">${area('Stage 1 · Brief comments and pedagogical interventions recommended', `${base}.c1`, { rows: 2 })}${area('Stage 2 · Brief comments and pedagogical interventions recommended', `${base}.c2`, { rows: 2 })}
+      ${area("The learner's most important contribution to the project was…", `${base}.tContrib`, { rows: 2 })}${area('To perform better in future projects, the learner should work on…', `${base}.tWork`, { rows: 2 })}</div></div>`;
+    if (T === 'inquiry') return `<div class="stage"><h4>Teacher’s comments</h4><div class="g g3">${[1, 2, 3].map((n) => area(`Stage ${n} · Brief comments and pedagogical interventions`, `${base}.c${n}`, { rows: 2 })).join('')}</div>${area('Final comments by the teacher', `${base}.tFinal`, { rows: 2 })}</div>`;
+    return `<div class="stage"><h4>Teacher’s comments</h4><div class="g g2">${area('Brief comments and pedagogical interventions recommended', `${base}.c1`, { rows: 2 })}${area('Words of appreciation for the learner about their performance', `${base}.tWords`, { rows: 2 })}</div></div>`;
+  };
+  /* the learner's own write-up for secondary activities */
+  function stuWrite(c, a) {
+    const base = `as.${a.id}`, T = typeOf(a);
+    if (T === 'project') return `<div class="stage"><h4>Stage 1 · Brainstorming and ideation</h4><div class="g g2">${area('What do I know?', `${base}.know`, { rows: 2 })}${area('What do I need to find out?', `${base}.findOut`, { rows: 2 })}${area('Project schedule (Day 1 – Day 10, one per line)', `${base}.schedule`, { rows: 4 })}${area('Roles of group members', `${base}.roles`, { rows: 4 })}</div>${area('Possible barriers to doing the project', `${base}.pbar`, { rows: 2 })}</div>
+      <div class="stage"><h4>After the project</h4><div class="g g3">${area('What did I learn from this project?', `${base}.lLearn`, { rows: 2 })}${area('What was the most enjoyable part?', `${base}.lEnjoy`, { rows: 2 })}${area('Three strengths I demonstrated', `${base}.lStr`, { rows: 2 })}${area('What were the challenges I faced?', `${base}.lCh`, { rows: 2 })}${area('Two areas of improvement I identified', `${base}.lImp`, { rows: 2 })}${area('Some questions I still have…', `${base}.lQ`, { rows: 2 })}</div>${area('How could my teacher make this project more interesting?', `${base}.lMod`, { rows: 2 })}</div>`;
+    if (T === 'inquiry') return `<div class="stage"><h4>My inquiry</h4><div class="g g3">${area('Hypothesis', `${base}.hyp`, { rows: 2 })}${area('Guiding questions', `${base}.guideQ`, { rows: 2 })}${area('Evidence to support or negate the hypothesis', `${base}.evidence`, { rows: 2 })}${area('Analysis and synthesis', `${base}.analysis`, { rows: 2 })}${area('What do I know?', `${base}.know`, { rows: 2 })}${area('What do I need to do?', `${base}.needDo`, { rows: 2 })}${area('What do I need to find out?', `${base}.findOut`, { rows: 2 })}${area('Conclusion', `${base}.conclusion`, { rows: 2 })}${area('Discussions', `${base}.discussion`, { rows: 2 })}</div>${area('Research task schedule (Day 1 – Day 10, one per line)', `${base}.schedule`, { rows: 3 })}</div>
+      <div class="stage"><h4>Reflections</h4><div class="g g2">${area('What problems did I face in Stage 1?', `${base}.l1Prob`, { rows: 2 })}${area('How did I solve them? What help do I still need?', `${base}.l1Solve`, { rows: 2 })}</div>${area('Stage 2 · Words of appreciation / encouragement for myself', `${base}.lWords`, { rows: 2 })}
+        <div class="g g3" style="margin-top:8px">${area('What did I learn?', `${base}.lLearn`, { rows: 2 })}${area('Most enjoyable part', `${base}.lEnjoy`, { rows: 2 })}${area('Least enjoyable part', `${base}.lLeast`, { rows: 2 })}${area('Three strengths I demonstrated', `${base}.lStr`, { rows: 2 })}${area('Three areas of improvement', `${base}.lImp`, { rows: 2 })}${area('Questions I still have…', `${base}.lQ`, { rows: 2 })}</div>${area('How could my teacher modify this inquiry?', `${base}.lMod`, { rows: 2 })}</div>`;
+    return `<div class="stage"><h4>My words</h4>${area('Words of appreciation / encouragement for myself', `${base}.lWords`, { rows: 2 })}</div>`;
+  }
+  const _stuActs = PAGES['stu-acts'];
+  PAGES['stu-acts'] = () => {
+    const [c, s] = me2();
+    if (c.stage !== 'secondary') return _stuActs();
+    setCls(c, s.id);
+    return head('Activities & reflections', 'Fill in your own part of each activity: your plan, your inquiry and your reflections. Your answers go on your own HPC pages.') + c.acts.filter((a) => a.inHpc !== false).map((a) => {
+      const base = `as.${a.id}`, grids = SCORE[typeOf(a)].roles.Student.parts.map(([p, bank, label]) => `<div class="stage"><h4>${label}</h4>${tickGrid(a, base, p, bank)}</div>`).join('');
+      return `<details class="actcard" ${VIEW.actId === a.id ? 'open' : ''}><summary class="acthead"><b>${esc(a.title)}</b><span class="note">${esc(short(a.subject))} · ${TYPES[typeOf(a)]} · ${fmtD(a.date)}</span></summary><div class="actbody">${stuWrite(c, a)}${grids}</div></details>`; }).join('');
+  };
+  /* Parts E–F for secondary students (the student fills, the class teacher checks) */
+  const _nav = navFor;
+  navFor = function () {
+    const n = _nav(), p = P();
+    if (p.role === 'student' && clsById(p.classId).stage === 'secondary') { const i = n.findIndex(([k]) => k === 'stu-peer'); n.splice(i + 1, 0, ['stu-ef', 'Courses, skills & hours']); }
+    if (p.role === 'ct' && myClasses().length) n.push(['st-acts', 'My subjects · activities'], ['st-marks', 'My subjects · marks & remarks']);
+    if (p.role === 'ct') { const c = clsById(p.classId); const un = KEYS(c).filter(([k]) => !allocOf(c, k)).length; const i = n.findIndex(([k]) => k === 'ct-hpcpick'); n.splice(i + 1, 0, ['ct-peers', `Peer feedback pairs${un ? ` <span class="cnt">${un}</span>` : ''}`]); }
+    return n;
+  };
+  PAGES['stu-ef'] = () => { const [c, s] = me2(); setCls(c, s.id); return head('Courses, skills & hours', 'Parts E and F of your HPC: online courses, skill training in the community and the hours you spend. Your class teacher checks them before the card is compiled.') + tabEF(s); };
+  /* class teacher: Parts E–F check and the competency profile (secondary); family photo (foundational) */
+  const _ctStu = PAGES['ct-student'];
+  PAGES['ct-student'] = () => {
+    const c = myClass(), want = VIEW.tab, mine = c.stage === 'secondary' && ['ef', 'comp'].includes(want);
+    if (mine) VIEW.tab = 'info';
+    let h = _ctStu();
+    if (c.stage === 'secondary') {
+      if (mine) VIEW.tab = want;
+      const extra = [['ef', 'Parts E–F · courses & hours'], ['comp', 'Competency profile']];
+      h = h.replace(/(<div class="tabs">[\s\S]*?)(<\/div>)/, (m, a, b) => (mine ? a.replace(/aria-selected="true"/g, 'aria-selected="false"') : a) + extra.map(([k, l]) => `<button class="tab" data-tab2="${k}" aria-selected="${VIEW.tab === k}">${l}</button>`).join('') + b);
+      if (mine) { const s = S(), i = h.indexOf('<div class="tabs">'), j = h.indexOf('</div>', i) + 6; h = h.slice(0, j) + (want === 'ef' ? `<div class="callout">Filled by the student; check and correct before compiling.</div>${tabEF(s)}` : tabComp(s)); }
+    }
+    if (c.stage === 'foundational' && VIEW.tab === 'profile') { const s = S(); h += famBox(s); }
+    return h;
+  };
+  const famBox = (s) => `<div class="panel"><h3>Me and my family · photograph</h3><p class="h">Printed on the “All about me” page. Shared by the parent, or added here by the class teacher.</p><div class="g" style="grid-template-columns:auto 1fr;align-items:center;gap:14px"><div class="photo fam">${(s.fp || {}).family ? `<img src="${s.fp.family}" alt="">` : 'No photo yet'}</div><label class="btn">${(s.fp || {}).family ? 'Change photo' : 'Add family photo'}<input type="file" accept="image/*" data-fam="${s.id}" hidden></label></div></div>`;
+  const _parCard = PAGES['par-card'];
+  PAGES['par-card'] = () => { const [c, s] = me2(); const h = _parCard(); return c.stage === 'foundational' ? h + famBox(s) : h; };
+
+  /* class teacher's view of the activity also shows what is missing on the page */
+  const _ctActs = PAGES['ct-acts'];
+  PAGES['ct-acts'] = () => _ctActs();
+
+  /* notifications: unpaired activities for the class teacher; missing page details for the teacher */
+  const _notes = window.hpcNotes;
+  window.hpcNotes = function (p) {
+    const N = _notes(p);
+    if (p.role === 'ct') { const c = clsById(p.classId), un = KEYS(c).filter(([k]) => !allocOf(c, k)); if (un.length) N.todo.push({ src: 'c', todo: true, id: 'pk', ico: '🤝', title: `Pair students for peer feedback · ${un.length} activit${un.length > 1 ? 'ies' : 'y'}`, sub: un.map(([, t]) => t).join(', '), go: 'ct-peers', n: un.length }); }
+    if (p.role === 'st') { const L = myClasses().flatMap((c) => c.acts.filter((a) => a.owner === p.staff && a.inHpc !== false && missingAct(c, a).length).map((a) => [c, a])); if (L.length) N.todo.push({ src: 'e', todo: true, id: 'a7', ico: '🧾', title: `${L.length} activit${L.length > 1 ? 'ies need' : 'y needs'} page details for the HPC`, sub: L.map(([c, a]) => `${a.title} (${clsLabel(c)}): ${missingAct(c, a).join(', ')}`).join(' · '), go: 'st-acts', n: L.length }); }
+    return N;
+  };
+
+  /* demo: fill the activity page details for the sample activities, so the cards print fully */
+  const seedA = { xmath1: { assess: 'Observe how each pair measures, records fractions and explains their recipe change; check the recipe card.', approach: ['Experiential learning', 'Toy-based'] }, xeng1: { assess: 'Letter checked for format, purpose and audience; class reading of the best lines.', approach: ['Art-integrated'] }, xsci1: { assess: 'Lab record: prediction, observation table and conclusion; group discussion.', approach: ['Experiential learning'] },
+    xproj1: { approach: ['Skill-based learning', 'Experiential learning'], guideQ: 'How much fencing and soil will the garden need?\nWhich layout gives the most growing area for the budget?\nWho will look after the garden through the year?', subjects2: ['Science Education'] },
+    xinq1: { approach: ['Experiential learning', 'Cross cutting theme integrated'], subjects2: ['Science Education'] }, xint1: { approach: ['Drama/Theatre-integrated'], itype: 'Debate', duration: '40 minutes', prep: 'Teams researched both sides for two days and prepared three points each.', materials: 'Timer, speaker cards, scoring sheet' } };
+  ['fa1', 'fa2', 'fa3', 'pa1', 'pa2', 'pa3', 'fmusic2', 'pdance4'].forEach((id) => { seedA[id] = seedA[id] || {}; });
+  Object.assign(seedA.fa1, { assess: 'Observe balance and control on the hopscotch path; note who needs a hand to finish.' }); Object.assign(seedA.fa2, { assess: 'Children name and sort shapes; teacher notes who explains the sorting rule.' }); Object.assign(seedA.fa3, { assess: 'Listen to each child retell the story in order with picture cards.' });
+  Object.assign(seedA.pa1, { assess: 'Letter checked for greeting, three sentences and closing; children read it aloud.' }); Object.assign(seedA.pa2, { assess: 'Measurements recorded in the table; pairs explain how they measured.' }); Object.assign(seedA.pa3, { assess: 'Water-use survey sheet and the group’s two suggestions.' });
+  Object.assign(seedA.fmusic2, { assess: 'Children sing in tune and clap on the beat with a partner.' }); Object.assign(seedA.pdance4, { assess: 'Each child shows three moves for an animal and keeps to the drum beat.' });
+  DB.classes.forEach((c) => c.acts.forEach((a) => { const o = seedA[a.id]; if (o) Object.keys(o).forEach((k) => { if (!(Array.isArray(a[k]) ? a[k].length : a[k])) a[k] = o[k]; }); }));
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.pkset) { const [cid, k] = pair(d.pkset); VIEW.pk[cid] = k; rerender(); }
+    else if (d.pkauto || d.pkshuf) { const [cid, k] = pair(d.pkauto || d.pkshuf), c = clsById(cid), n = c.students.length; const off = d.pkshuf ? 1 + Math.floor(Math.random() * (n - 1)) : 1; DB.peerAlloc[cid][k] = autoPair(c, k, off); c.students.forEach((x) => notify('student', 'Your class teacher assigned peer feedback')); toast('Paired · every student gives and gets ' + slots(c)); rerender(); }
+    else if (d.pkcopy) { const [cid, k] = pair(d.pkcopy), src = ($('#pkCopy') || {}).value; DB.peerAlloc[cid][k] = JSON.parse(JSON.stringify(DB.peerAlloc[cid][src])); toast('Pairs copied'); rerender(); }
+    else if (d.pkclear) { const [cid, k] = pair(d.pkclear); delete DB.peerAlloc[cid][k]; toast('Pairs cleared · students see nothing for this activity'); rerender(); }
+    else if (d.pfst) { VIEW.pf.st = d.pfst; rerender(); }
+    else if (d.pfclose) { VIEW.peerKey = null; rerender(); }
+    else if (d.peerdone) { VIEW.peerKey = null; }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.pkpair) { const [cid, k, sid, i] = pair(d.pkpair); const M = DB.peerAlloc[cid]; if (!M[k]) M[k] = {}; (M[k][sid] = M[k][sid] || [])[+i] = t.value; rerender(); }
+    else if (d.pf && d.pf !== 'q') { VIEW.pf[d.pf] = t.value; rerender(); }
+    else if (d.a7arr) { const [cid, aid, p] = pair(d.a7arr), a = clsById(cid).acts.find((x) => x.id === aid), arr = getP(a, p) || []; const i = arr.indexOf(t.value); if (t.checked && i < 0) arr.push(t.value); if (!t.checked && i >= 0) arr.splice(i, 1); setP(a, p, arr); VIEW.a7open = aid; rerender(); }
+    else if (d.a7 && t.tagName === 'SELECT') { const [cid, aid, p] = pair(d.a7), a = clsById(cid).acts.find((x) => x.id === aid); setP(a, p, t.value); VIEW.a7open = aid; rerender(); }
+    else if (d.fam && t.files[0]) { readImg(t, (src) => { const c = clsById(P().classId) || DATA, s = stuOf(c, d.fam) || S(); s.fp = s.fp || {}; s.fp.family = src; toast('Family photo saved'); render(); }); }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.a7 && t.tagName !== 'SELECT') { const [cid, aid, p] = pair(d.a7), a = clsById(cid).acts.find((x) => x.id === aid); setP(a, p, t.value); }
+    else if (d.pf === 'q') { VIEW.pf.q = t.value; const pos = t.selectionStart; rerender(); const n = $('[data-pf="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { /* */ } } }
+  });
+  document.addEventListener('toggle', (e) => { const t = e.target; if (t.dataset && t.dataset.a7open) VIEW.a7open = t.open ? t.dataset.a7open : null; }, true);
+  /* Parts E–F rows: add, remove, completed */
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.addrow) { const s = S(); (s[d.addrow] = s[d.addrow] || []).push({}); rerender(); }
+    else if (d.delrow) { const [k, i] = d.delrow.split('.'); S()[k].splice(+i, 1); rerender(); } });
+  document.addEventListener('change', (e) => { const t = e.target; if (SESSION && t.dataset && t.dataset.bool) setP(S(), t.dataset.bool, t.checked); });
+
+  /* one floating tooltip for anything with data-tip (codes, rubric levels) */
+  const tipbox = document.createElement('div'); tipbox.id = 'tipbox'; tipbox.hidden = true; document.body.appendChild(tipbox);
+  document.addEventListener('mouseover', (e) => { const el = e.target.closest && e.target.closest('[data-tip]'); if (!el) { tipbox.hidden = true; return; }
+    const [h, ...rest] = el.dataset.tip.split('\n'); tipbox.innerHTML = `<b>${esc(h)}</b>${esc(rest.join('\n'))}`; tipbox.hidden = false;
+    const r = el.getBoundingClientRect(), w = tipbox.offsetWidth, hh = tipbox.offsetHeight; let x = Math.min(r.left, window.innerWidth - w - 10), y = r.bottom + 6; if (y + hh > window.innerHeight - 8) y = r.top - hh - 6; tipbox.style.left = Math.max(8, x) + 'px'; tipbox.style.top = Math.max(8, y) + 'px'; });
+  document.addEventListener('scroll', () => { tipbox.hidden = true; }, true);
+  const _render = render;
+  render = function () { _render(); decorate(); };
 })();
 
 </script>
