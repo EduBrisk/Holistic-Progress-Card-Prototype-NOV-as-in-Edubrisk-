@@ -2193,7 +2193,7 @@ PAGES['eb-start'] = () => head('Start HPC for a school', 'The first question dec
     <button class="btn pri" id="bNewSchool">Start onboarding</button></div>`;
 PAGES['eb-template'] = () => head('School Data Excel', 'One workbook per school per year. Path A schools get it blank; Path B schools get it prefilled from EduBrisk with gaps highlighted.') +
   `<div class="panel"><table class="tbl"><tr><th>Sheet</th><th>One row per</th><th>Main columns</th></tr>
-  ${[['School', 'School', 'Name, address, UDISE+, affiliation, board, logo, academic year, term dates'], ['Staff', 'Staff member', 'Name, email, mobile, staff code, role (principal, coordinator, teacher, other staff)'], ['Classes', 'Division', 'Grade, division, class teacher’s staff code'], ['Subject mapping', 'Subject per division', 'Grade, division, subject, subject teacher’s staff code'], ['Students', 'Student', 'Admission no., name, date of birth, gender, grade, division, roll no., APAAR ID'], ['Parents', 'Parent', 'Admission no. of the child, name, relation, mobile, email, preferred language']].map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+  ${[['School', 'School', 'Name, address, UDISE+, affiliation, board, logo, academic year, term dates'], ['Staff', 'Staff member', 'Name, email, mobile, staff code, role (principal, coordinator, subject teacher; co-curricular teacher: music, dance, visual art, theatre, yoga, PE; support staff: librarian, counsellor, sports coach, special educator, club coordinator)'], ['Classes', 'Division', 'Grade, division, class teacher’s staff code'], ['Subject mapping', 'Subject per division', 'Grade, division, subject, subject teacher’s staff code'], ['Students', 'Student', 'Admission no., name, date of birth, gender, grade, division, roll no., APAAR ID'], ['Parents', 'Parent', 'Admission no. of the child, name, relation, mobile, email, preferred language']].map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
   <div class="acts"><button class="btn pri" data-dl="blank">Download blank template</button><button class="btn" data-dl="prefilled">Download prefilled example</button></div></div>`;
 
 /* =====================================================================
@@ -2301,7 +2301,7 @@ function actsOverview(c, s) {
 }
 PAGES['ct-approve'] = () => {
   const c = myClass(); const L = DB.entries.filter((e) => e.classId === c.id && (e.status === 'pending' || e.status === 'held'));
-  return head('Approvals', 'Anything written by a classmate, a parent or other staff waits here before it joins a student’s story.') +
+  return head('Approvals', 'Anything written by a classmate, a parent or support staff waits here before it joins a student’s story.') +
     (L.length ? L.map((e) => { const s = stuOf(c, e.sid); return `<div class="panel"><div class="row2"><b>${esc(e.author)}</b> <span class="note">(${esc(e.role)})</span> about <b>${esc(s.info.name)}</b> · ${fmtD(e.date)} ${statePill2(e.status)}</div><p>${esc(e.text)}</p>${e.reason ? `<p class="note">Held: ${esc(e.reason)}</p>` : ''}
       <div class="acts"><button class="btn pri sm" data-appr="${e.id}">Approve</button><input type="text" class="inl" id="hr_${e.id}" placeholder="Reason to send back"><button class="btn sm" data-hold="${e.id}">Hold with reason</button><button class="btn sm danger" data-decline="${e.id}">Decline</button></div></div>`; }).join('') : '<div class="panel empty">Nothing waiting. 🎉</div>');
 };
@@ -2325,8 +2325,8 @@ PAGES['ct-acts'] = () => { const c = myClass(); setCls(c); return head(`Activiti
 /* =====================================================================
    Subject teacher
    ===================================================================== */
-const myClasses = () => DB.classes.filter((c) => Object.values(c.subjectTeachers).includes(P().staff));
-const mySubjects = (c) => Object.keys(c.subjectTeachers).filter((k) => c.subjectTeachers[k] === P().staff);
+let myClasses = () => DB.classes.filter((c) => Object.values(c.subjectTeachers).includes(P().staff));
+let mySubjects = (c) => Object.keys(c.subjectTeachers).filter((k) => c.subjectTeachers[k] === P().staff);
 PAGES['st-home'] = () => head('My divisions', `${staffName(P().staff)} · you see only your subjects in the divisions you teach.`) +
   myClasses().map((c) => { const subs = mySubjects(c); const missing = c.students.filter((s) => !subs.some((sub) => DB.entries.some((e) => e.sid === s.id && e.subject === sub && e.status === 'approved') || c.acts.some((a) => a.subject === sub && teacherAssessed(c, a, s))));
     return `<div class="panel"><h3>${clsLabel(c)} · ${subs.map(short).join(', ')}</h3><div class="tiles">${tile(c.students.length, 'Students')}${tile(c.acts.filter((a) => subs.includes(a.subject)).length, 'Activities')}${tile(missing.length, 'With no entry from you', missing.length ? 'o' : 'g')}${tile(fmtD(DB.settings.t1[1]), 'Due')}</div>
@@ -2482,9 +2482,10 @@ function sheetDl(kind) {
   } else {
     add('Read me', [['EduBrisk HPC · School Data Excel'], ['One workbook per school per year. Keep sheet names and column headings.'], [pre ? 'Prefilled from EduBrisk. Yellow columns are gaps HPC needs: fill only those.' : 'Fill every sheet; staff codes link classes and subjects to teachers.']]);
     add('School', [['Name', 'Address', 'Village/Ward', 'BRC', 'CRC', 'District', 'State', 'Pin', 'UDISE+', 'Affiliation no.', 'Academic year', 'Term 1 start', 'Term 1 end', 'Term 2 start', 'Term 2 end']].concat(pre ? [[DB.school.name, DB.school.lines[0], DB.school.village, DB.school.brc, DB.school.crc, DB.school.district, DB.school.state, DB.school.pin, DB.school.udise, 'DEMO-0001', DB.session, DB.settings.t1[0], DB.settings.t1[1], DB.settings.t2[0], DB.settings.t2[1]]] : []));
-    add('Staff', [['Staff code', 'Name', 'Email', 'Mobile', 'Role']].concat(pre ? DB.staff.map((s) => [s.code, s.name, s.id + '@demo.school', '', 'Teacher']) : []));
+    add('Staff', [['Staff code', 'Name', 'Email', 'Mobile', 'Group (Teaching / Support)', 'Designation']].concat(pre ? DB.staff.map((s) => [s.code, s.name, s.id + '@demo.school', '', s.other ? 'Support' : 'Teaching', s.desig || s.other || 'Teacher']) : []));
     add('Classes', [['Grade', 'Division', 'Stage', 'Class teacher staff code']].concat(pre ? DB.classes.map((c) => [c.grade, c.section, STAGE_NAME[c.stage], (DB.staff.find((x) => x.id === c.ct) || {}).code]) : []));
     add('Subject mapping', [['Grade', 'Division', 'Subject', 'Subject teacher staff code']].concat(pre ? DB.classes.flatMap((c) => Object.keys(c.subjectTeachers).map((k) => [c.grade, c.section, k, (DB.staff.find((x) => x.id === c.subjectTeachers[k]) || {}).code])) : []));
+    xlStaffSheets(add, pre);
     add('Students', [['Admission no.', 'Name', 'Date of birth', 'Gender', 'Grade', 'Division', 'Roll no.', 'APAAR ID']].concat(pre ? DB.classes.flatMap((c) => c.students.map((s) => [s.info.reg, s.info.name, s.info.dob, s.info.gender, c.grade, c.section, s.info.roll, s.info.apaar])) : []));
     add('Parents', [['Admission no. of child', 'Parent name', 'Relation', 'Mobile', 'Email', 'Preferred language']].concat(pre ? DB.classes.flatMap((c) => c.students.map((s) => [s.info.reg, '', '', '', '', ''])) : []));
   }
@@ -2615,7 +2616,7 @@ DB.entries.forEach((e) => { e.tags = e.tags || []; e.reason = e.reason || ''; e.
 
 const ENTRY_SRC = (e) => (e.kind === 'parent' ? 'parent' : e.role === 'Classmate' ? 'peer' : e.role === 'Self' ? 'self' : e.kind === 'staff' ? 'staff' : 'teacher');
 const SRC_LABEL = { teacher: 'Teacher', peer: 'Classmate', self: 'Student (self)', parent: 'Parent', staff: 'Other staff' };
-const entryAuthor = (e) => (['teacher', 'staff'].includes(ENTRY_SRC(e)) ? `${staffName(e.author)} (${e.kind === 'staff' ? e.role : e.subject && e.subject !== 'Class teacher' ? short(e.subject) : 'Class teacher'})` : e.author);
+let entryAuthor = (e) => (['teacher', 'staff'].includes(ENTRY_SRC(e)) ? `${staffName(e.author)} (${e.kind === 'staff' ? e.role : e.subject && e.subject !== 'Class teacher' ? short(e.subject) : 'Class teacher'})` : e.author);
 function entryTitle(e, pub) {
   const src = ENTRY_SRC(e);
   if (src === 'teacher') return `${e.subject && e.subject !== 'Class teacher' ? short(e.subject) : 'Class teacher'} · ${staffName(e.author)}`;
@@ -2689,7 +2690,7 @@ PAGES['par-voice'] = () => {
 };
 PAGES['os-anec'] = () => {
   const st = DB.staff.find((x) => x.id === P().staff);
-  if (!DB.settings.anecBy.includes('Other staff')) return head('Add anecdote') + '<div class="panel empty">The school has not switched on anecdotes from other staff.</div>';
+  if (!DB.settings.anecBy.includes('Other staff')) return head('Add anecdote') + '<div class="panel empty">The school has not switched on moments from support staff.</div>';
   const c = clsById(VIEW.osCls) || DB.classes[DB.classes.length - 1]; VIEW.osCls = c.id;
   return head('Add anecdote', `${st.name} · ${st.other}. Write about any student you work with, any day of the year.`) +
     secPicker(DB.classes, c, 'osCls') +
@@ -2702,7 +2703,7 @@ PAGES['par-story'] = () => { const [c, s] = me(); return head(`${esc(s.info.name
 PAGES['ct-approve'] = () => {
   const c = myClass(); const L = DB.entries.filter((e) => e.classId === c.id && (e.status === 'pending' || e.status === 'held'));
   const n = L.filter((e) => e.status === 'pending').length;
-  return head('Approvals', 'Anecdotes from classmates, the student, parents and other staff wait here before they join a story. Teachers’ own entries skip this step.') +
+  return head('Approvals', 'Anecdotes from classmates, the student, parents and support staff (librarian, counsellor, coach, special educator, club coordinator) wait here before they join a story. Teachers’ own entries skip this step.') +
     (n > 1 ? `<div class="acts" style="margin:0 0 12px"><button class="btn" data-apprall="${c.id}">Approve all ${n} waiting</button></div>` : '') +
     (L.length ? L.map((e) => { const s = stuOf(c, e.sid); return `<div class="panel"><div class="row2"><span class="pill">${SRC_LABEL[ENTRY_SRC(e)]}</span> <b>${esc(entryAuthor(e))}</b> about <b>${esc(s.info.name)}</b> · happened ${fmtD(e.date)} ${statePill2(e.status)}</div><p>${esc(e.text)}</p>${galleryHtml(e)}${e.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${e.reason ? `<p class="note">Sent back: ${esc(e.reason)}</p>` : ''}
       <div class="acts"><button class="btn pri sm" data-appr2="${e.id}">Approve</button><input type="text" class="inl" id="hr_${e.id}" placeholder="What should the author change?"><button class="btn sm" data-hold="${e.id}">Send back</button><button class="btn sm danger" data-decline="${e.id}">Decline</button></div></div>`; }).join('') : '<div class="panel empty">Nothing waiting. 🎉</div>');
@@ -2712,12 +2713,12 @@ PAGES['stu-tasks'] = () => _stuTasks() + (navFor().some(([k]) => k === 'stu-anec
 const _saHome = PAGES['sa-home'];
 PAGES['sa-home'] = () => {
   const cnt = (c, src) => DB.entries.filter((e) => e.classId === c.id && anecOk(e) && ENTRY_SRC(e) === src).length;
-  return _saHome() + `<div class="panel"><h3>Anecdotes so far this year</h3><p class="h">Approved entries by who wrote them. Target: at least ${DB.settings.minEntries} per student per subject from teachers.</p><table class="tbl"><tr><th>Division</th><th>Teachers</th><th>Other staff</th><th>Classmates</th><th>Self</th><th>Parents</th><th>Waiting for approval</th></tr>
+  return _saHome() + `<div class="panel"><h3>Anecdotes so far this year</h3><p class="h">Approved entries by who wrote them. Target: at least ${DB.settings.minEntries} per student per subject from teachers.</p><table class="tbl"><tr><th>Division</th><th>Teachers</th><th>Support staff</th><th>Classmates</th><th>Self</th><th>Parents</th><th>Waiting for approval</th></tr>
     ${DB.classes.map((c) => `<tr><td>${clsLabel(c)}</td>${['teacher', 'staff', 'peer', 'self', 'parent'].map((k) => `<td>${cnt(c, k)}</td>`).join('')}<td>${DB.entries.filter((e) => e.classId === c.id && e.status === 'pending').length}</td></tr>`).join('')}</table></div>`;
 };
 const _saRules = PAGES['sa-rules'];
 PAGES['sa-rules'] = () => _saRules() + `<div class="panel"><h3>Anecdotes and what prints</h3>
-  <div class="sub">Who can add anecdotes (teachers always can)</div><div class="chk">${['Classmates', 'Self', 'Parents', 'Other staff'].map((x) => `<label><input type="checkbox" data-setarr="anecBy" value="${x}" ${DB.settings.anecBy.includes(x) ? 'checked' : ''}>${{ Classmates: 'Classmates (student login)', Self: 'Students about themselves', Parents: 'Parents', 'Other staff': 'Other staff (coach, librarian, counsellor)' }[x]}</label>`).join('')}</div>
+  <div class="sub">Who can add anecdotes (teachers always can)</div><div class="chk">${['Classmates', 'Self', 'Parents', 'Other staff'].map((x) => `<label><input type="checkbox" data-setarr="anecBy" value="${x}" ${DB.settings.anecBy.includes(x) ? 'checked' : ''}>${{ Classmates: 'Classmates (student login)', Self: 'Students about themselves', Parents: 'Parents', 'Other staff': 'Support staff (librarian, counsellor, sports coach, special educator, club coordinators), only about the students assigned to them' }[x]}</label>`).join('')}</div>
   <p class="note">Everything except a teacher’s own entry waits for the class teacher’s approval. Counsellor notes can be marked private and never print.</p>
   <div class="sub">EduBrisk annexures printed after the official NCERT pages</div><div class="chk">${['Anecdotal record', 'Assessment record'].map((x) => `<label><input type="checkbox" data-setarr="annex" value="${x}" ${DB.settings.annex.includes(x) ? 'checked' : ''}>${x === 'Anecdotal record' ? 'Anecdotal record (approved anecdotes the class teacher ticked)' : 'Assessment record (iAspire marks, subject remarks, EduBrisk chapter tests and usage)'}</label>`).join('')}</div></div>`;
 const _saStaff = PAGES['sa-staff'];
@@ -3096,7 +3097,7 @@ const gapF = (c, s) => { const p = pctOf(sources(c, s)); return F('gap') === 'al
 addFilters('ct-class', () => fbar([fQ('q', 'Student name'), fSel('gap', 'Show', [['all', 'All students'], ['gaps', 'Only students with gaps'], ['complete', 'Only complete']])], count(realMy().students.filter((s) => qHas(s.info.name) && gapF(realMy(), s)).length, realMy().students.length, 'students')),
   () => ({ cls: (c) => c.id === P().classId, stu: (c, s) => qHas(s.info.name) && gapF(c, s) }), { single: true });
 const apprPred = (e) => (F('src') === 'all' || ENTRY_SRC(e) === F('src')) && (F('est') === 'all' || e.status === F('est')) && (F('who') === 'all' || e.sid === F('who'));
-addFilters('ct-approve', () => fbar([fSel('src', 'Written by', [['all', 'Anyone'], ['peer', 'Classmates'], ['self', 'Student (self)'], ['parent', 'Parents'], ['staff', 'Other staff']]), fSel('est', 'Status', [['all', 'All'], ['pending', 'Waiting'], ['held', 'Sent back']]), fSel('who', 'About', [['all', 'All students']].concat(realMy().students.map((x) => [x.id, x.info.name])))],
+addFilters('ct-approve', () => fbar([fSel('src', 'Written by', [['all', 'Anyone'], ['peer', 'Classmates'], ['self', 'Student (self)'], ['parent', 'Parents'], ['staff', 'School staff']]), fSel('est', 'Status', [['all', 'All'], ['pending', 'Waiting'], ['held', 'Sent back']]), fSel('who', 'About', [['all', 'All students']].concat(realMy().students.map((x) => [x.id, x.info.name])))],
   count(DB.entries.filter((e) => e.classId === P().classId && ['pending', 'held'].includes(e.status) && apprPred(e)).length, DB.entries.filter((e) => e.classId === P().classId && ['pending', 'held'].includes(e.status)).length, 'entries')),
   () => ({ ent: (e) => e.classId !== P().classId || apprPred(e) }));
 addFilters('ct-remind', () => fbar([fSel('rst', 'Status', [['all', 'All'], ['open', 'Open'], ['reason', 'Reason given'], ['done', 'Done']]), fSel('who', 'Sent to', [['all', 'Anyone'], ['teacher', 'Teachers'], ['student', 'Students'], ['parent', 'Parents']]), fQ('q', 'Student or teacher')]),
@@ -3120,7 +3121,7 @@ addFilters('os-mine', () => fbar(clsCtrls(ALLC()).concat([fSel('est', 'Status', 
 addFilters('stu-acts', () => { const [c, s] = me(); return fbar([fSel('sub', 'Subject', [['all', 'All subjects']].concat([...new Set(c.acts.map((a) => a.subject))].map((x) => [x, short(x)]))), fSel('ast', 'Status', [['all', 'All'], ['pending', 'Pending'], ['done', 'Completed']])], count(c.acts.filter((a) => (F('sub') === 'all' || a.subject === F('sub')) && (F('ast') === 'all' || (stuActDone(c, s, a) ? 'done' : 'pending') === F('ast'))).length, c.acts.length, 'activities')); },
   () => ({ acts: (c, a) => { if (c.id !== P().classId) return true; const s = stuOf(c, P().sid); return (F('sub') === 'all' || a.subject === F('sub')) && (F('ast') === 'all' || (stuActDone(c, s, a) ? 'done' : 'pending') === F('ast')); } }));
 ['stu-anec', 'par-voice'].forEach((pg) => addFilters(pg, () => fbar([fSel('est', 'Show my entries', ENTRY_ST_OPTS)]), () => ({ ent: (e) => F('est') === 'all' || e.status === F('est') })));
-['stu-story', 'par-story'].forEach((pg) => addFilters(pg, () => fbar([fSel('src', 'Written by', [['all', 'Everyone'], ['teacher', 'Teachers'], ['staff', 'Other staff'], ['peer', 'Classmates'], ['self', 'Self'], ['parent', 'Parents']]), fQ('q', 'Word or tag')]),
+['stu-story', 'par-story'].forEach((pg) => addFilters(pg, () => fbar([fSel('src', 'Written by', [['all', 'Everyone'], ['teacher', 'Teachers'], ['staff', 'School staff'], ['peer', 'Classmates'], ['self', 'Self'], ['parent', 'Parents']]), fQ('q', 'Word or tag')]),
   () => ({ ent: (e) => (F('src') === 'all' || ENTRY_SRC(e) === F('src')) && qHas(e.text + ' ' + e.tags.join(' ')) })));
 
 /* ---------------- events ---------------- */
@@ -3225,12 +3226,12 @@ function render() {
   $('#ifaceLbl').textContent = IFACE_NAME[ifc];
   $('#chrome').innerHTML = ifc === 'frontend' ? feChrome(p, nav) : adminChrome(p, nav, ifc);
   if (bbState) { $('#bellBox').innerHTML = bbState[0]; $('#bellBox').hidden = bbState[1]; }
-  $('#who').innerHTML = `<b>${esc(personName(p))}</b><small>${esc(ROLE_LABEL[p.role])}${p.classId ? ' · ' + clsLabel(clsById(p.classId)) : ''}</small>`;
+  $('#who').innerHTML = `<b>${esc(personName(p))}</b><small>${esc(roleOf(p))}${p.classId ? ' · ' + clsLabel(clsById(p.classId)) : ''}</small>`;
   const mine = DB.notifs.filter((n) => n.to === p.key || n.to === p.role);
   $('#bell').innerHTML = `🔔${mine.filter((n) => !n.read).length ? `<span class="cnt">${mine.filter((n) => !n.read).length}</span>` : ''}`;
   $('#bell').hidden = !mine.length;
   $('#asSel').hidden = !SESSION.admin; if (SESSION.admin) $('#asSel').value = p.key;
-  if ($('#nav')) $('#nav').innerHTML = `<h4>Holistic Progress Card</h4><div class="note" style="padding:0 9px 6px">${esc(ROLE_LABEL[p.role])}</div>${nav.map(([k, l]) => `<button class="stu" type="button" data-page="${k}" aria-current="${VIEW.page === k}"><span>${l}</span></button>`).join('')}
+  if ($('#nav')) $('#nav').innerHTML = `<h4>Holistic Progress Card</h4><div class="note" style="padding:0 9px 6px">${esc(roleOf(p))}</div>${nav.map(([k, l]) => `<button class="stu" type="button" data-page="${k}" aria-current="${VIEW.page === k}"><span>${l}</span></button>`).join('')}
     <h4>School</h4><div class="note" style="padding:0 9px">${esc(DB.school.name)}<br>${esc(DB.session)} · ${esc(DB.term)}</div>`;
   const fn = mock ? () => mockPage(VIEW.page.slice(2)) : home ? feHome : PAGES[VIEW.page];
   $('#main').innerHTML = fn ? fn() : '<div class="empty">Coming soon</div>';
@@ -3315,7 +3316,7 @@ function mockPage(k) {
     'be-bulk': () => mList({ title: 'Bulk Data Upload · Bulk User Sign Up', btns: ['Sample template · Student/Teacher', 'Sample template · Parent/Other', 'Upload'], post: '<div class="mnote">Status 0 = New, 1 = Active · at most 50 rows per sheet · one sheet per file · up to 1 MB · .xls, .xlsx or .ods. HPC onboarding (Path A) creates logins through this same route.</div>' }),
     'be-pap': () => mList({ title: 'Page Access Plan', cols: ['Plan', 'Status', 'Created'], rows: plans.concat(['Restricted Access for Students', 'Restricted Access for Teachers']).map((x) => [x, 'Approved', '06/Sep/2018']) }),
     'be-fpa': () => mList({ title: 'Feature to Page Access', cols: ['Feature', 'Page'].concat(plans), rows: [['Lesson Planner', 'Create lesson plan', ck(0), ck(0), ck(1), ck(0), ck(1)], ['Memory Creator', 'Memory Technique List', ck(0), ck(0), ck(1), ck(1), ck(1)], ['Memory Game', 'Game Summary', ck(0), ck(0), ck(1), ck(1), ck(1)],
-      hr([`HPC ${hpcTag}`, 'Class teacher workspace', ck(0), ck(0), ck(0), ck(0), ck(1)]), hr([`HPC ${hpcTag}`, 'Subject teacher entries', ck(0), ck(0), ck(0), ck(0), ck(1)]), hr([`HPC ${hpcTag}`, 'Anecdotes (other staff)', ck(1), ck(0), ck(0), ck(0), ck(0)]), hr([`HPC ${hpcTag}`, 'Student self & peer', ck(0), ck(0), ck(0), ck(1), ck(0)]), hr([`HPC ${hpcTag}`, 'Parent card & moments', ck(0), ck(1), ck(0), ck(0), ck(0)]), hr([`HPC ${hpcTag}`, 'School HPC settings & marks', ck(0), ck(0), ck(1), ck(0), ck(0)])],
+      hr([`HPC ${hpcTag}`, 'Class teacher workspace', ck(0), ck(0), ck(0), ck(0), ck(1)]), hr([`HPC ${hpcTag}`, 'Subject teacher entries', ck(0), ck(0), ck(0), ck(0), ck(1)]), hr([`HPC ${hpcTag}`, 'Moments (support staff)', ck(1), ck(0), ck(0), ck(0), ck(0)]), hr([`HPC ${hpcTag}`, 'Student self & peer', ck(0), ck(0), ck(0), ck(1), ck(0)]), hr([`HPC ${hpcTag}`, 'Parent card & moments', ck(0), ck(1), ck(0), ck(0), ck(0)]), hr([`HPC ${hpcTag}`, 'School HPC settings & marks', ck(0), ck(0), ck(1), ck(0), ck(0)])],
       post: '<div class="mnote">HPC arrives as new rows in this existing matrix, so HPC access follows the plans each user already has.</div>' }),
     'be-subs': () => mList({ title: 'Subscription History', filters: ['Username', ['Status'], ['Package'], ['Role']], cols: ['Username', 'Package Name', 'Status', 'Assigned On', 'Expiry On'], rows: [['hussain', 'NCERT 10 New', 'Active', '01 Jun 2026', '31 May 2027'], ['m_aarav', 'NCERT 7 New', 'Expired', '01 Jun 2025', '31 May 2026']] }),
     'be-kbcat': () => mList({ title: 'Knowledge Bank Category Management', cols: ['Category', 'Level'], rows: [['Biology', '1'], ['Business Studies', '1'], ['Chemistry', '1']] }),
@@ -3360,7 +3361,7 @@ function mockPage(k) {
 const ROUTES = { frontend: '#/sign-in', schooladmin: '#/school-admin/sign-in', backend: '#/backend/sign-in' };
 const routeNow = () => (/school-admin/.test(location.hash) ? 'schooladmin' : /backend/.test(location.hash) ? 'backend' : 'frontend');
 const ROUTE_USERS = { frontend: ['principal', 'classteacher', 'subjectteacher', 'staff', 'student', 'parent', 'admin'], schooladmin: ['schooladmin', 'admin'], backend: ['edubrisk', 'admin'] };
-const USER_NOTE = { principal: 'Principal', classteacher: 'Class teacher, 10A', subjectteacher: 'Subject teacher, English', staff: 'Other staff, sports coach', student: 'Student, Hussain (10A)', parent: 'Parent, Hussain’s mother', admin: 'Internal team: sees every view', schooladmin: 'School HPC admin', edubrisk: 'EduBrisk onboarding team' };
+const USER_NOTE = { principal: 'Principal', classteacher: 'Class teacher, 10A', subjectteacher: 'Subject teacher, English', staff: 'Sports coach', student: 'Student, Hussain (10A)', parent: 'Parent, Hussain’s mother', admin: 'Internal team: sees every view', schooladmin: 'School HPC admin', edubrisk: 'EduBrisk onboarding team' };
 function applyRoute() {
   const r = routeNow();
   $('#loginBand').textContent = { frontend: 'Log In', schooladmin: 'School Admin · Log In', backend: 'Backend · Log In' }[r];
@@ -3388,7 +3389,7 @@ function signIn(u, pw) {
 }
 function openPick() {
   const grp = (ifc) => PERSONAS.filter((x) => IFACE(x.role) === ifc);
-  $('#pickBody').innerHTML = ['frontend', 'schooladmin', 'backend'].map((ifc) => `<div class="pickgrp"><h4>${IFACE_NAME[ifc]}</h4><div class="pickgrid">${grp(ifc).map((x) => `<button class="pickc${x.key === P().key ? ' on' : ''}" data-pickas="${x.key}"><b>${esc(personName(x))}</b><span>${esc(ROLE_LABEL[x.role])}${x.classId ? ' · ' + clsLabel(clsById(x.classId)) : ''}</span></button>`).join('')}</div></div>`).join('');
+  $('#pickBody').innerHTML = ['frontend', 'schooladmin', 'backend'].map((ifc) => `<div class="pickgrp"><h4>${IFACE_NAME[ifc]}</h4><div class="pickgrid">${grp(ifc).map((x) => `<button class="pickc${x.key === P().key ? ' on' : ''}" data-pickas="${x.key}"><b>${esc(personName(x))}</b><span>${esc(roleOf(x))}${x.classId ? ' · ' + clsLabel(clsById(x.classId)) : ''}</span></button>`).join('')}</div></div>`).join('');
   $('#pick').hidden = false;
 }
 document.addEventListener('click', (e) => {
@@ -3473,7 +3474,7 @@ function storyStats(c, s, entries, big) {
 function storyHtml(c, s, viewer) {
   const F = VIEW.filter, items = storyItems(c, s, viewer).filter((x) => F === 'all' || x.src === F);
   const ents = DB.entries.filter((e) => e.classId === c.id && e.sid === s.id && anecOk(e) && (viewer !== 'st' || e.author === P().staff));
-  const chips = [['all', 'All'], ['teacher', '👩‍🏫 Teachers'], ['staff', '🏅 Other staff'], ['peer', '🧑‍🤝‍🧑 Classmates'], ['self', '🙋 Self'], ['parent', '🏡 Parent'], ['activity', '🧩 Activities'], ['marks', '📊 Marks'], ['tests', '🧪 EduBrisk tests']];
+  const chips = [['all', 'All'], ['teacher', '👩‍🏫 Teachers'], ['staff', '🏅 School staff'], ['peer', '🧑‍🤝‍🧑 Classmates'], ['self', '🙋 Self'], ['parent', '🏡 Parent'], ['activity', '🧩 Activities'], ['marks', '📊 Marks'], ['tests', '🧪 EduBrisk tests']];
   const ctl = (x) => { if (viewer !== 'ct' || !x.entry) return ''; const e = x.entry;
     if (e.private) return '<div class="note">🔒 Private counsellor note · seen only by the counsellor and you · never printed or shown to the student or parent</div>';
     if (e.status !== 'approved') return '';
@@ -3767,6 +3768,21 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
 .ndt{text-align:left;border:1px solid #EFE6D8;border-top:4px solid var(--sc);background:#fff;border-radius:10px;padding:8px;cursor:pointer;min-width:0}
 .ndt .ndh{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--sc)}.ndt .ndh i{width:7px;height:7px;border-radius:50%;background:var(--sc)}
 .ndt b{display:block;font-size:16px;color:#111827;margin:3px 0 2px}.ndt small{display:block;font-size:11px;color:#6B7280;line-height:1.3;max-height:2.6em;overflow:hidden}
+.tbl td.grp{background:#F1F5F9;font-weight:700;font-size:12px;color:#334155;text-transform:uppercase;letter-spacing:.03em}
+.tbl tr.muted td{opacity:.55}
+.gbox{border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;margin:8px 0}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.gchip{background:#EEF2FF;border-radius:14px;padding:3px 4px 3px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.gchip button{border:0;background:transparent;cursor:pointer;font-size:14px;color:#6B7280;padding:0 4px}
+.gchips select{font-size:12px}
+.srm{font-size:12px;margin:2px 0 4px;line-height:1.35}
+.chk.sm label{font-size:12px;margin-right:8px}
+textarea.inl.wide{width:100%;font:inherit;font-size:13px}
+h3.sech{margin:18px 0 6px;font-size:15px}
+.cofin{font-size:10.5px;line-height:1.45;margin:4px 0 8px;padding:8px 10px;background:#F8FAFC;border-left:3px solid #E07B39;border-radius:4px}
+.cofin em{color:#64748B;font-size:9.5px}
+table.cotab{table-layout:fixed;width:100%}
+table.cotab td,table.cotab th{white-space:normal !important;overflow-wrap:anywhere;vertical-align:top}
 </style>
 <script>
 /* =====================================================================
@@ -4015,7 +4031,7 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
   PAGES['st-acts'] = () => {
     const L = myClasses(); if (!L.length) return '<div class="empty">No divisions mapped to you.</div>';
     const c = clsById(VIEW.stCls) && L.includes(clsById(VIEW.stCls)) ? clsById(VIEW.stCls) : L[0]; VIEW.stCls = c.id; setCls(c);
-    const subs = mySubjects(c), acts = c.acts.filter((x) => subs.includes(x.subject));
+    const subs = mySubjects(c), acts = c.acts.filter((x) => subs.includes(x.subject) && (!window.stActOk || stActOk(c, x)));
     const a = acts.find((x) => x.id === VIEW.actId) || acts[0];
     let assess = '';
     if (a) {
@@ -4038,7 +4054,7 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
     const v = (k) => esc(N[k] || '');
     return `<div class="repopick"><div class="g g3" style="margin-top:10px">
         <div class="fld"><label class="l">${c.stage === 'foundational' ? 'Domain' : 'Subject'}</label><select data-na="sub">${rpOpts(subs, N.sub, short)}</select></div>
-        <div class="fld" style="grid-column:span 2"><label class="l">Competency from the curriculum repository · ${gName(String(c.grade))}</label><select data-na="rid"><option value="">${R.length ? `Choose one of ${R.length} competencies… (or write your own below)` : 'No repository items yet for this subject · write your own below'}</option>${R.map((r) => `<option value="${r.id}" ${r.id === N.rid ? 'selected' : ''}>${esc(r.comp.slice(0, 120))}</option>`).join('')}</select></div></div>
+        ${window.strandField ? strandField(c, N) : ''}<div class="fld" style="grid-column:span 2"><label class="l">Competency from the curriculum repository · ${gName(String(c.grade))}</label><select data-na="rid"><option value="">${R.length ? `Choose one of ${R.length} competencies… (or write your own below)` : 'No repository items yet for this subject · write your own below'}</option>${R.map((r) => `<option value="${r.id}" ${r.id === N.rid ? 'selected' : ''}>${esc(r.comp.slice(0, 120))}</option>`).join('')}</select></div></div>
       ${it && it.acts.length > 1 ? `<div class="fld" style="margin-top:8px"><label class="l">Suggested activity</label><select data-na="ai">${it.acts.map((x, i) => `<option value="${i}" ${+N.ai === i ? 'selected' : ''}>${esc(actTitle(x))}</option>`).join('')}</select></div>` : ''}
       ${it ? `<div class="callout ok" style="margin-top:8px">Filled from the repository. Change anything for your class; your changes stay in this activity only.</div>` : ''}</div>
       <div class="g g3" style="margin-top:8px">${c.stage === 'secondary' ? `<div class="fld"><label class="l">Type</label><select id="naType"><option value="project">Group project work</option><option value="inquiry">Problem-based inquiry</option><option value="interaction">Classroom interaction</option></select></div>` : '<div></div>'}
@@ -4164,7 +4180,7 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
       ${booksOf(s.id).length ? shelfPanel(s, booksOf(s.id, true), 'staff') : ''}`;
   }
   PAGES['ct-books'] = () => { const c = myClass(); return staffBooksPage(c, [c], 'Reading chronicle', 'Class teacher') + reviewQueue(c); };
-  PAGES['os-books'] = () => { const c = clsById(VIEW.bkCls) || DB.classes[0]; VIEW.bkCls = c.id; return staffBooksPage(c, DB.classes, 'Library · reading log', 'Librarian'); };
+  PAGES['os-books'] = () => { const L = window.scopeClasses ? scopeClasses(P().staff) : DB.classes; const c = L.find((x) => x.id === VIEW.bkCls) || L[0]; VIEW.bkCls = c.id; return staffBooksPage(c, L, 'Library · reading log', 'Librarian'); };
 
   /* the HPC: reading chronicle pages after the official format */
   function readingPages(c, s) {
@@ -4327,7 +4343,7 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
       const c = clsById(p.classId), pend = DB.entries.filter((e) => e.classId === c.id && e.status === 'pending');
       const byS = pend.filter((e) => !isT(e)), byT = pend.filter(isT);
       if (byS.length) todo('c', { id: 'apS', ico: '✋', title: `${plural(byS.length, 'moment')} waiting for your approval`, sub: [...new Set(byS.map((e) => e.author))].join(', '), go: 'ct-approve', n: byS.length });
-      if (byT.length) todo('t', { id: 'apT', ico: '✋', title: `${plural(byT.length, 'moment')} from other staff to approve`, sub: [...new Set(byT.map((e) => staffName(e.author)))].join(', '), go: 'ct-approve', n: byT.length });
+      if (byT.length) todo('t', { id: 'apT', ico: '✋', title: `${plural(byT.length, 'moment')} from school staff to approve`, sub: [...new Set(byT.map((e) => staffName(e.author)))].join(', '), go: 'ct-approve', n: byT.length });
       const bk = (DB.books || []).filter((b) => b.classId === c.id && b.status === 'pending');
       if (bk.length) todo('c', { id: 'bk', ico: '📚', title: `${plural(bk.length, 'book review')} to approve`, sub: [...new Set(bk.map((b) => stuOf(c, b.sid).info.name.split(' ')[0]))].join(', '), go: 'ct-books', n: bk.length });
       const rs = DB.requests.filter((x) => x.classId === c.id && x.status === 'reason');
@@ -4343,8 +4359,8 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
       const L = myClasses();
       const rq = DB.requests.filter((x) => x.owner === p.staff && x.status === 'open');
       if (rq.length) todo('t', { id: 'rq', ico: '⏰', title: `${plural(rq.length, 'reminder')} from class teachers`, sub: rq.map((x) => `${stuOf(clsById(x.classId), x.sid).info.name}: ${x.what}`).join(' · '), go: 'st-req', n: rq.length });
-      L.forEach((c) => c.acts.filter((a) => mySubjects(c).includes(a.subject)).forEach((a) => { const n = c.students.filter((s) => !teacherAssessed(c, a, s)).length; if (n) todo('e', { id: 'as' + c.id + a.id, ico: '🧩', title: `${plural(n, 'student')} not assessed · ${a.title}`, sub: clsLabel(c), go: 'st-acts', n }); }));
-      L.forEach((c) => DB.exams.filter((x) => x.hpc && syncOf(x.id, c.id).state === 'confirmed').forEach((x) => { const subs = mySubjects(c); const n = c.students.filter((s) => subs.some((sb) => (s.exm || {})[x.id] && !((s.subRemarks || {})[x.id + '|' + sb]))).length; if (n) todo('e', { id: 'rm' + c.id + x.id, ico: '📊', title: `${x.name} marks are in · add remarks`, sub: `${clsLabel(c)}: ${n}`, go: 'st-marks', n, stack: 'rm' + x.id, stackSub: (k, tot) => `${plural(tot, 'student')} without a remark · ${k}` }); }));
+      L.forEach((c) => c.acts.filter((a) => mySubjects(c).includes(a.subject) && (!window.stActOk || stActOk(c, a))).forEach((a) => { const n = c.students.filter((s) => !teacherAssessed(c, a, s)).length; if (n) todo('e', { id: 'as' + c.id + a.id, ico: '🧩', title: `${plural(n, 'student')} not assessed · ${a.title}`, sub: clsLabel(c), go: 'st-acts', n }); }));
+      L.forEach((c) => DB.exams.filter((x) => x.hpc && syncOf(x.id, c.id).state === 'confirmed').forEach((x) => { const subs = mySubjects(c).filter((sb) => !(window.isStrandSub && isStrandSub(c, sb))); const n = c.students.filter((s) => subs.some((sb) => (s.exm || {})[x.id] && !((s.subRemarks || {})[x.id + '|' + sb]))).length; if (n) todo('e', { id: 'rm' + c.id + x.id, ico: '📊', title: `${x.name} marks are in · add remarks`, sub: `${clsLabel(c)}: ${n}`, go: 'st-marks', n, stack: 'rm' + x.id, stackSub: (k, tot) => `${plural(tot, 'student')} without a remark · ${k}` }); }));
       DB.entries.filter((e) => e.author === p.staff && e.status === 'held').forEach((e) => todo('t', { id: 'held' + e.id, ico: '↩️', title: 'A class teacher sent back your moment', sub: e.reason, go: 'st-anec' }));
     }
     else if (r === 'os') {
@@ -4493,6 +4509,345 @@ fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fields
     const end = k + 'to indicate the performance level of each ability.</div>'.length;
     return h.slice(0, i) + '' + h.slice(end);
   };
+})();
+
+/* =====================================================================
+   ext5 · named school staff roles instead of "Other staff"
+   (1) Co-curricular teachers (visual art, music, dance, theatre, yoga, PE) assess their own strand of
+       Art Education / Physical Education (Foundational: Aesthetic and Cultural / Physical Development).
+       One lead teacher per subject and division reads every strand remark and writes the final remark.
+   (2) Support staff (librarian, counsellor, sports coach, special educator, club coordinator) write moments
+       only about the students assigned to them: whole school, chosen divisions, or a team / club / list.
+   (3) School admin manages designations, strands, leads, lists and active / inactive logins.
+   ===================================================================== */
+(function () {
+  const me = () => P().staff;
+  const staffById = (id) => DB.staff.find((x) => x.id === id);
+  const uniq = (a) => [...new Set(a)];
+
+  /* ---------------- staff, designations ---------------- */
+  const DESIG = { priya: 'Social Science teacher', rahul: 'English teacher', meena: 'Maths teacher', anil: 'Science teacher', rekha: 'Hindi & Social Science teacher', deepa: 'Primary teacher', anita: 'Grade 2 teacher', jose: 'PE teacher', lata: 'Visual art & Malayalam teacher' };
+  DB.staff.forEach((x) => { if (!x.other) x.desig = DESIG[x.id] || 'Teacher'; x.active = true; });
+  DB.staff.push({ id: 'arun', name: 'Mr Arun Shankar', code: 'DEMO-T-22', desig: 'Music teacher', active: true },
+    { id: 'kavitha', name: 'Ms Kavitha Nambiar', code: 'DEMO-T-23', desig: 'Dance teacher', active: true },
+    { id: 'divya', name: 'Ms Divya Menon', code: 'DEMO-T-24', desig: 'Yoga teacher', active: true },
+    { id: 'fathima', name: 'Ms Fathima Beevi', code: 'DEMO-S-33', other: 'Special educator', active: true },
+    { id: 'fazil', name: 'Mr Fazil Rahman', code: 'DEMO-S-34', other: 'Robotics club coordinator', active: true });
+
+  /* what each support role may do (shown to the school admin and on the staff member's own pages) */
+  const SUPPORT = {
+    Librarian: { can: 'Moments about reading and library use; logs books read straight into the reading chronicle', def: 'school' },
+    Counsellor: { can: 'Moments; may mark a note private (only the counsellor and class teacher see it, it never prints)', def: 'sections', priv: true },
+    'Sports coach': { can: 'Moments about their team’s players', def: 'group' },
+    'Special educator': { can: 'Moments about students on their support list; may mark a note private', def: 'group', priv: true },
+    'Robotics club coordinator': { can: 'Moments about club members', def: 'group' },
+  };
+  const supportCan = (st) => (SUPPORT[st.other] || { can: 'Moments about the students assigned to them' }).can;
+  const canPriv = (st) => !!(SUPPORT[st.other] || {}).priv;
+
+  /* ---------------- strands ---------------- */
+  window.STRAND_SET = { 'Art Education': ['Visual Arts', 'Music', 'Dance', 'Theatre'], 'Physical Education and Well-being': ['Games & sports', 'Yoga'], 'Aesthetic and Cultural Development': ['Visual Arts', 'Music', 'Dance'], 'Physical Development': ['Games & sports', 'Yoga'] };
+  const SEED = {
+    c2A: { 'Aesthetic and Cultural Development': { 'Visual Arts': 'anita', Music: 'arun', Dance: 'kavitha' }, 'Physical Development': { 'Games & sports': 'jose', Yoga: 'divya' } },
+    c4A: { 'Art Education': { 'Visual Arts': 'lata', Music: 'arun', Dance: 'kavitha', Theatre: '' }, 'Physical Education and Well-being': { 'Games & sports': 'jose', Yoga: 'divya' } },
+    c7A: { 'Art Education': { 'Visual Arts': 'lata', Music: 'arun', Dance: 'kavitha', Theatre: '' }, 'Physical Education and Well-being': { 'Games & sports': 'jose', Yoga: '' } },
+    c10A: { 'Art Education': { 'Visual Arts': 'lata', Music: 'arun', Dance: 'kavitha', Theatre: '' }, 'Physical Education and Well-being': { 'Games & sports': 'jose', Yoga: 'divya' } },
+  };
+  DB.classes.forEach((c) => { c.strands = SEED[c.id] || {}; });
+  const SD = (c, sub) => (c.strands || {})[sub];
+  const strandsOn = (c, sub) => Object.entries(SD(c, sub) || {}).filter(([, t]) => t);
+  window.myStrands = (c, sub, id = me()) => Object.keys(SD(c, sub) || {}).filter((k) => SD(c, sub)[k] === id);
+  const isLead = (c, sub, id = me()) => !!SD(c, sub) && c.subjectTeachers[sub] === id;
+  const strandIn = (c, id) => Object.keys(c.strands || {}).some((sub) => myStrands(c, sub, id).length);
+
+  myClasses = () => DB.classes.filter((c) => Object.values(c.subjectTeachers).includes(me()) || strandIn(c, me()));
+  mySubjects = (c) => uniq(Object.keys(c.subjectTeachers).filter((k) => c.subjectTeachers[k] === me()).concat(Object.keys(c.strands || {}).filter((sub) => myStrands(c, sub).length)));
+  /* in a subject with strands a teacher works only on their own activities */
+  window.stActOk = (c, a) => !SD(c, a.subject) || a.owner === me();
+  window.strandField = (c, N) => { const ms = myStrands(c, N.sub); if (!ms.length) return ''; if (!ms.includes(N.strand)) N.strand = ms[0];
+    return `<div class="fld"><label class="l">Strand</label><select data-na="strand">${ms.map((k) => `<option ${k === N.strand ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></div>`; };
+
+  const strandDone = (c, s, sub, k) => c.acts.some((a) => a.subject === sub && a.strand === k && teacherAssessed(c, a, s)) || DB.entries.some((e) => e.classId === c.id && e.sid === s.id && e.subject === sub && e.strand === k && e.status === 'approved');
+  const strandRem = (s, sub, k) => (((s.strandRem || {})[sub] || {})[k] || '').trim();
+  const finalRem = (s, sub) => (((s.subRemarks || {})[sub]) || '').trim();
+
+  /* ---------------- demo: strand activities, assessments and remarks ---------------- */
+  const rubric = (aw, se, cr) => ({ Awareness: aw, Sensitivity: se, Creativity: cr });
+  function seedAct(cid, tpl, o, n) {
+    const c = clsById(cid), t = c.acts.find((a) => a.id === tpl); if (!t) return;
+    const a = Object.assign(JSON.parse(JSON.stringify(t)), { repoId: null }, o); c.acts.push(a);
+    c.students.slice(0, n).forEach((s) => { if (s.as[tpl]) s.as[a.id] = JSON.parse(JSON.stringify(s.as[tpl])); });
+  }
+  const R3 = (b, p, a) => ({ B: b, P: p, A: a });
+  seedAct('c10A', 'xproj1', { id: 'xdance1', subject: 'Art Education', strand: 'Dance', owner: 'kavitha', title: 'Thiruvathira in groups', date: '2026-10-14', cg: 'CG-2: Explores and expresses through dance', comp: 'C-2.1 Performs a regional dance form with others', lo: 'Performs a group dance keeping time and formation', desc: 'Groups of six learn a Thiruvathira sequence, practise for two weeks and perform for Grade 9.',
+    rub: rubric(R3('Follows steps when shown', 'Keeps time and formation', 'Leads the group through changes'), R3('Watches others', 'Adjusts to the group’s pace', 'Helps others keep time'), R3('Copies the sequence', 'Adds own expression', 'Suggests a new formation')) }, 4);
+  seedAct('c10A', 'xproj1', { id: 'xmusic1', subject: 'Art Education', strand: 'Music', owner: 'arun', title: 'Our school song chorus', date: '2026-09-30', cg: 'CG-1: Sings and plays with understanding', comp: 'C-1.2 Sings in harmony in a group', lo: 'Holds a melody line in a two-part chorus', desc: 'The class learns the school song in two parts and records it for Founders’ Day.',
+    rub: rubric(R3('Sings with support', 'Holds the melody', 'Holds a harmony line'), R3('Listens to own part', 'Listens to the other part', 'Balances the whole group'), R3('Repeats the tune', 'Varies dynamics', 'Suggests an arrangement')) }, 3);
+  seedAct('c10A', 'xproj1', { id: 'xart1', subject: 'Art Education', strand: 'Visual Arts', owner: 'lata', title: 'Corridor mural: water in our town', date: '2026-10-22', cg: 'CG-3: Creates visual art in response to themes', comp: 'C-3.1 Plans and makes a large-scale work with others', lo: 'Plans a mural and makes their section of it', desc: 'Groups plan a 6-panel mural on water in the town, sketch, scale up and paint it on the Grade 10 corridor.',
+    rub: rubric(R3('Sketches an idea', 'Plans layout and colour', 'Plans the whole panel with others'), R3('Works on own section', 'Fits own section to others', 'Reworks for the whole'), R3('Uses given ideas', 'Uses own imagery', 'Finds an original approach')) }, 5);
+  seedAct('c10A', 'xproj1', { id: 'xyoga1', subject: 'Physical Education and Well-being', strand: 'Yoga', owner: 'divya', title: 'Surya namaskar sequence', date: '2026-11-04', cg: 'CG-4: Practises yoga for well-being', comp: 'C-4.1 Performs a sequence of asanas with breath', lo: 'Performs 12 steps with correct breathing', desc: 'Students learn the 12 steps, practise daily for two weeks and keep a breathing log.',
+    rub: rubric(R3('Knows some steps', 'Performs all steps', 'Performs with breath and flow'), R3('Practises when told', 'Practises regularly', 'Notices effect on self'), R3('Follows the count', 'Holds poses steadily', 'Leads the class count')) }, 3);
+  seedAct('c7A', 'xmath1', { id: 'xmusic7', subject: 'Art Education', strand: 'Music', owner: 'arun', title: 'Rhythm patterns with clapping', date: '2026-10-08', cg: 'CG-1: Explores rhythm', comp: 'C-1.1 Creates and repeats rhythm patterns', lo: 'Claps 4-beat patterns and makes one', desc: 'In pairs, students clap, repeat and invent 4-beat patterns, then teach one to the class.', rub: rubric(R3('Repeats with help', 'Repeats patterns', 'Invents patterns'), R3('Claps alone', 'Keeps time with a partner', 'Leads the class'), R3('Copies', 'Varies a pattern', 'Creates a new pattern')) }, 4);
+  seedAct('c4A', 'pa2', { id: 'pdance4', subject: 'Art Education', strand: 'Dance', owner: 'kavitha', title: 'Move like the animals', date: '2026-10-10', cg: 'CG-2: Expresses through movement', comp: 'C-2.1 Uses movement to show a character', lo: 'Shows an animal through movement and rhythm', desc: 'Children choose an animal, find three moves for it and perform in a circle to drum beats.', rub: rubric(R3('Moves with help', 'Shows the animal clearly', 'Adds own rhythm'), R3('Watches others', 'Moves with others', 'Responds to others'), R3('Copies moves', 'Finds own moves', 'Combines moves into a story')) }, 4);
+  seedAct('c2A', 'fa1', { id: 'fmusic2', subject: 'Aesthetic and Cultural Development', strand: 'Music', owner: 'arun', title: 'Sing and clap', date: '2026-10-06', desc: 'Children sing a Malayalam action song and clap the beat in pairs.' }, 4);
+  DB.classes.forEach((c) => c.acts.forEach((a) => { if (SD(c, a.subject) && !a.strand) a.strand = myStrands(c, a.subject, a.owner)[0] || ''; }));
+  const sr = (cid, sid, sub, o) => { const s = stuOf(clsById(cid), sid); s.strandRem = s.strandRem || {}; s.strandRem[sub] = Object.assign(s.strandRem[sub] || {}, o); };
+  sr('c10A', 'hussain', 'Art Education', { 'Visual Arts': 'Planned the mural layout for his group; colour choices still play safe.', Music: 'Holds the melody line confidently in the two-part chorus.', Dance: 'Learnt the Thiruvathira steps quickly and helped two classmates keep time.' });
+  sr('c10A', 'aditi', 'Art Education', { 'Visual Arts': 'Bold, original imagery; the strongest panel of the mural.', Music: 'Sings the harmony part accurately.', Dance: 'Graceful; needs to project more on stage.' });
+  sr('c10A', 'kavya', 'Art Education', { 'Visual Arts': 'Careful, detailed work.', Dance: 'Confident performer.' });
+  const h = stuOf(clsById('c10A'), 'hussain'); h.subRemarks = h.subRemarks || {};
+  h.subRemarks['Art Education'] = 'Hussain brings care and leadership to the arts: he planned his group’s mural panel, held the melody in the school-song chorus and helped classmates keep time in dance.';
+  DB.entries.push({ id: 'e51', classId: 'c10A', sid: 'hussain', author: 'kavitha', role: 'Subject teacher', subject: 'Art Education', strand: 'Dance', date: '2026-10-28', text: 'Stayed back twice to count the beats for two classmates who kept losing the rhythm; on the day, the whole group was in step.', tags: ['Kindness', 'Teamwork'], status: 'approved', reason: '', kind: 'anecdote', include: true },
+    { id: 'e52', classId: 'c10A', sid: 'kavya', author: 'fazil', role: 'Robotics club coordinator', subject: '', date: '2026-11-12', text: 'Debugged the line-following robot’s sensor code on her own and explained the fix to the juniors in the club.', tags: ['Curiosity', 'Communication'], status: 'approved', reason: '', kind: 'staff', include: true },
+    { id: 'e53', classId: 'c4A', sid: 'p3', author: 'fathima', role: 'Special educator', subject: '', date: '2026-11-10', text: 'Used the picture timetable on his own all week and asked for a break card twice instead of leaving the room.', tags: ['Independence'], status: 'pending', reason: '', kind: 'staff', include: true },
+    { id: 'e54', classId: 'c10A', sid: 'nikhil', author: 'fathima', role: 'Special educator', subject: '', date: '2026-11-17', text: 'Agreed extra reading time for Science tests with the subject teacher; reviewing after Term 1.', tags: [], status: 'approved', reason: '', kind: 'staff', private: true, include: false });
+
+  DB.entries.forEach((e) => { e.media = e.media || []; e.tags = e.tags || []; });
+  /* ---------------- support staff: who they may write about ---------------- */
+  DB.groups = [
+    { id: 'g-cricket', name: 'U-16 cricket team', staff: 'vinod', members: [['c10A', 'hussain'], ['c10A', 'nikhil'], ['c7A', 'm_aarav'], ['c7A', 'm_rohan'], ['c7A', 'm_ishaan']] },
+    { id: 'g-robot', name: 'Robotics club', staff: 'fazil', members: [['c10A', 'kavya'], ['c10A', 'riya'], ['c10A', 'hussain'], ['c7A', 'm_diya'], ['c7A', 'm_sana']] },
+    { id: 'g-support', name: 'Learning support list', staff: 'fathima', members: [['c4A', 'p3'], ['c7A', 'm_meera'], ['c10A', 'nikhil']] },
+  ];
+  const SCOPE0 = { sara: { type: 'school' }, nisha: { type: 'sections', classes: ['c7A', 'c10A'] }, vinod: { type: 'group', group: 'g-cricket' }, fazil: { type: 'group', group: 'g-robot' }, fathima: { type: 'group', group: 'g-support' } };
+  DB.staff.filter((x) => x.other).forEach((x) => { x.scope = SCOPE0[x.id] || { type: 'sections', classes: [] }; });
+  const grpById = (id) => DB.groups.find((g) => g.id === id);
+  window.scopeStudents = (id) => {
+    const st = staffById(id); if (!st || !st.other) return [];
+    const sc = st.scope || {};
+    if (sc.type === 'school') return DB.classes.flatMap((c) => c.students.map((s) => [c, s]));
+    if (sc.type === 'sections') return DB.classes.filter((c) => (sc.classes || []).includes(c.id)).flatMap((c) => c.students.map((s) => [c, s]));
+    const g = grpById(sc.group); if (!g) return [];
+    return g.members.map(([cid, sid]) => { const c = clsById(cid); return c && [c, stuOf(c, sid)]; }).filter((x) => x && x[1]);
+  };
+  window.scopeClasses = (id) => DB.classes.filter((c) => scopeStudents(id).some(([cc]) => cc === c));
+  const canWrite = (id, cid, sid) => scopeStudents(id).some(([c, s]) => c.id === cid && s.id === sid);
+  const scopeText = (st) => { const sc = st.scope || {};
+    if (sc.type === 'school') return 'any student in the school';
+    if (sc.type === 'sections') return (sc.classes || []).length ? 'students of ' + sc.classes.map((x) => clsLabel(clsById(x))).join(', ') : 'no one yet';
+    const g = grpById(sc.group); return g ? `the ${g.members.length} students on the ${g.name}` : 'no one yet'; };
+
+  /* ---------------- names and labels ---------------- */
+  ROLE_LABEL.os = 'Support staff'; SRC_LABEL.staff = 'School staff';
+  window.roleOf = (p) => { const st = p.staff && staffById(p.staff);
+    if (p.role === 'os' && st) return st.other;
+    if (p.role === 'st' && st) return st.desig + (DB.classes.some((c) => Object.keys(c.strands || {}).some((sub) => isLead(c, sub, st.id))) ? ' · lead' : '');
+    return ROLE_LABEL[p.role]; };
+  const relabel = { 'st-jose': 'PE teacher · Mr Jose (Physical Education lead)', 'os-vinod': 'Sports coach · Mr Vinod (U-16 cricket)', 'os-sara': 'Librarian · Ms Sara', 'os-nisha': 'Counsellor · Ms Nisha' };
+  PERSONAS.forEach((x) => { if (relabel[x.key]) x.label = relabel[x.key]; });
+  const at = PERSONAS.findIndex((x) => x.key === 'st-jose') + 1;
+  PERSONAS.splice(at, 0, { key: 'st-lata', role: 'st', staff: 'lata', label: 'Visual art teacher · Ms Lata (Art Education lead)' },
+    { key: 'st-arun', role: 'st', staff: 'arun', label: 'Music teacher · Mr Arun' },
+    { key: 'st-kavitha', role: 'st', staff: 'kavitha', label: 'Dance teacher · Ms Kavitha' },
+    { key: 'st-divya', role: 'st', staff: 'divya', label: 'Yoga teacher · Ms Divya' });
+  PERSONAS.push({ key: 'os-fathima', role: 'os', staff: 'fathima', label: 'Special educator · Ms Fathima' },
+    { key: 'os-fazil', role: 'os', staff: 'fazil', label: 'Robotics club coordinator · Mr Fazil' });
+  delete LOGINS.staff;
+  Object.assign(LOGINS, { artteacher: 'st-lata', musicteacher: 'st-arun', danceteacher: 'st-kavitha', yogateacher: 'st-divya', peteacher: 'st-jose', librarian: 'os-sara', counsellor: 'os-nisha', coach: 'os-vinod', specialeducator: 'os-fathima', clubcoordinator: 'os-fazil' });
+  Object.assign(USER_NOTE, { artteacher: 'Visual art teacher, Art Education lead', musicteacher: 'Music teacher', danceteacher: 'Dance teacher', yogateacher: 'Yoga teacher', peteacher: 'PE teacher, Physical Education lead', librarian: 'Librarian', counsellor: 'Counsellor (7A, 10A)', coach: 'Sports coach (U-16 cricket)', specialeducator: 'Special educator', clubcoordinator: 'Robotics club coordinator' });
+  ROUTE_USERS.frontend = ['principal', 'classteacher', 'subjectteacher', 'artteacher', 'musicteacher', 'danceteacher', 'yogateacher', 'peteacher', 'librarian', 'counsellor', 'coach', 'specialeducator', 'clubcoordinator', 'student', 'parent', 'admin'];
+
+  const _et = entryTitle;
+  entryTitle = function (e, pub) { if (ENTRY_SRC(e) === 'teacher' && e.strand) return `${e.strand} · ${staffName(e.author)}`; return _et(e, pub); };
+  const _ea = entryAuthor;
+  entryAuthor = (e) => (ENTRY_SRC(e) === 'teacher' && e.strand ? `${staffName(e.author)} (${e.strand} teacher)` : _ea(e));
+
+  /* ---------------- completion: one row per strand, lead row = final remark ---------------- */
+  const _sources = sources;
+  sources = function (c, s) {
+    const out = _sources(c, s), res = [];
+    const reqFor = (key) => DB.requests.find((r) => r.classId === c.id && r.sid === s.id && r.key === key);
+    const st = (ok, key) => { if (ok) return 'done'; const r = reqFor(key); return r && r.status === 'reason' ? 'reason' : 'missing'; };
+    const subsHere = out.map((x) => x.key);
+    const addStr = (sub) => strandsOn(c, sub).forEach(([k, t]) => res.push({ key: `${sub}::${k}`, label: `${short(sub)} · ${k}`, owner: t, state: st(strandDone(c, s, sub, k), `${sub}::${k}`) }));
+    out.forEach((x) => {
+      if (x.key === 'student') Object.keys(c.strands || {}).filter((sub) => !subsHere.includes(sub)).forEach((sub) => { res.push({ key: sub, label: `${short(sub)} · lead`, owner: c.subjectTeachers[sub], state: isFP(c) ? 'missing' : st(!!finalRem(s, sub), sub) }); addStr(sub); });
+      if (SD(c, x.key)) { if (!isFP(c)) { x.label = `${short(x.key)} · final remark`; x.state = st(!!finalRem(s, x.key), x.key); } else x.label = `${short(x.key)} · lead`; res.push(x); addStr(x.key); }
+      else res.push(x);
+    });
+    return res;
+  };
+
+  /* ---------------- subject / co-curricular teacher pages ---------------- */
+  const myActs = (c, sub) => c.acts.filter((a) => a.subject === sub && (!SD(c, sub) || a.owner === me()));
+  PAGES['st-home'] = () => {
+    const st = staffById(me());
+    return head('My divisions', `${st.name} · ${st.desig}. You see only your own subjects${DB.classes.some((c) => strandIn(c, me())) ? ' and strands' : ''} in the divisions you teach.`) +
+      myClasses().map((c) => {
+        const rows = mySubjects(c).map((sub) => {
+          const ms = myStrands(c, sub), acts = myActs(c, sub);
+          const owed = c.students.filter((s) => (ms.length ? !ms.every((k) => strandDone(c, s, sub, k)) : !(DB.entries.some((e) => e.sid === s.id && e.subject === sub && e.status === 'approved') || acts.some((a) => teacherAssessed(c, a, s)))));
+          return `<tr><td><b>${esc(short(sub))}</b>${ms.length ? ` › ${ms.map(esc).join(', ')}` : ''}${isLead(c, sub) ? ' <span class="pill">lead</span>' : ''}</td><td>${acts.length}</td><td>${owed.length ? `<span class="pill o">${owed.length}</span> <span class="note">${owed.map((s) => esc(s.info.name.split(' ')[0])).join(', ')}</span>` : '<span class="pill g">none</span>'}</td></tr>`; }).join('');
+        return `<div class="panel"><h3>${clsLabel(c)} <span class="note">· ${c.students.length} students · due ${fmtD(DB.settings.t1[1])}</span></h3><table class="tbl"><tr><th>Subject › strand</th><th>My activities</th><th>Students with no assessment or moment from me</th></tr>${rows}</table></div>` +
+          Object.keys(c.strands || {}).filter((sub) => isLead(c, sub)).map((sub) => leadSummary(c, sub)).join('');
+      }).join('');
+  };
+  function leadSummary(c, sub) {
+    return `<div class="panel"><h3>${esc(short(sub))} in ${clsLabel(c)} · all strands <span class="pill">you are the lead</span></h3><p class="h">Each strand teacher sets up and assesses their own activities. You read their remarks and write the one remark that prints.</p>
+      <table class="tbl"><tr><th>Strand</th><th>Teacher</th><th>Activities</th><th>Students assessed</th><th>Strand remarks in</th></tr>${Object.entries(SD(c, sub)).map(([k, t]) => { const A = c.acts.filter((a) => a.subject === sub && a.strand === k);
+        return `<tr><td>${esc(k)}</td><td>${t ? staffName(t) : '<span class="note">not offered</span>'}</td><td>${t ? A.length : '–'}</td><td>${t ? `${c.students.filter((s) => strandDone(c, s, sub, k)).length} / ${c.students.length}` : '–'}</td><td>${t && !isFP(c) ? `${c.students.filter((s) => strandRem(s, sub, k)).length} / ${c.students.length}` : '–'}</td></tr>`; }).join('')}</table>
+      ${isFP(c) ? '' : `<div class="acts"><button class="btn sm" data-page="st-marks">Write the final remarks</button></div>`}</div>`;
+  }
+  window.isStrandSub = (c, sub) => !!SD(c, sub);
+  const _stMarks = PAGES['st-marks'];
+  PAGES['st-marks'] = () => {
+    /* exam subjects: the iAspire marks page as before, without the co-curricular subjects (they have no exam marks) */
+    const keep = mySubjects; let base = '';
+    mySubjects = (c) => keep(c).filter((sub) => !SD(c, sub));
+    try { if (myClasses().some((c) => !isFP(c) && mySubjects(c).length)) base = _stMarks(); } finally { mySubjects = keep; }
+    const blocks = [];
+    myClasses().filter((c) => !isFP(c)).forEach((c) => mySubjects(c).filter((sub) => SD(c, sub)).forEach((sub) => {
+      myStrands(c, sub).forEach((k) => blocks.push(`<div class="panel"><h3>${clsLabel(c)} · ${esc(short(sub))} › ${esc(k)} · strand remark for ${DB.term}</h3><p class="h">No exam marks for this strand. Your remark goes to the lead teacher (${staffName(c.subjectTeachers[sub])}), who writes the one remark that prints.</p>
+        <table class="tbl"><tr><th>Student</th><th>Assessed in your activities</th><th>Your ${esc(k)} remark</th></tr>${c.students.map((s) => `<tr><td>${esc(s.info.name)}</td><td>${strandDone(c, s, sub, k) ? '✓' : '<span class="note">not yet</span>'}</td><td><input type="text" class="inl wide" data-srem="${c.id}|${s.id}|${esc(sub)}|${esc(k)}" value="${esc(strandRem(s, sub, k))}" placeholder="Short remark on ${esc(k)}"></td></tr>`).join('')}</table></div>`));
+      if (isLead(c, sub)) blocks.push(`<div class="panel"><h3>${clsLabel(c)} · ${esc(short(sub))} · final remark for ${DB.term} <span class="pill">prints on the HPC</span></h3><p class="h">You see every strand teacher’s remark; you cannot change theirs. Write one remark that covers the student across strands.</p>
+        <table class="tbl"><tr><th style="width:18%">Student</th><th style="width:44%">Strand remarks</th><th>Final remark</th></tr>${c.students.map((s) => `<tr><td>${esc(s.info.name)}</td><td>${strandsOn(c, sub).map(([k, t]) => `<div class="srm"><b>${esc(k)}</b> · ${staffName(t)}: ${strandRem(s, sub, k) ? esc(strandRem(s, sub, k)) : '<span class="note">waiting</span>'}</div>`).join('')}</td><td><textarea class="inl wide" rows="3" data-rem="${c.id}|${s.id}|${esc(sub)}" placeholder="Final ${esc(short(sub))} remark">${esc(finalRem(s, sub))}</textarea></td></tr>`).join('')}</table></div>`);
+    }));
+    if (!base && !blocks.length) return head('Marks & remarks') + '<div class="panel empty">Remarks apply to Grades 6–12. In Foundational and Preparatory your rubric ticks print on the activity pages.</div>';
+    return (base || head('Marks & remarks', 'Co-curricular strands have no exam marks: write a short remark per student each term.')) + (blocks.length ? `<h3 class="sech">Co-curricular remarks</h3>${blocks.join('')}` : '');
+  };
+  /* the lead's final remark and the strand remarks print in the Assessment record annexure */
+  const _annex5 = annexPages;
+  annexPages = function (c, s) {
+    let H = _annex5(c, s);
+    if (isFP(c) || !DB.settings.annex.includes('Assessment record')) return H;
+    const subs = Object.keys(c.strands || {}).filter((sub) => finalRem(s, sub) || strandsOn(c, sub).some(([k]) => strandRem(s, sub, k) || strandDone(c, s, sub, k)));
+    if (!subs.length) return H;
+    const fn = esc(s.info.name.split(' ')[0]), tag = '<span class="anxtag">EduBrisk annexure · not part of the NCERT/PARAKH format</span>';
+    H += PAGE(`<div class="anx2">${tag}<div class="yb ab"><div><small>Assessment record · ${esc(DB.session)}</small><h1>${fn} in the arts and physical education</h1><p>${esc(s.info.name)} · ${clsLabel(c)} · one remark per subject from the lead teacher, with what each strand teacher saw</p></div></div>` +
+      subs.map((sub) => `<h3 class="anxh">${sub === 'Art Education' ? '🎨' : '🏃'} ${esc(sub)}</h3>${finalRem(s, sub) ? `<p class="cofin">${esc(finalRem(s, sub))}<em> · ${staffName(c.subjectTeachers[sub])}, lead teacher</em></p>` : ''}
+        <table class="mtab cotab"><colgroup><col style="width:16%"><col style="width:20%"><col style="width:26%"><col></colgroup><tr><th>Strand</th><th>Teacher</th><th>Activities</th><th>Remark</th></tr>${strandsOn(c, sub).map(([k, t]) => { const A = c.acts.filter((a) => a.subject === sub && a.strand === k && teacherAssessed(c, a, s));
+          return `<tr><td><b>${esc(k)}</b></td><td>${staffName(t)}</td><td>${A.map((a) => esc(a.title)).join('; ') || '–'}</td><td>${esc(strandRem(s, sub, k)) || '–'}</td></tr>`; }).join('')}</table>`).join('') + '</div>');
+    return H;
+  };
+  PAGES['ct-acts'] = () => { const c = myClass(); setCls(c); return head(`Activities · ${clsLabel(c)}`, 'Activities subject and co-curricular teachers have set up for this class. Only the teacher who owns an activity assesses it.') +
+    `<div class="panel"><table class="tbl"><tr><th>Activity</th><th>Subject › strand</th><th>Owner</th><th>Students assessed</th></tr>${c.acts.map((a) => `<tr><td><b>${esc(a.title)}</b><div class="note">${fmtD(a.date)}</div></td><td>${esc(short(a.subject))}${a.strand ? ' › ' + esc(a.strand) : ''}</td><td>${staffName(a.owner)}</td><td>${c.students.filter((s) => teacherAssessed(c, a, s)).length} / ${c.students.length}</td></tr>`).join('')}</table></div>`; };
+
+  /* ---------------- support staff pages ---------------- */
+  PAGES['os-anec'] = () => {
+    const st = staffById(me());
+    if (!DB.settings.anecBy.includes('Other staff')) return head('Add a moment') + '<div class="panel empty">The school has not switched on moments from support staff.</div>';
+    const L = scopeClasses(me());
+    if (!L.length) return head('Add a moment') + '<div class="panel empty">No students are assigned to you yet. The school HPC admin assigns divisions, a team, a club or a support list.</div>';
+    const c = L.find((x) => x.id === VIEW.osCls) || L[0]; VIEW.osCls = c.id;
+    const studs = scopeStudents(me()).filter(([cc]) => cc === c).map(([, s]) => s);
+    return head('Add a moment', `${st.name} · ${st.other}. You can write about ${scopeText(st)}.`) +
+      (L.length > 1 ? secPicker(L, c, 'osCls') : '') +
+      anyComposer({ cid: c.id, sid: studs[0].id, choices: studs.map((s) => [s.id, s.info.name]), hint: `The class teacher (${staffName(c.ct)}) approves it before it joins the student’s story.`, priv: canPriv(st) }) +
+      myEntries(DB.entries.filter((e) => e.author === me()).slice(-4), 'My latest entries');
+  };
+  PAGES['os-students'] = () => {
+    const st = staffById(me()), L = scopeStudents(me());
+    return head('My students', `${st.other} · you can write about ${scopeText(st)}. The school HPC admin sets this list. You do not see records, marks or HPCs.`) +
+      `<div class="panel"><table class="tbl"><tr><th>Student</th><th>Division</th><th>Class teacher (approves)</th><th>My moments</th></tr>${L.map(([c, s]) => { const E = DB.entries.filter((e) => e.author === me() && e.sid === s.id);
+        return `<tr><td>${esc(s.info.name)}</td><td>${clsLabel(c)}</td><td>${staffName(c.ct)}</td><td>${E.filter((e) => e.status === 'approved').length} approved${E.some((e) => e.status === 'pending') ? ` · ${E.filter((e) => e.status === 'pending').length} waiting` : ''}</td></tr>`; }).join('') || '<tr><td colspan="4" class="note">No students assigned yet.</td></tr>'}</table></div>`;
+  };
+  PAGES['x-off'] = () => head('HPC access') + '<div class="panel empty">Your HPC access has been switched off by the school HPC admin. What you wrote stays in the students’ stories; anything still waiting stays with the class teacher.</div>';
+  const _nav = navFor;
+  navFor = function () {
+    const p = P(), st = p.staff && staffById(p.staff);
+    if (st && st.active === false && ['st', 'os'].includes(p.role)) return [['x-off', 'HPC access']];
+    let n = _nav();
+    if (p.role === 'os') { n = n.map(([k, l]) => [k, k === 'os-anec' ? 'Add a moment' : l]); n.splice(n.findIndex(([k]) => k === 'os-mine') + 1, 0, ['os-students', 'My students']); }
+    return n;
+  };
+
+  /* ---------------- school admin: roles, strands, lists ---------------- */
+  const tOpts = (sel, none) => (none ? `<option value="">${none}</option>` : '') + DB.staff.filter((x) => !x.other && x.active !== false).map((x) => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)} · ${esc(x.desig)}</option>`).join('');
+  function teachWhat(x) {
+    const L = [];
+    DB.classes.forEach((c) => {
+      if (c.ct === x.id) L.push(`Class teacher ${clsLabel(c)}`);
+      const subs = Object.keys(c.subjectTeachers).filter((k) => c.subjectTeachers[k] === x.id && !SD(c, k));
+      if (subs.length) L.push(`${subs.map(short).join(', ')} in ${clsLabel(c)}`);
+      Object.keys(c.strands || {}).forEach((sub) => { const ms = myStrands(c, sub, x.id); if (ms.length || isLead(c, sub, x.id)) L.push(`${short(sub)}${ms.length ? ' › ' + ms.join(', ') : ''}${isLead(c, sub, x.id) ? ' (lead)' : ''} in ${clsLabel(c)}`); });
+    });
+    return L.length ? L.join('; ') : '<span class="note">Not mapped yet</span>';
+  }
+  function scopeEdit(x) {
+    const sc = x.scope || {};
+    return `<select data-scopetype="${x.id}"><option value="school" ${sc.type === 'school' ? 'selected' : ''}>Whole school</option><option value="sections" ${sc.type === 'sections' ? 'selected' : ''}>Chosen divisions</option><option value="group" ${sc.type === 'group' ? 'selected' : ''}>A team, club or list</option></select>` +
+      (sc.type === 'sections' ? `<div class="chk sm">${DB.classes.map((c) => `<label><input type="checkbox" data-scopecls="${x.id}|${c.id}" ${(sc.classes || []).includes(c.id) ? 'checked' : ''}>${clsLabel(c)}</label>`).join('')}</div>` : '') +
+      (sc.type === 'group' ? ` <select data-scopegrp="${x.id}"><option value="">Choose a list…</option>${DB.groups.map((g) => `<option value="${g.id}" ${g.id === sc.group ? 'selected' : ''}>${esc(g.name)} (${g.members.length})</option>`).join('')}</select>` : '') +
+      `<div class="note">${esc(scopeText(x))}</div>`;
+  }
+  const _saStaff = PAGES['sa-staff'];
+  PAGES['sa-staff'] = () => _saStaff().replace(/<label class="l">(Art|PE|Aesthetic|Physical)<\/label>/g, '<label class="l">$1 · lead teacher</label>').replace(/<div class="panel"><h3>Other staff who can add anecdotes<\/h3>[\s\S]*?<\/table><\/div>/, '') +
+    `<div class="panel"><h3>Staff roles in HPC</h3><p class="h">Every staff login has one designation. Teaching staff work only in the divisions, subjects and strands mapped to them. Support staff write moments only about the students assigned to them; the class teacher approves every one. A switched-off login keeps its past entries but can do nothing new.</p>
+      <table class="tbl"><tr><th>Name</th><th>Designation</th><th>What they can do in HPC</th><th>Which students</th><th>Active</th></tr>
+      <tr><td colspan="5" class="grp">Teaching staff · subject and co-curricular teachers</td></tr>
+      ${DB.staff.filter((x) => !x.other).map((x) => `<tr class="${x.active === false ? 'muted' : ''}"><td><b>${esc(x.name)}</b><div class="note">${esc(x.code)}</div></td><td>${esc(x.desig)}</td><td>${teachWhat(x)}</td><td>Students of those divisions</td><td><input type="checkbox" data-stactive="${x.id}" ${x.active !== false ? 'checked' : ''}></td></tr>`).join('')}
+      <tr><td colspan="5" class="grp">Support staff · moments only, approved by the class teacher</td></tr>
+      ${DB.staff.filter((x) => x.other).map((x) => `<tr class="${x.active === false ? 'muted' : ''}"><td><b>${esc(x.name)}</b><div class="note">${esc(x.code)}</div></td><td>${esc(x.other)}</td><td>${esc(supportCan(x))}</td><td>${scopeEdit(x)}</td><td><input type="checkbox" data-stactive="${x.id}" ${x.active !== false ? 'checked' : ''}></td></tr>`).join('')}</table></div>` +
+    `<div class="panel"><h3>Co-curricular strands and lead teachers</h3><p class="h">Art Education and Physical Education are taught in strands. Each strand teacher sets up and assesses only their own activities. The lead teacher sees every strand and writes the one remark that prints. A strand marked “not offered” has no column and no reminders.</p>
+      <table class="tbl"><tr><th>Division</th><th>Subject</th><th>Lead teacher</th><th>Strand</th><th>Strand teacher</th></tr>${DB.classes.flatMap((c) => Object.keys(c.strands || {}).flatMap((sub) => Object.keys(SD(c, sub)).map((k, i) => `<tr>${i === 0 ? `<td rowspan="${Object.keys(SD(c, sub)).length}">${clsLabel(c)}</td><td rowspan="${Object.keys(SD(c, sub)).length}">${esc(short(sub))}</td><td rowspan="${Object.keys(SD(c, sub)).length}"><select data-lead="${c.id}|${esc(sub)}">${tOpts(c.subjectTeachers[sub])}</select></td>` : ''}<td>${esc(k)}</td><td><select data-strand="${c.id}|${esc(sub)}|${esc(k)}">${tOpts(SD(c, sub)[k], 'Not offered')}</select>${!SD(c, sub)[k] && c.acts.some((a) => a.subject === sub && a.strand === k) ? '<div class="note">Earlier activities stay on the card; no new ones.</div>' : ''}</td></tr>`))).join('')}</table></div>` +
+    `<div class="panel"><h3>Teams, clubs and support lists</h3><p class="h">A support staff member set to “A team, club or list” can write only about the students on it.</p>${DB.groups.map((g) => `<div class="gbox"><b>${esc(g.name)}</b> <span class="note">· used by ${DB.staff.filter((x) => (x.scope || {}).group === g.id).map((x) => esc(x.name)).join(', ') || 'no one'}</span>
+      <div class="gchips">${g.members.map(([cid, sid]) => { const c = clsById(cid), s = c && stuOf(c, sid); return s ? `<span class="gchip">${esc(s.info.name)} · ${clsLabel(c)}<button data-gdel="${g.id}|${cid}|${sid}" title="Remove">×</button></span>` : ''; }).join('')}
+      <select data-gadd="${g.id}"><option value="">+ Add a student…</option>${DB.classes.map((c) => `<optgroup label="${clsLabel(c)}">${c.students.filter((s) => !g.members.some(([a, b]) => a === c.id && b === s.id)).map((s) => `<option value="${c.id}|${s.id}">${esc(s.info.name)}</option>`).join('')}</optgroup>`).join('')}</select></div></div>`).join('')}
+      <div class="acts"><input type="text" id="gNew" class="inl" placeholder="New list, e.g. School choir"><button class="btn sm" data-gnew="1">Add list</button></div></div>`;
+
+  const _ebt = PAGES['eb-template'];
+  PAGES['eb-template'] = () => _ebt().replace('</table>', `<tr><td>Co-curricular strands</td><td>Strand per division</td><td>Grade, division, subject (Art Education or Physical Education), strand (visual arts, music, dance, theatre, games & sports, yoga), strand teacher’s staff code, lead (Y/N)</td></tr>
+    <tr><td>Support staff</td><td>Support staff member</td><td>Staff code, designation, writes about (whole school / divisions / a list), divisions, list name</td></tr><tr><td>Teams & lists</td><td>Student on a list</td><td>List name (team, club, support list), staff code, admission no.</td></tr></table>`);
+  window.xlStaffSheets = (add, pre) => {
+    add('Co-curricular strands', [['Grade', 'Division', 'Subject', 'Strand', 'Strand teacher staff code', 'Lead (Y/N)']].concat(pre ? DB.classes.flatMap((c) => Object.keys(c.strands || {}).flatMap((sub) => Object.entries(SD(c, sub)).map(([k, t]) => [c.grade, c.section, sub, k, t ? staffById(t).code : 'Not offered', c.subjectTeachers[sub] === t ? 'Y' : 'N']))) : []));
+    add('Support staff', [['Staff code', 'Designation', 'Writes about', 'Divisions', 'List name']].concat(pre ? DB.staff.filter((x) => x.other).map((x) => [x.code, x.other, { school: 'Whole school', sections: 'Divisions', group: 'A list' }[x.scope.type], (x.scope.classes || []).map((id) => clsLabel(clsById(id))).join(', '), (grpById(x.scope.group) || {}).name || '']) : []));
+    add('Teams & lists', [['List name', 'Staff code', 'Admission no.']].concat(pre ? DB.groups.flatMap((g) => g.members.map(([cid, sid]) => [g.name, (staffById(g.staff) || {}).code || '', stuOf(clsById(cid), sid).info.reg])) : []));
+  };
+
+  /* ---------------- notifications: lead and strand to-dos ---------------- */
+  const _notes = window.hpcNotes;
+  window.hpcNotes = function (p) {
+    const N = _notes(p);
+    if (p.role === 'st') {
+      myClasses().filter((c) => !isFP(c)).forEach((c) => Object.keys(c.strands || {}).forEach((sub) => {
+        if (isLead(c, sub, p.staff)) { const L = c.students.filter((s) => !finalRem(s, sub) && strandsOn(c, sub).some(([k]) => strandRem(s, sub, k)));
+          if (L.length) N.todo.push({ src: 't', todo: true, id: `lead${c.id}${sub}`, ico: '✍️', title: `${short(sub)} final remark to write · ${L.length} student${L.length > 1 ? 's' : ''} · ${clsLabel(c)}`, sub: 'Strand remarks are in from ' + strandsOn(c, sub).filter(([, t]) => t !== p.staff).map(([, t]) => staffName(t)).join(', '), go: 'st-marks', n: L.length }); }
+        myStrands(c, sub, p.staff).forEach((k) => { const L = c.students.filter((s) => strandDone(c, s, sub, k) && !strandRem(s, sub, k));
+          if (L.length) N.todo.push({ src: 't', todo: true, id: `srem${c.id}${sub}${k}`, ico: '📝', title: `${k} remark to add · ${L.length} student${L.length > 1 ? 's' : ''} · ${clsLabel(c)}`, sub: `For ${staffName(c.subjectTeachers[sub])}, who writes the final ${short(sub)} remark`, go: 'st-marks', n: L.length }); });
+      }));
+    }
+    return N;
+  };
+
+  /* ---------------- events ---------------- */
+  const pair = (v) => v.split('|');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.remind && pair(d.remind)[2].includes('::')) {
+      e.stopImmediatePropagation();
+      const [cid, sid, key] = pair(d.remind), [sub, k] = key.split('::'), c = clsById(cid), s = stuOf(c, sid), owner = SD(c, sub)[k];
+      DB.requests.push({ id: 'r' + uid(), key, classId: cid, sid, owner, what: `${short(sub)} › ${k}: assessment or moment for ${DB.term}`, due: DB.settings.t1[1], status: 'open', reason: '', sent: TODAY, escalated: false });
+      notify('st-' + owner, `Reminder from ${staffName(c.ct)} about ${s.info.name} (${k})`); toast(`Reminder sent to ${staffName(owner)}`); rerender();
+    }
+    else if (d.reqentry) { const r = DB.requests.find((x) => x.id === d.reqentry), c = r && clsById(r.classId); if (c && SD(c, r.key) && !isFP(c)) { e.stopImmediatePropagation(); VIEW.page = 'st-marks'; render(); } }
+    else if (d.anyanec && P().role === 'os' && !canWrite(me(), d.anyanec, ($('#axStu') || {}).value)) { e.stopImmediatePropagation(); toast('You can only write about students assigned to you'); }
+    else if (d.newact2) VIEW._naStrand = VIEW.na && VIEW.na.strand;
+  }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.newact2) { const c = clsById(d.newact2), a = c.acts[c.acts.length - 1]; if (a && a.owner === me() && !a.strand && SD(c, a.subject)) { const ms = myStrands(c, a.subject); a.strand = ms.includes(VIEW._naStrand) ? VIEW._naStrand : ms[0] || ''; rerender(); } }
+    else if (d.addanec) { const [cid] = pair(d.addanec), c = clsById(cid), x = DB.entries[DB.entries.length - 1];
+      if (x && x.author === me() && SD(c, x.subject) && !x.strand) { x.strand = myStrands(c, x.subject)[0] || ''; DB.requests.forEach((r) => { if (r.classId === cid && r.sid === x.sid && r.key === `${x.subject}::${x.strand}` && r.status === 'open') r.status = 'done'; }); rerender(); } }
+    else if (d.gdel) { const [gid, cid, sid] = pair(d.gdel), g = grpById(gid); g.members = g.members.filter(([a, b2]) => !(a === cid && b2 === sid)); toast('Removed from the list'); rerender(); }
+    else if (d.gnew) { const v = ($('#gNew') || {}).value || ''; if (!v.trim()) { toast('Name the list'); return; } DB.groups.push({ id: 'g' + uid(), name: v.trim(), staff: '', members: [] }); toast('List added · add students to it'); rerender(); }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.srem) { const [cid, sid, sub, k] = pair(d.srem), s = stuOf(clsById(cid), sid); s.strandRem = s.strandRem || {}; (s.strandRem[sub] = s.strandRem[sub] || {})[k] = t.value; }
+    else if (d.rem && t.tagName === 'TEXTAREA') { const [cid, sid, sub] = pair(d.rem), s = stuOf(clsById(cid), sid); s.subRemarks = s.subRemarks || {}; s.subRemarks[sub] = t.value; }
+    if (d.rem || d.srem) { const [cid, sid, sub, k] = pair(d.rem || d.srem), key = k ? `${sub}::${k}` : sub; if (t.value.trim()) DB.requests.forEach((r) => { if (r.classId === cid && r.sid === sid && r.key === key && r.status === 'open') r.status = 'done'; }); }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.stactive) { const x = staffById(d.stactive); x.active = t.checked; toast(t.checked ? `${x.name} can use HPC again` : `${x.name}’s HPC access is off · past entries stay`); rerender(); }
+    else if (d.scopetype) { const x = staffById(d.scopetype); x.scope = t.value === 'group' ? { type: 'group', group: (DB.groups.find((g) => g.staff === x.id) || {}).id || '' } : t.value === 'sections' ? { type: 'sections', classes: [] } : { type: 'school' }; toast('Updated · entries already written stay'); rerender(); }
+    else if (d.scopecls) { const [id, cid] = pair(d.scopecls), sc = staffById(id).scope; sc.classes = t.checked ? uniq((sc.classes || []).concat(cid)) : sc.classes.filter((x) => x !== cid); rerender(); }
+    else if (d.scopegrp) { const x = staffById(d.scopegrp); x.scope.group = t.value; const g = grpById(t.value); if (g && !g.staff) g.staff = x.id; rerender(); }
+    else if (d.gadd && t.value) { const g = grpById(d.gadd); g.members.push(pair(t.value)); toast('Added to ' + g.name); rerender(); }
+    else if (d.lead) { const [cid, sub] = pair(d.lead), c = clsById(cid); c.subjectTeachers[sub] = t.value; DB.requests.forEach((r) => { if (r.classId === cid && r.key === sub && r.status === 'open') r.owner = t.value; }); toast(`${staffName(t.value)} is now the ${short(sub)} lead in ${clsLabel(c)} · open reminders moved`); rerender(); }
+    else if (d.strand) { const [cid, sub, k] = pair(d.strand), c = clsById(cid); SD(c, sub)[k] = t.value; DB.requests.forEach((r) => { if (r.classId === cid && r.key === `${sub}::${k}` && r.status === 'open') { if (t.value) r.owner = t.value; else { r.status = 'reason'; r.reason = 'Strand no longer offered in this division'; } } });
+      toast(t.value ? `${k} in ${clsLabel(c)}: ${staffName(t.value)} · earlier activities stay with their owner` : `${k} not offered in ${clsLabel(c)}`); rerender(); }
+  });
 })();
 
 </script>
