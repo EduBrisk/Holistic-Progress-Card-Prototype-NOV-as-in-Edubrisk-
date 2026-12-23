@@ -3704,5 +3704,797 @@ function openHpc(cid, sid) {
 document.addEventListener('change', (e) => { if (e.target.id === 'designSel') { VIEW.design = e.target.value; const [c, s] = VIEW.hpcOpen; openHpc(c, s); } });
 
 </script>
+<style>
+/* ---- curriculum repository ---- */
+.rptbl td.rpc{min-width:120px;max-width:260px;font-size:12px;line-height:1.4;vertical-align:top}
+.rptbl td{vertical-align:top}.rpacts{margin:0;padding-left:16px;font-size:12px}
+.rpadd{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}@media (max-width:800px){.rpadd{grid-template-columns:1fr}}
+.rubed td{padding:4px}.rubed textarea{width:100%;min-width:140px;font-size:12px;border:1px solid #D7DCE3;border-radius:6px;padding:4px 6px}
+.rpform textarea,.repopick+div textarea{width:100%}
+fieldset.rofs{border:0;padding:0;margin:0;min-width:0}fieldset.rofs input,fieldset.rofs textarea,fieldset.rofs select{background:#F8FAFC;color:#334155;cursor:not-allowed}
+/* ---- reading chronicle (app) ---- */
+.srate{display:flex;gap:2px}.srate button{border:0;background:none;font-size:22px;color:#CBD5E1;cursor:pointer;padding:0 1px}.srate button.on{color:#F59E0B}
+.bstars{color:#F59E0B;letter-spacing:1px}.bstars .st0{color:#D1D5DB}
+.bkrow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F1F3F6;font-size:13px}.bkrow:last-child{border-bottom:0}.bdot{width:8px;border-radius:3px;flex:none}
+.bshelf{margin:6px 0 12px}.bspines{display:flex;align-items:flex-end;gap:3px;flex-wrap:wrap;padding:0 8px;min-height:80px}
+.bsp{display:flex;align-items:center;justify-content:center;border-radius:3px 3px 0 0;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 2px 0 0 rgba(255,255,255,.15);overflow:hidden}
+.bsp i{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font:700 9px Arial,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:92%}
+.bplank{height:9px;background:linear-gradient(#9C6B3F,#7A4F2B);border-radius:2px;box-shadow:0 4px 6px rgba(0,0,0,.18)}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.bcard{border:1px solid var(--line,#E5E7EB);border-left:6px solid var(--bc);border-radius:10px;padding:10px 12px;background:#fff;font-size:12.5px}
+.bct b{display:block;font-size:14px;color:#111827}.bct span{color:#6B7280}.bcm{margin:4px 0;color:#6B7280;font-size:12px}.bcard q{display:block;font:italic 13px/1.5 Georgia,serif;color:#1F2937}.bcard small{display:block;margin-top:6px;color:#6B7280}
+.bkgrid{display:flex;flex-wrap:wrap;gap:6px}.bkst{border:1px solid #E5E7EB;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12px;display:flex;gap:8px;align-items:center}.bkst b{font-size:16px;color:#0F766E}.bkst.on{border-color:#0F766E;box-shadow:0 0 0 2px #CCFBF1}
+/* ---- reading chronicle (printed HPC) ---- */
+.np .yb.rb{background:linear-gradient(120deg,#065F46,#0F766E 55%,#CA8A04)}
+.np .rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.np .rstats span{border:1px solid #E2E8F0;border-radius:10px;padding:7px;text-align:center;font-size:8.5px;color:#475569}.np .rstats b{display:block;font-size:14px;color:#065F46;line-height:1.2}
+.np .rrow{display:flex;gap:8px;margin-bottom:6px}.np .bshelf{margin:2px 0}.np .bspines{min-height:70px}
+.np .rmon{display:flex;align-items:flex-end;gap:5px;height:84px;padding-top:4px}.np .rmon span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:8px;color:#065F46;font-weight:700}.np .rmon i{display:block;width:70%;background:#14B8A6;border-radius:3px 3px 0 0;min-height:1px}.np .rmon b{color:#64748B;font-weight:400;margin-top:2px}
+.np .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.np .rcard{display:flex;gap:9px;border:1px solid #E2E8F0;border-radius:10px;padding:8px;background:#fff;break-inside:avoid}
+.np .rcov{width:54px;height:76px;flex:none;border-radius:2px 6px 6px 2px;background:var(--bc);box-shadow:inset 5px 0 0 rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+.np .rcov span{color:#fff;font:700 7.5px/1.2 Georgia,serif;text-align:center}
+.np .rbody{font-size:9px;color:#334155;min-width:0}.np .rbody b{display:block;font-size:11px;color:#111827}.np .rbody small{display:block;color:#64748B}.np .rmeta{margin:3px 0;color:#64748B;font-size:8.5px}
+.np .rbody q{display:block;font:italic 9.8px/1.45 Georgia,serif;color:#1F2937}.np .rbody em{display:block;margin-top:4px;font-size:8px;color:#64748B;font-style:normal}
+.np .rstats b.sm{font-size:10.5px}
+.rptbl .pill{white-space:nowrap}
+/* ---- notification centre ---- */
+#ntPanel{position:fixed;top:64px;right:16px;width:440px;max-width:calc(100vw - 24px);max-height:calc(100vh - 84px);display:flex;flex-direction:column;background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 18px 50px rgba(15,23,42,.22);z-index:70;overflow:hidden;font-size:13px}
+#ntPanel[hidden]{display:none}
+.ntp-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 8px}.ntp-h b{font-size:16px;color:#111827}.ntp-h small{display:block;color:#6B7280;font-size:11.5px}
+.ntx{border:0;background:#F3F4F6;border-radius:50%;width:28px;height:28px;font-size:18px;cursor:pointer;color:#374151}
+.ntt{display:flex;gap:4px;padding:0 10px;border-bottom:1px solid #EEF0F3}
+.ntt button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:none;padding:9px 4px 8px;font-size:12px;font-weight:700;color:#6B7280;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.ntt button i{width:8px;height:8px;border-radius:50%;background:var(--sc)}.ntt button[aria-current=true]{color:var(--sc);border-bottom-color:var(--sc)}
+.ntt .cnt{margin-left:2px}.ntdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#DC2626}.ntdot.b{position:absolute;top:2px;right:2px}
+.ntbody{overflow:auto;padding:6px 12px 10px;flex:1}
+.nts{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#6B7280;font-weight:800;margin:10px 2px 6px}.nts span{text-transform:none;letter-spacing:0;font-weight:500}
+.ntc{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid #EEF0F3;border-left:4px solid var(--sc);background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:7px;cursor:pointer;position:relative}
+.ntc:hover{background:#F9FAFB}.ntc.todo{background:color-mix(in srgb,var(--sc) 6%,#fff)}
+.ntc.new::after{content:"";position:absolute;top:10px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--sc)}
+.nti{font-size:18px;line-height:1.2;flex:none;width:22px;text-align:center}.ntb{flex:1;min-width:0;padding-right:12px}.ntb b{display:block;color:#111827;font-size:12.8px}
+.ntb small{display:block;color:#4B5563;margin-top:2px;font-size:11.8px;line-height:1.4}.ntb em{display:block;font-style:normal;color:#9CA3AF;font-size:11px;margin-top:3px}
+.ntn{flex:none;align-self:center;background:var(--sc);color:#fff;border-radius:999px;font-weight:800;font-size:11px;padding:1px 8px}
+.ntgo{flex:none;align-self:center;color:var(--sc);font-weight:700;font-size:11.5px}
+.ntd{border:1px solid #EEF0F3;border-left:4px solid #DB2777;border-radius:10px;margin-bottom:8px;overflow:hidden}.ntd.new{box-shadow:0 0 0 2px #FCE7F3}
+.ntdh{display:flex;justify-content:space-between;background:#F9FAFB;padding:7px 10px;font-size:12px}.ntdh span{color:#6B7280}
+.ntdl{display:flex;gap:8px;width:100%;text-align:left;border:0;border-top:1px solid #F3F4F6;background:#fff;padding:7px 10px;font-size:12px;cursor:pointer;color:#374151}.ntdl:hover{background:#F9FAFB}
+.ntm,.nte{color:#6B7280;font-size:12px;text-align:center;padding:10px}
+.ntf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #EEF0F3;padding:8px 12px;font-size:10.5px;color:#6B7280;background:#FAFAFA}.ntf i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.ntf .sp{flex:1}
+/* dashboard card */
+.ndash{max-width:520px;margin:-6px auto 18px;background:#FFFDF7;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.08);padding:10px}
+.ndash-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 2px 8px;color:#5B4636}.ndash-h span{font-size:11.5px;color:#B45309;font-weight:600;text-align:right}
+.ndash-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ndt{text-align:left;border:1px solid #EFE6D8;border-top:4px solid var(--sc);background:#fff;border-radius:10px;padding:8px;cursor:pointer;min-width:0}
+.ndt .ndh{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--sc)}.ndt .ndh i{width:7px;height:7px;border-radius:50%;background:var(--sc)}
+.ndt b{display:block;font-size:16px;color:#111827;margin:3px 0 2px}.ndt small{display:block;font-size:11px;color:#6B7280;line-height:1.3;max-height:2.6em;overflow:hidden}
+</style>
+<script>
+/* =====================================================================
+   ext2 · Curriculum repository (backend), repository-fed activities for
+   subject teachers, read-only parent card for students, Year Story open
+   all year, and the Reading Chronicle (books + reviews) in the HPC.
+   Loaded after the main app; replaces a few globals and adds pages.
+   ===================================================================== */
+(function () {
+  /* ---------------- helpers ---------------- */
+  const GRADES = ['BV1', 'BV2', 'BV3', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+  const gName = (g) => (/^BV/.test(g) ? 'Balvatika ' + g.slice(2) : 'Grade ' + g);
+  const stageOfGrade = (g) => (/^BV|^[12]$/.test(String(g)) ? 'foundational' : +g <= 5 ? 'preparatory' : +g <= 8 ? 'middle' : 'secondary');
+  const STAGE_N = { foundational: 'Foundational', preparatory: 'Preparatory', middle: 'Middle', secondary: 'Secondary' };
+  const subjectsFor = (st) => (st === 'foundational' ? F_DNAMES : st === 'preparatory' ? P_SUBJ : STAGES[st].subjects);
+  const blankRub = () => Object.fromEntries(ABIL.map((ab) => [ab, { B: '', P: '', A: '' }]));
+  const rubFilled = (r) => ABIL.reduce((t, ab) => t + ['B', 'P', 'A'].filter((k) => (((r || {})[ab] || {})[k] || '').trim()).length, 0);
+  const actTitle = (t) => { const s = String(t || ''); const i = s.indexOf(':'); return (i > 0 && i < 70 ? s.slice(0, i) : s.slice(0, 60)).trim(); };
+  const actDesc = (t) => { const s = String(t || ''); const i = s.indexOf(':'); return (i > 0 && i < 70 ? s.slice(i + 1) : s).trim(); };
+  const needs = (it) => [!it.lo && 'learning outcome', !(it.acts || []).length && 'activities', rubFilled(it.rub) < 9 && `rubric (${rubFilled(it.rub)}/9)`].filter(Boolean);
+  const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const usedBy = (id) => DB.classes.reduce((t, c) => t + c.acts.filter((a) => a.repoId === id).length, 0);
+  const SUBMAP = { science: (g) => (+g >= 3 && +g <= 5 ? 'The World Around Us' : 'Science Education'), evs: () => 'The World Around Us', 'the world around us': () => 'The World Around Us', 'world around us': () => 'The World Around Us',
+    maths: () => 'Mathematics Education', mathematics: () => 'Mathematics Education', math: () => 'Mathematics Education', english: () => 'Language Education (R1)', r1: () => 'Language Education (R1)', hindi: () => 'Language Education (R2)', r2: () => 'Language Education (R2)',
+    malayalam: () => 'Language Education (R3)', r3: () => 'Language Education (R3)', 'social science': () => 'Social Science Education', 'social studies': () => 'Social Science Education', sst: () => 'Social Science Education', art: () => 'Art Education', 'art education': () => 'Art Education',
+    pe: () => 'Physical Education and Well-being', 'physical education': () => 'Physical Education and Well-being', 'skill education': () => 'Skill Education', interdisciplinary: () => 'Interdisciplinary Area' };
+  function mapSubject(name, g) {
+    const st = stageOfGrade(g), L = subjectsFor(st), n = String(name || '').trim().toLowerCase();
+    const exact = L.find((x) => x.toLowerCase() === n || short(x).toLowerCase() === n); if (exact) return exact;
+    const f = SUBMAP[n]; const v = f && f(g); if (v && L.includes(v)) return v;
+    if (st === 'foundational') { const d = L.find((x) => x.toLowerCase().startsWith(n.split(' ')[0])); if (d) return d; }
+    return '';
+  }
+
+  /* ---------------- repository data ---------------- */
+  DB.repo = [];
+  const addRepo = (o) => { const it = Object.assign({ id: 'r' + uid(), acts: [], rub: blankRub(), src: 'EduBrisk team', updated: '2026-11-02', by: 'Anjali R' }, o); it.stage = stageOfGrade(it.grade); DB.repo.push(it); return it; };
+  DB.classes.forEach((c) => c.acts.forEach((a) => {
+    let cg = a.cg || '';
+    if (!cg && c.stage === 'foundational') { const d = F_DOMAINS.find((x) => x.name === a.subject); cg = (a.cgs || []).map((k) => { const m = d && d.cgs.find((y) => y[0] === k); return m ? `${k} – ${m[1]}` : k; }).join('\n'); }
+    const it = addRepo({ grade: String(c.grade), subject: a.subject, cg, comp: a.comp || '', lo: a.lo || '', acts: [`${a.title}: ${a.desc || ''}`], rub: JSON.parse(JSON.stringify(a.rub && rubFilled(a.rub) ? a.rub : blankRub())) });
+    a.repoId = it.id;
+  }));
+  /* a few more competencies so teachers have a choice (demo content) */
+  const R3 = (a, b, c2, d, e, f, g, h, i) => ({ Awareness: { B: a, P: b, A: c2 }, Sensitivity: { B: d, P: e, A: f }, Creativity: { B: g, P: h, A: i } });
+  addRepo({ grade: '4', subject: 'Mathematics Education', cg: 'CG-1 Understands numbers (number sense), represents them in different ways and uses them in daily life', comp: 'C-1.2 Represents numbers up to 10,000 using place value and compares them', lo: 'Reads, writes and compares four-digit numbers and explains the value of each digit.',
+    acts: ['Number line walk: children place four-digit number cards on a long floor number line and explain their choice.', 'Shop of thousands: children price classroom items and compare which costs more.'],
+    rub: R3('Reads numbers with help', 'Reads and writes numbers correctly', 'Explains place value of every digit', 'Works alone', 'Listens to partner’s reasons', 'Helps a partner fix a mistake kindly', 'Uses given examples', 'Makes own number cards', 'Invents a new comparison game') });
+  addRepo({ grade: '4', subject: 'The World Around Us', cg: 'CG-6 Understands the interrelationship between plants, animals and people in the local environment', comp: 'C-6.1 Observes and records the plants and animals found around the school', lo: 'Records at least eight plants and animals seen near school and groups them by where they live.',
+    acts: ['Green corner survey: groups walk the school compound and record plants and animals in a tally table.', 'Bird watch diary: children note the birds they see for one week and draw one of them.'] });
+  addRepo({ grade: '7', subject: 'Science Education', cg: 'CG-2 Explores the nature of matter and its changes through experiments', comp: 'C-2.3 Distinguishes physical and chemical changes using everyday examples', lo: 'Classifies ten everyday changes as physical or chemical and justifies each with evidence.',
+    acts: ['Change detectives: stations with melting ice, burning paper, dissolving sugar and rusting nails; groups classify and justify.'],
+    rub: R3('Names changes with help', 'Classifies most changes correctly', 'Classifies and explains with evidence', 'Waits for turn at stations', 'Shares observations with group', 'Ensures every member records', 'Copies examples', 'Suggests one new example', 'Designs a test to check a change') });
+  addRepo({ grade: '10', subject: 'Mathematics Education', cg: 'CG-4 Uses statistics to describe data and draw conclusions', comp: 'C-4.2 Calculates mean, median and mode of grouped data and interprets them', lo: 'Collects class data, computes the three averages and explains which one represents the data best.',
+    acts: ['Our class in numbers: groups collect travel-time data, tabulate it and present the averages.'] });
+  /* ---------- demo repository content: every grade, every subject (dummy, for the prototype) ----------
+     Each row: [curricular goal, competency, learning outcome, [activities], key skill used in the rubric] */
+  const DEMO = {
+    foundational: {
+      'Physical Development': [
+        ['CG-1 Develops habits that keep them healthy and safe', 'C-1.1 Shows a liking for and understanding of nutritious food and does not waste food', 'Names healthy foods from home and school and finishes the meal without wasting.', ['My healthy plate: children sort picture cards into “eat every day” and “eat sometimes” plates.', 'Tiffin talk: children show one healthy item from their tiffin and say why it is good for them.'], 'healthy food choices'],
+        ['CG-3 Develops a fit and flexible body', 'C-3.2 Shows coordination between large muscles while running, jumping and throwing', 'Runs, hops and throws a soft ball at a target with control.', ['Animal walks relay: children move like a frog, crab and elephant along a path.', 'Bean-bag target: children throw bean bags into hoops at increasing distances.'], 'movement and balance']],
+      'Socio-emotional and Ethical Development': [
+        ['CG-4 Develops emotional intelligence and responds positively to social norms', 'C-4.1 Starts recognising “self” as a person with likes and dislikes, and names feelings', 'Names four feelings using faces and says what makes them feel that way.', ['Feelings faces: children pick a face card and act out the feeling for friends to guess.', 'Circle time: “Today I felt … when …” sharing with a talking stick.'], 'naming feelings'],
+        ['CG-5 Develops a positive attitude towards productive work and service', 'C-5.1 Takes care of own belongings and helps keep the classroom tidy', 'Puts away materials after use and helps a friend tidy up without reminders.', ['Classroom helpers chart: children take turns at small jobs for a week.', 'Tidy-up song: groups race the song to put the reading corner back in order.'], 'caring for shared things']],
+      'Cognitive Development': [
+        ['CG-7 Makes sense of the world around through observation and logical thinking', 'C-7.1 Observes and sorts objects by colour, shape, size and use', 'Sorts a basket of objects in two different ways and explains the rule.', ['Nature walk sort: children collect leaves and stones and sort them on a mat.', 'What belongs? Children find the odd one out in picture sets and say why.'], 'sorting and classifying'],
+        ['CG-8 Develops mathematical understanding of quantities, shapes and measures', 'C-8.2 Counts objects up to 20 and compares groups as more, less or equal', 'Counts objects up to 20 correctly and says which group has more.', ['Counting shop: children “buy” items with tokens and count the change.', 'Seed groups: children count seeds into cups and compare which has more.'], 'counting and comparing']],
+      'Language and Literacy Development': [
+        ['CG-9 Develops effective communication skills for day-to-day interactions in two languages', 'C-9.2 Listens to stories and responds with comments and questions', 'Retells a short story in order and asks one question about it.', ['Story walk: pictures from a story are placed around the room; children retell in order.', 'Puppet talk: children use finger puppets to ask and answer simple questions.'], 'listening and retelling'],
+        ['CG-10 Develops fluency in reading and writing in Language 1', 'C-10.3 Recognises letters and their sounds and reads simple words', 'Reads ten simple words and writes three of them independently.', ['Sound hunt: children find classroom objects that start with a given sound.', 'Word building: children make three-letter words with letter cards.'], 'letter sounds and simple words']],
+      'Aesthetic and Cultural Development': [
+        ['CG-12 Develops abilities in visual and performing arts and expresses emotions through art', 'C-12.1 Explores colours, shapes and textures to create a picture', 'Creates a picture using at least three materials and talks about it.', ['Leaf printing: children print with leaves and paint to make a forest picture.', 'Clay friends: children make a small animal and name it.'], 'creative expression'],
+        ['CG-12 Develops abilities in visual and performing arts', 'C-12.3 Sings songs and moves to rhythm with others', 'Sings a group song with actions and keeps the beat with a simple instrument.', ['Rhythm circle: clap, tap and shake to a teacher’s pattern.', 'Festival song: the class learns a local festival song with actions.'], 'rhythm and music']],
+      'Positive Learning Habits': [
+        ['CG-13 Develops habits of learning to engage actively in the classroom', 'C-13.1 Attends to and stays with an activity for a reasonable time', 'Completes a 10-minute task and asks for help when stuck.', ['Puzzle time: children complete age-appropriate jigsaws and show the finished picture.', 'Quiet reading: children choose a picture book and look through it for ten minutes.'], 'focus and persistence'],
+        ['CG-13 Develops habits of learning', 'C-13.2 Shows curiosity by asking questions and trying new things', 'Asks “why” or “how” questions during an activity and tries a new material.', ['Mystery box: children feel an object and ask questions to guess it.', 'Try-it table: a new material each week for children to explore.'], 'curiosity']],
+    },
+    preparatory: {
+      'Language Education (R1)': [
+        ['CG-1 Develops listening and speaking skills for a range of purposes', 'C-1.2 Speaks clearly about personal experiences and listens to others', 'Speaks for one minute on a familiar topic and responds to a classmate’s question.', ['Show and tell: each child talks about an object from home.', 'Interview a friend: pairs ask three questions and report back.'], 'speaking and listening'],
+        ['CG-2 Develops the ability to read with comprehension and write with clarity', 'C-2.1 Reads short texts aloud with fluency and answers questions about them', 'Reads a short passage aloud and answers who, what, where questions.', ['Reader’s theatre: groups read a short play aloud with expression.', 'Story map: children fill a map of characters, setting and events.'], 'reading with understanding']],
+      'Language Education (R2)': [
+        ['CG-1 Develops basic communication in a second language', 'C-1.1 Understands and responds to simple instructions and greetings', 'Follows five classroom instructions and greets in R2 correctly.', ['Simon says in R2: children follow instructions given in the second language.', 'Greeting circle: children greet each other using different times of day.'], 'everyday R2 phrases'],
+        ['CG-2 Develops early reading and writing in a second language', 'C-2.1 Reads and writes familiar words and short sentences', 'Reads ten familiar R2 words and writes two short sentences.', ['Label the classroom: children label objects with R2 word cards.', 'My day in R2: children write two sentences with a picture.'], 'reading and writing R2 words']],
+      'Mathematics Education': [
+        ['CG-1 Understands numbers and represents them in different ways', 'C-1.3 Adds and subtracts numbers up to 1000 in daily-life situations', 'Solves word problems on adding and subtracting money and objects.', ['Class market: children price items and make bills for each other.', 'Number story: children write and solve their own subtraction stories.'], 'adding and subtracting'],
+        ['CG-4 Understands shapes and patterns', 'C-4.1 Identifies 2D shapes and creates and extends patterns', 'Names shapes in the environment and continues a given pattern.', ['Shape trail: children find and photograph shapes around school.', 'Rangoli patterns: children design a repeating pattern with shapes.'], 'shapes and patterns']],
+      'The World Around Us': [
+        ['CG-3 Understands the interdependence of living and non-living things', 'C-3.1 Observes plants and animals and records how they depend on each other', 'Records five ways plants and animals depend on each other in the school garden.', ['Garden detectives: groups observe a patch of garden for a week.', 'Food chain cards: children arrange cards to show who eats what.'], 'living things and their needs'],
+        ['CG-7 Understands family, community and the local area', 'C-7.2 Describes the people who help us in the neighbourhood', 'Names five community helpers and explains how each helps.', ['Helper interviews: children ask a school worker about their job.', 'Neighbourhood map: groups draw a map with shops, post office and clinic.'], 'community and neighbourhood']],
+      'Art Education': [
+        ['CG-1 Explores and expresses through visual arts', 'C-1.1 Uses lines, colours and shapes to express ideas and feelings', 'Creates an artwork using different lines and colours and explains the idea.', ['Feelings painting: children paint a feeling using only colours and lines.', 'Local craft: children make a simple craft from waste material.'], 'visual expression'],
+        ['CG-2 Explores and expresses through performing arts', 'C-2.1 Participates in songs, dance and drama with others', 'Performs a short group dance or skit with clear actions.', ['Folk dance: the class learns steps of a regional dance.', 'Mime game: children mime an action for others to guess.'], 'performance']],
+      'Physical Education and Well-being': [
+        ['CG-1 Develops physical fitness and motor skills', 'C-1.2 Performs running, jumping and throwing with correct technique', 'Completes an obstacle course using running, jumping and throwing.', ['Obstacle course: stations for running, jumping and throwing.', 'Relay games: teams run relays with a baton.'], 'fitness and skills'],
+        ['CG-3 Develops positive social behaviour through games', 'C-3.1 Follows rules, takes turns and plays fairly', 'Plays a team game following rules and cheering for others.', ['Kho-kho: the class plays and discusses fair play.', 'Rule makers: groups invent a simple game and its rules.'], 'fair play and teamwork']],
+    },
+    middle: {
+      'Language Education (R1)': [
+        ['CG-2 Reads with comprehension and writes for different purposes', 'C-2.4 Writes a structured paragraph and a formal letter', 'Writes a formal letter with correct format and a clear purpose.', ['Letter to the editor: students write about a local issue.', 'Paragraph puzzle: groups reorder sentences into a coherent paragraph.'], 'structured writing'],
+        ['CG-1 Develops listening and speaking for a range of purposes', 'C-1.3 Presents ideas clearly in discussions and debates', 'Speaks for two minutes on a topic with reasons and responds to a counterpoint.', ['Class debate: teams argue for and against a motion.', 'Book talk: students recommend a book to the class.'], 'presenting ideas']],
+      'Language Education (R2)': [['CG-1 Communicates in the second language in everyday contexts', 'C-1.2 Holds a short conversation on familiar topics', 'Holds a five-turn conversation in R2 about school or family.', ['Role play: buying vegetables at a market in R2.', 'Pair talk: describe your favourite festival.'], 'conversation in R2']],
+      'Language Education (R3)': [['CG-1 Develops basic proficiency in a third language', 'C-1.1 Reads and writes simple sentences in R3', 'Reads a short R3 passage and writes three sentences about it.', ['Picture story: students write captions in R3.', 'Word wall: students add five new R3 words each week.'], 'basic R3']],
+      'Mathematics Education': [
+        ['CG-2 Develops an understanding of algebra and its uses', 'C-2.1 Uses variables to describe patterns and solves simple equations', 'Writes an expression for a pattern and solves one-step equations.', ['Matchstick patterns: students find the rule for growing patterns.', 'Equation balance: solve equations with a balance model.'], 'algebraic thinking'],
+        ['CG-3 Understands measurement and geometry', 'C-3.2 Calculates perimeter and area of rectangles and triangles', 'Finds the area and perimeter of classroom surfaces and compares them.', ['Measure our school: groups measure and calculate areas of rooms.', 'Design a garden plot within a fixed perimeter.'], 'area and perimeter']],
+      'Science Education': [
+        ['CG-1 Explores the living world and its diversity', 'C-1.2 Explains the structure and function of plant and animal cells', 'Identifies parts of a cell under a microscope and states their functions.', ['Onion peel slide: students observe cells and draw them.', 'Cell model: groups build a cell model with everyday materials.'], 'cell structure'],
+        ['CG-3 Explores energy and its forms', 'C-3.1 Investigates heat transfer through conduction, convection and radiation', 'Explains three modes of heat transfer with an everyday example of each.', ['Spoon test: compare which spoon heats fastest.', 'Convection in a beaker: observe moving colour in heated water.'], 'heat transfer']],
+      'Social Science Education': [
+        ['CG-2 Understands how societies have changed over time', 'C-2.1 Uses sources to describe life in a past period', 'Uses two sources to describe daily life in a historical period.', ['Source detectives: groups study pictures and texts from a period.', 'Timeline walk: students build a timeline on the corridor wall.'], 'using historical sources'],
+        ['CG-4 Understands democracy and local government', 'C-4.1 Explains the role of the panchayat or municipality', 'Describes three functions of local government and how citizens take part.', ['Mock gram sabha: students discuss a village issue.', 'Interview a ward member or local official.'], 'local government']],
+      'Art Education': [['CG-1 Creates and responds to visual and performing arts', 'C-1.3 Uses perspective and composition in drawing', 'Draws a street scene using one-point perspective.', ['Perspective street: students draw the school corridor.', 'Art walk: students discuss one artwork from the region.'], 'composition and perspective']],
+      'Physical Education and Well-being': [['CG-2 Develops fitness, skills and teamwork through sport', 'C-2.2 Applies basic skills and tactics in a team game', 'Uses passing and positioning in a team game and explains a tactic.', ['Small-sided football: focus on passing to space.', 'Fitness log: students track skipping and running for a month.'], 'skills and tactics']],
+      'Skill Education': [['CG-1 Develops vocational and life skills through hands-on work', 'C-1.1 Plans and completes a simple product using tools safely', 'Makes a simple product following safety rules and records the steps.', ['Kitchen garden: students plan and sow a vegetable bed.', 'Paper bag making: students make and sell bags at a school stall.'], 'hands-on work']],
+    },
+    secondary: {
+      'Language Education (R1)': [
+        ['CG-3 Analyses and responds critically to texts', 'C-3.2 Analyses theme, character and literary devices in a text', 'Writes an analysis of a poem or story supported by evidence from the text.', ['Literature circles: groups analyse one chapter each.', 'Device hunt: students find and explain devices in a poem.'], 'literary analysis'],
+        ['CG-4 Writes for different audiences and purposes', 'C-4.1 Writes argumentative and analytical essays', 'Writes a 400-word argumentative essay with a clear thesis and counter-argument.', ['Essay workshop: peer review using a checklist.', 'Opinion piece for the school magazine.'], 'argumentative writing']],
+      'Language Education (R2)': [['CG-2 Uses the second language for formal and informal purposes', 'C-2.2 Writes letters, notices and short essays in R2', 'Writes a notice and a formal letter in R2 with correct format.', ['School notice board: students write notices in R2.', 'Letter to a pen friend in another state.'], 'formal writing in R2']],
+      'Language Education (R3)': [['CG-1 Develops functional proficiency in a third language', 'C-1.2 Understands and summarises short texts in R3', 'Summarises a short R3 text in five sentences.', ['News in R3: students read and summarise a short news item.', 'Dialogue writing on a travel situation.'], 'summarising in R3']],
+      'Mathematics Education': [
+        ['CG-2 Uses algebra to model and solve problems', 'C-2.3 Solves quadratic equations and applies them to real situations', 'Solves quadratic equations by factorisation and formula and models a real problem.', ['Projectile path: model a ball’s path with a quadratic.', 'Garden area problem: find dimensions with a fixed area.'], 'quadratic equations'],
+        ['CG-5 Uses trigonometry and geometry in real-life contexts', 'C-5.1 Applies trigonometric ratios to heights and distances', 'Measures the height of a school building using a clinometer and trigonometry.', ['Clinometer activity: students build one and measure heights.', 'Shadow method: compare with the trigonometric result.'], 'heights and distances']],
+      'Science Education': [
+        ['CG-2 Understands chemical reactions and their applications', 'C-2.2 Classifies chemical reactions and balances equations', 'Classifies five reactions observed in the lab and writes balanced equations.', ['Reaction stations: combination, decomposition, displacement, double displacement.', 'Everyday chemistry: list reactions seen at home.'], 'chemical reactions'],
+        ['CG-4 Understands life processes', 'C-4.1 Explains nutrition, respiration and transport in living organisms', 'Explains how food, oxygen and water move through the human body with a labelled diagram.', ['Lung model: build a bell-jar model of breathing.', 'Starch test on leaves: show photosynthesis needs light.'], 'life processes']],
+      'Social Science Education': [
+        ['CG-3 Understands resources and development', 'C-3.1 Analyses how resources are used and conserved', 'Analyses local resource use and proposes two conservation measures.', ['Resource audit: students map resources in their locality.', 'Water footprint: calculate the family’s weekly water use.'], 'resources and conservation'],
+        ['CG-1 Understands nationalism and the making of modern India', 'C-1.2 Explains causes and effects of a historical movement using sources', 'Explains causes and effects of a national movement citing three sources.', ['Newspaper archive: read headlines from the period.', 'Role play: a meeting of leaders debating a decision.'], 'historical cause and effect']],
+      'Interdisciplinary Area': [['CG-1 Connects knowledge across subjects to understand real issues', 'C-1.1 Investigates a local issue using ideas from two or more subjects', 'Presents an investigation of a local issue using data and ideas from two subjects.', ['Waste audit: science of decomposition plus economics of recycling.', 'Traffic study: maths of counts plus civics of road rules.'], 'connecting subjects']],
+      'Art Education': [['CG-2 Creates and critiques art', 'C-2.1 Creates a portfolio and reflects on own work', 'Creates three artworks on a theme and writes a short reflection on each.', ['Theme portfolio: “My town” in three media.', 'Gallery walk with peer critique cards.'], 'creating and critiquing']],
+      'Physical Education and Well-being': [['CG-3 Takes responsibility for own health and fitness', 'C-3.1 Plans and follows a personal fitness programme', 'Designs a four-week fitness plan, records progress and reviews it.', ['Fitness baseline tests at the start and end of the month.', 'Yoga sequence designed and led by students.'], 'personal fitness planning']],
+      'Skill Education': [['CG-1 Develops employability skills through a vocational subject', 'C-1.2 Completes a job-role task to a set standard', 'Completes an IT task (e.g. a spreadsheet budget) to the given standard.', ['Spreadsheet budget for a class trip.', 'Mock job interview for a chosen role.'], 'job-role skills']],
+    },
+  };
+  const demoRub = (k) => ({ Awareness: { B: `Recalls ${k} with support`, P: `Explains ${k} correctly`, A: `Applies ${k} to new situations` },
+    Sensitivity: { B: 'Works alongside peers when reminded', P: 'Listens to and respects others’ ideas', A: `Helps peers and relates ${k} to people around them` },
+    Creativity: { B: 'Follows the given example', P: 'Adds own ideas to the task', A: 'Designs an original approach or product' } });
+  GRADES.forEach((g) => {
+    const st = stageOfGrade(g), D = DEMO[st] || {};
+    Object.keys(D).forEach((sub) => D[sub].forEach(([cg, comp, lo, acts, k]) => {
+      if (DB.repo.some((r) => r.grade === g && r.subject === sub && r.comp === comp)) return;
+      addRepo({ grade: g, subject: sub, cg, comp, lo, acts, rub: demoRub(k), src: 'Demo content', updated: '2026-10-15' });
+    }));
+  });
+  /* the sample you shared: Grade 5 · Science (→ The World Around Us), competency only so far */
+  addRepo({ grade: '5', subject: 'The World Around Us', cg: 'Explores and engages with the natural and socio-cultural environment in their surroundings.', comp: 'Observes and identifies the natural (insects, plants, birds, animals, geographical features, sun and moon, stars, planets, natural resources) and social (houses, relationships) components in their immediate environment.', src: 'Excel · Grade_5.xlsx (Science sheet)', updated: '2026-12-23' });
+
+  /* ---------------- backend page: Curriculum repository ---------------- */
+  VIEW.rp = VIEW.rp || { g: '5', sub: 'all', q: '' };
+  const rpOpts = (L, v, lab) => L.map((x) => `<option value="${esc(x)}" ${String(x) === String(v) ? 'selected' : ''}>${esc(lab ? lab(x) : x)}</option>`).join('');
+  function repoRows(L) {
+    return `<table class="tbl rptbl"><tr><th>#</th><th>Curricular goal</th><th>Competency</th><th>Learning outcome</th><th>Activities</th><th>Rubric</th><th>Used in</th><th></th></tr>${L.map((it, i) => { const n = needs(it);
+      return `<tr><td>${i + 1}</td><td class="rpc">${esc(it.cg).replace(/\n/g, '<br>')}</td><td class="rpc"><b>${esc(it.comp)}</b></td><td class="rpc">${esc(it.lo) || '<span class="pill w">missing</span>'}</td>
+        <td class="rpc">${(it.acts || []).length ? `<ol class="rpacts">${it.acts.map((a) => `<li>${esc(actTitle(a))}</li>`).join('')}</ol>` : '<span class="pill w">missing</span>'}</td>
+        <td>${rubFilled(it.rub) === 9 ? '<span class="pill g">3 × 3 ✓</span>' : `<span class="pill o">${rubFilled(it.rub)}/9</span>`}</td><td>${usedBy(it.id) ? `${usedBy(it.id)} activit${usedBy(it.id) > 1 ? 'ies' : 'y'}` : '<span class="note">–</span>'}</td>
+        <td style="white-space:nowrap"><button class="btn sm" data-rpedit="${it.id}">Edit</button> <button class="btn sm danger" data-rpdel="${it.id}">Delete</button>${n.length ? `<div class="note" style="margin-top:4px">Needs ${n.join(', ')}</div>` : ''}<div class="note">${esc(it.src)} · ${fmtD(it.updated)}</div></td></tr>`; }).join('')}</table>`;
+  }
+  function repoForm() {
+    const d = VIEW.rpDraft, st = stageOfGrade(d.grade), subs = subjectsFor(st);
+    return `<div class="panel rpform"><h3>${VIEW.rpEdit === 'new' ? 'Add a competency' : 'Edit competency'}</h3>
+      <div class="g g3"><div class="fld"><label class="l">Grade</label><select data-rpd="grade">${rpOpts(GRADES, d.grade, gName)}</select></div>
+        <div class="fld"><label class="l">Stage</label><input type="text" value="${STAGE_N[st]}" disabled></div>
+        <div class="fld"><label class="l">${st === 'foundational' ? 'Domain' : 'Subject'}</label><select data-rpd="subject">${rpOpts(subs, d.subject, short)}</select></div></div>
+      <div class="g g2" style="margin-top:8px"><div class="fld"><label class="l">Curricular goal</label><textarea data-rpd="cg" rows="2">${esc(d.cg)}</textarea></div><div class="fld"><label class="l">Competency *</label><textarea data-rpd="comp" rows="2">${esc(d.comp)}</textarea></div></div>
+      <div class="g g2" style="margin-top:8px"><div class="fld"><label class="l">Learning outcome</label><textarea data-rpd="lo" rows="3">${esc(d.lo)}</textarea></div><div class="fld"><label class="l">Activities · one per line (“Title: what children do”)</label><textarea data-rpd="acts" rows="3">${esc(d.acts)}</textarea></div></div>
+      <div class="sub">Rubric · what each level looks like for this competency</div>${rubEditor(d.rub, 'data-rpd', 'rub')}
+      <div class="acts"><button class="btn pri" data-rpsave="1">Save to repository</button><button class="btn" data-rpcancel="1">Cancel</button><span class="note">Saved items appear for every school’s subject teachers of this grade and subject.</span></div></div>`;
+  }
+  function rubEditor(rub, attr, pre) {
+    return `<table class="tbl rubed"><tr><th>Ability</th><th>Beginner</th><th>Proficient</th><th>Advanced</th></tr>${ABIL.map((ab) => `<tr><td><b>${ab}</b></td>${['B', 'P', 'A'].map((k) => `<td><textarea ${attr}="${pre}.${ab}.${k}" rows="2">${esc(((rub || {})[ab] || {})[k] || '')}</textarea></td>`).join('')}</tr>`).join('')}</table>`;
+  }
+  function importPreview() {
+    const I = VIEW.rpImport, subs = subjectsFor(stageOfGrade(I.grade));
+    const tot = I.sheets.filter((x) => x.sub).reduce((t, x) => t + x.items.length, 0);
+    return `<div class="panel review"><h3>Check before importing · ${esc(I.file)}</h3><p class="h">${gName(I.grade)} · ${I.sheets.length} sheet${I.sheets.length > 1 ? 's' : ''} read. Nothing changes until you import. Competencies already in the repository (same grade, subject and wording) are updated; the rest are added.</p>
+      <div class="fld" style="max-width:220px"><label class="l">Grade for this file</label><select data-rpig="1">${rpOpts(GRADES, I.grade, gName)}</select></div>
+      ${I.sheets.map((sh, si) => `<div class="sub">Sheet “${esc(sh.sheet)}” → <select data-rpmap="${si}"><option value="">Skip this sheet</option>${rpOpts(subs, sh.sub, short)}</select> <span class="note">${sh.items.length} competenc${sh.items.length === 1 ? 'y' : 'ies'}${sh.sub ? '' : ' · choose the HPC subject'}</span></div>
+        ${sh.items.length ? `<table class="tbl"><tr><th>Row</th><th>Competency</th><th>Learning outcome</th><th>Activities</th><th>Rubric</th><th>Check</th></tr>${sh.items.map((it) => { const n = needs(it), ex = DB.repo.find((r) => r.grade === I.grade && r.subject === sh.sub && norm(r.comp) === norm(it.comp));
+          return `<tr class="${n.length ? 'warn' : ''}"><td>${it.row}</td><td class="rpc">${esc(it.comp.slice(0, 140))}${it.comp.length > 140 ? '…' : ''}</td><td class="rpc">${esc(it.lo) || '–'}</td><td>${it.acts.length}</td><td>${rubFilled(it.rub)}/9</td><td>${ex ? '<span class="pill">Updates existing</span> ' : '<span class="pill g">New</span> '}${n.length ? `<span class="note">Blank: ${n.join(', ')}</span>` : '✓'}</td></tr>`; }).join('')}</table>` : '<p class="note">No competency rows found under the header row.</p>'}`).join('')}
+      <div class="acts"><button class="btn pri" data-rpimp="1" ${tot ? '' : 'disabled'}>Import ${tot} competenc${tot === 1 ? 'y' : 'ies'}</button><button class="btn" data-rpicancel="1">Discard</button><span class="note">Blank cells are allowed; those items show “Needs …” until someone completes them here.</span></div></div>`;
+  }
+  PAGES['eb-repo'] = () => {
+    const F = VIEW.rp, st = stageOfGrade(F.g), subs = subjectsFor(st);
+    const L = DB.repo.filter((it) => it.grade === F.g && (F.sub === 'all' || it.subject === F.sub) && (!F.q || (it.cg + ' ' + it.comp + ' ' + it.lo + ' ' + it.acts.join(' ')).toLowerCase().includes(F.q.toLowerCase())));
+    const gradesWith = new Set(DB.repo.map((x) => x.grade)), inc = DB.repo.filter((x) => needs(x).length).length;
+    return head('HPC · Curriculum repository', 'Curricular goal → competency → learning outcome → activities, with a Beginner / Proficient / Advanced rubric for each ability. Kept by the EduBrisk team for all schools. Subject teachers pick from it when they set up an HPC activity, and can change their own copy.') +
+      `<div class="tiles">${tile(DB.repo.length, 'Competencies in the repository')}${tile(gradesWith.size + ' of 15', 'Grades with content')}${tile(inc, 'Need details', inc ? 'o' : 'g')}${tile(DB.classes.reduce((t, c) => t + c.acts.filter((a) => a.repoId).length, 0), 'School activities using it')}</div>
+      <div class="panel"><h3>Add content</h3><div class="rpadd">
+        <div><b>1 · Excel</b><p class="note">One workbook per grade, one sheet per subject (sheet name = subject). Columns: S No · Curricular Goals · Competency · Learning Outcome · Activities · Rubric (Awareness / Sensitivity / Creativity rows) · Beginner · Proficient · Advanced. Same layout as the Grade 5 sample.</p>
+          <div class="acts" style="margin-top:6px"><button class="btn" data-rpdl="${F.g}">⬇ Template for ${gName(F.g)}</button><label class="btn pri">⬆ Upload filled Excel<input type="file" accept=".xlsx,.xls" data-rpup="1" hidden></label></div></div>
+        <div><b>2 · Directly here</b><p class="note">Type a competency with its outcome, activities and rubric. Use this for small additions and corrections.</p><div class="acts" style="margin-top:6px"><button class="btn pri" data-rpnew="1">+ Add a competency</button></div></div></div></div>
+      ${VIEW.rpImport ? importPreview() : ''}${VIEW.rpEdit ? repoForm() : ''}
+      <div class="fbar"><label class="fsel"><span>Grade</span><select data-rpf="g">${rpOpts(GRADES, F.g, (g) => `${gName(g)}${gradesWith.has(g) ? ' ●' : ''}`)}</select></label>
+        <label class="fsel"><span>${st === 'foundational' ? 'Domain' : 'Subject'}</span><select data-rpf="sub"><option value="all">All</option>${rpOpts(subs, F.sub, short)}</select></label>
+        <label class="fsel fq"><span>Search</span><input type="search" data-rpq="1" value="${esc(F.q)}" placeholder="Goal, competency or activity"></label><span class="sp"></span><span class="fcount">${STAGE_N[st]} stage · ${L.length} competenc${L.length === 1 ? 'y' : 'ies'}</span></div>
+      ${subs.filter((sb) => F.sub === 'all' || sb === F.sub).map((sb) => { const X = L.filter((it) => it.subject === sb); if (!X.length && F.sub === 'all') return ''; return `<div class="panel"><h3>${gName(F.g)} · ${esc(short(sb))}</h3>${X.length ? repoRows(X) : '<p class="note">Nothing yet for this subject.</p>'}</div>`; }).join('') || '<div class="panel empty">Nothing for this grade yet. Upload the grade’s Excel or add a competency.</div>'}`;
+  };
+  BE_MENU.forEach(([top, groups]) => { if (top !== 'Management') return; groups.forEach(([g, items]) => { if (g === 'School Management') items.push(['eb-repo', 'HPC · Curriculum repository', 1]); }); });
+
+  function repoTemplate(g) {
+    const st = stageOfGrade(g), wb = XLSX.utils.book_new();
+    const ins = [['HPC curriculum repository · ' + gName(g) + ' (' + STAGE_N[st] + ' stage)'], [], ['How to fill'], ['1. One sheet per subject. Keep the sheet name as the subject (e.g. Science, Maths, English).'], ['2. Each competency takes three rows: Awareness, Sensitivity, Creativity. Write the curricular goal, competency, learning outcome and activities in the first of the three rows.'],
+      ['3. Activities: one per line, as “Title: what children do”. Alt+Enter starts a new line in a cell.'], ['4. Rubric: describe what Beginner, Proficient and Advanced look like for each ability.'], ['5. Upload the file in Backend › Management › HPC · Curriculum repository.'], [],
+      ['Subjects for this stage'], ...subjectsFor(st).map((x) => [x]), [], ['Sample curricular goal and competency document', 'https://cbseacademic.nic.in/hpc-resources.html']];
+    const wi = XLSX.utils.aoa_to_sheet(ins); wi['!cols'] = [{ wch: 110 }, { wch: 50 }]; XLSX.utils.book_append_sheet(wb, wi, 'Instructions');
+    subjectsFor(st).forEach((sb) => {
+      const items = DB.repo.filter((r) => r.grade === g && r.subject === sb), blanks = Math.max(2, 4 - items.length);
+      const rows = [['S No', 'Curricular Goals', 'Competency', 'Learning Outcome', 'Activities', 'Rubric', 'Beginner', 'Proficient', 'Advanced']], merges = [];
+      items.concat(Array.from({ length: blanks }, () => null)).forEach((it, i) => {
+        const r0 = rows.length;
+        ABIL.forEach((ab, k) => rows.push(k === 0 ? [i + 1, it ? it.cg : '', it ? it.comp : '', it ? it.lo : '', it ? it.acts.join('\n') : '', ab, ...['B', 'P', 'A'].map((x) => (it ? it.rub[ab][x] : ''))] : ['', '', '', '', '', ab, ...['B', 'P', 'A'].map((x) => (it ? it.rub[ab][x] : ''))]));
+        for (let cI = 0; cI < 5; cI++) merges.push({ s: { r: r0, c: cI }, e: { r: r0 + 2, c: cI } });
+      });
+      const ws = XLSX.utils.aoa_to_sheet(rows); ws['!merges'] = merges; ws['!cols'] = [{ wch: 6 }, { wch: 34 }, { wch: 40 }, { wch: 34 }, { wch: 40 }, { wch: 12 }, { wch: 28 }, { wch: 28 }, { wch: 28 }];
+      const nm = (SHORT[sb] || sb).replace(/[\\/?*[\]:]/g, '').slice(0, 31);
+      XLSX.utils.book_append_sheet(wb, ws, nm);
+    });
+    XLSX.writeFile(wb, `HPC_Repository_${gName(g).replace(' ', '_')}.xlsx`);
+  }
+  function repoParse(wb, file, g) {
+    const sheets = [];
+    wb.SheetNames.forEach((sn) => {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: false });
+      const hi = rows.findIndex((r) => String(r[1] || '').toLowerCase().includes('curricular') || String(r[2] || '').toLowerCase().startsWith('competenc'));
+      if (hi < 0) return;
+      const items = []; let cur = null, lastCg = '';
+      rows.slice(hi + 1).forEach((r, k) => {
+        const v = Array.from({ length: 9 }, (_, i) => String(r[i] == null ? '' : r[i]).trim()).map((x, i) => (i === 4 ? x : x.replace(/\s+/g, ' '))); const [, cg, comp, lo, acts, ab, B, P2, A] = v;
+        if (cg) lastCg = cg;
+        if (comp) { cur = { cg: cg || lastCg, comp, lo, acts: acts ? acts.split(/\n+/).map((x) => x.replace(/^\s*(\d+[.)]|[-•*])\s*/, '').trim()).filter(Boolean) : [], rub: blankRub(), row: hi + 2 + k }; items.push(cur); }
+        else if (cur) { if (!cur.lo && lo) cur.lo = lo; if (!cur.acts.length && acts) cur.acts = acts.split(/\n+/).filter(Boolean); }
+        const abN = ABIL.find((x) => x.toLowerCase() === ab.toLowerCase());
+        if (cur && abN) cur.rub[abN] = { B, P: P2, A };
+      });
+      sheets.push({ sheet: sn, sub: mapSubject(sn, g), items });
+    });
+    return { file, grade: g, sheets };
+  }
+
+  /* ---------------- subject teacher: activities from the repository ---------------- */
+  VIEW.na = VIEW.na || {};
+  PAGES['st-acts'] = () => {
+    const L = myClasses(); if (!L.length) return '<div class="empty">No divisions mapped to you.</div>';
+    const c = clsById(VIEW.stCls) && L.includes(clsById(VIEW.stCls)) ? clsById(VIEW.stCls) : L[0]; VIEW.stCls = c.id; setCls(c);
+    const subs = mySubjects(c), acts = c.acts.filter((x) => subs.includes(x.subject));
+    const a = acts.find((x) => x.id === VIEW.actId) || acts[0];
+    let assess = '';
+    if (a) {
+      const s = S(), base = `as.${a.id}`;
+      let form;
+      if (isFP(c)) form = fpTeacherAssess(c, s, a);
+      else if (c.stage === 'middle') form = `<table class="ov"><tr><th>Ability</th><th>Teacher’s level</th></tr>${ABIL.map((ab) => `<tr><td><b>${ab}</b></td><td>${level(`${base}.t.${ab}`)}</td></tr>`).join('')}</table><div style="margin-top:10px">${area('Teacher’s observations and recommendations', `${base}.obs`)}</div>`;
+      else { const T = typeOf(a), cfg = SCORE[T].roles.Teacher; form = cfg.parts.map(([p, bank, label]) => `<div class="stage"><h4>${label}</h4>${tickGrid(a, base, p, bank)}</div>`).join('') + (cfg.rubric ? `<div class="stage"><h4>Stage 3 rubric</h4><table class="ov">${ABIL.map((ab) => `<tr><td><b>${ab}</b></td><td>${level(`${base}.t3.${ABK[ab]}`)}</td></tr>`).join('')}</table></div>` : '') + overviewTable(a, s.as[a.id] || {}); }
+      assess = actDetails(c, a) + `<div class="panel"><h3>Assess · ${esc(a.title)}</h3><p class="h">Pick a student; levels feed the official HPC pages directly.</p>${stuPicker(c, s, { status: (x) => (teacherAssessed(c, a, x) ? 'done' : 'pending'), labels: ['Assessed', 'Not assessed yet'] })}${form}</div>`;
+    }
+    return head('Activities & assessment', 'Set up an activity once for the class, then assess each student on it.') +
+      `${secPicker(L, c, 'stCls')}<div class="panel"><h3>${clsLabel(c)} · my activities</h3>${acts.length ? actPicker(acts, a) : '<p class="note">No activities yet.</p>'}
+        <details ${!acts.length || VIEW.na.open ? 'open' : ''} data-naopen="1"><summary class="btn sm">+ Set up a new activity</summary>${newActForm(c, subs)}</details></div>${assess}`;
+  };
+  function newActForm(c, subs) {
+    const N = VIEW.na; if (!subs.includes(N.sub)) { N.sub = subs[0]; N.rid = ''; N.ai = 0; }
+    const R = DB.repo.filter((r) => r.grade === String(c.grade) && r.subject === N.sub), it = R.find((r) => r.id === N.rid);
+    if (it && (N.filled !== it.id + '|' + N.ai)) { const at = it.acts[N.ai] || ''; Object.assign(N, { title: actTitle(at), cg: it.cg, comp: it.comp, lo: it.lo, desc: actDesc(at), rub: JSON.parse(JSON.stringify(it.rub)), filled: it.id + '|' + N.ai }); }
+    if (!N.rub) N.rub = blankRub();
+    const v = (k) => esc(N[k] || '');
+    return `<div class="repopick"><div class="g g3" style="margin-top:10px">
+        <div class="fld"><label class="l">${c.stage === 'foundational' ? 'Domain' : 'Subject'}</label><select data-na="sub">${rpOpts(subs, N.sub, short)}</select></div>
+        <div class="fld" style="grid-column:span 2"><label class="l">Competency from the curriculum repository · ${gName(String(c.grade))}</label><select data-na="rid"><option value="">${R.length ? `Choose one of ${R.length} competencies… (or write your own below)` : 'No repository items yet for this subject · write your own below'}</option>${R.map((r) => `<option value="${r.id}" ${r.id === N.rid ? 'selected' : ''}>${esc(r.comp.slice(0, 120))}</option>`).join('')}</select></div></div>
+      ${it && it.acts.length > 1 ? `<div class="fld" style="margin-top:8px"><label class="l">Suggested activity</label><select data-na="ai">${it.acts.map((x, i) => `<option value="${i}" ${+N.ai === i ? 'selected' : ''}>${esc(actTitle(x))}</option>`).join('')}</select></div>` : ''}
+      ${it ? `<div class="callout ok" style="margin-top:8px">Filled from the repository. Change anything for your class; your changes stay in this activity only.</div>` : ''}</div>
+      <div class="g g3" style="margin-top:8px">${c.stage === 'secondary' ? `<div class="fld"><label class="l">Type</label><select id="naType"><option value="project">Group project work</option><option value="inquiry">Problem-based inquiry</option><option value="interaction">Classroom interaction</option></select></div>` : '<div></div>'}
+        <div class="fld"><label class="l">Title</label><input type="text" data-na="title" value="${v('title')}"></div><div class="fld"><label class="l">Date</label><input type="date" data-na="date" value="${N.date || TODAY}"></div></div>
+      <div class="g g2" style="margin-top:8px"><div class="fld"><label class="l">Curricular goal(s)</label><textarea data-na="cg" rows="2">${v('cg')}</textarea></div><div class="fld"><label class="l">Competency</label><textarea data-na="comp" rows="2">${v('comp')}</textarea></div></div>
+      <div class="g g2" style="margin-top:8px"><div class="fld"><label class="l">Learning outcome</label><textarea data-na="lo" rows="2">${v('lo')}</textarea></div><div class="fld"><label class="l">Activity description</label><textarea data-na="desc" rows="2">${v('desc')}</textarea></div></div>
+      <div class="sub">Assessment rubric</div>${rubEditor(N.rub, 'data-na', 'rub')}
+      <div class="acts"><button class="btn pri" data-newact2="${c.id}">Create activity</button></div>`;
+  }
+  function actDetails(c, a) {
+    const it = a.repoId && DB.repo.find((r) => r.id === a.repoId);
+    const f = (lab, k, rows) => `<div class="fld"><label class="l">${lab}</label><textarea data-actp="${c.id}|${a.id}|${k}" rows="${rows || 2}">${esc(a[k] || '')}</textarea></div>`;
+    return `<div class="panel"><details ${VIEW.adOpen === a.id ? 'open' : ''} data-adopen="${a.id}"><summary class="lnk"><b>Activity details</b> · curricular goal, competency, outcome, rubric ${it ? '<span class="pill g">from repository</span>' : '<span class="pill">own activity</span>'} <span class="note">click to view or update</span></summary>
+      <div class="g g2" style="margin-top:10px"><div class="fld"><label class="l">Title</label><input type="text" data-actp="${c.id}|${a.id}|title" value="${esc(a.title)}"></div><div class="fld"><label class="l">Date</label><input type="date" data-actp="${c.id}|${a.id}|date" value="${esc(a.date)}"></div></div>
+      <div class="g g2" style="margin-top:8px">${f('Curricular goal(s)', 'cg')}${f('Competency', 'comp')}</div><div class="g g2" style="margin-top:8px">${f('Learning outcome', 'lo')}${f('Activity description', 'desc')}</div>
+      <div class="sub">Assessment rubric</div>${rubEditor(a.rub, 'data-actp', `${c.id}|${a.id}|rub`)}
+      <div class="acts">${it ? `<button class="btn" data-actreset="${c.id}|${a.id}">Reset to the repository version</button>` : ''}<span class="note">Changes save as you type and show on the HPC pages for this activity. The repository itself is not changed.</span></div></details></div>`;
+  }
+  const cgCodes = (t) => [...new Set((String(t).match(/CG-?\s?\d+/gi) || []).map((x) => 'CG' + x.replace(/\D/g, '')))];
+
+  /* ---------------- student: parent card is view-only ---------------- */
+  PAGES['stu-parent'] = () => {
+    const [c, s] = me();
+    return `<div class="callout">👀 View only. Your parent fills this card from the parent login; you can read it here but not change it.</div><fieldset class="rofs" disabled>${parentCard()}</fieldset>`;
+  };
+  DB.settings.parentMode = 'separate';
+  const _saRules = PAGES['sa-rules'];
+  PAGES['sa-rules'] = () => _saRules().replace(/<div class="sub">How parents get in<\/div><div class="lik">[\s\S]*?<\/div>/, '<div class="sub">How parents get in</div><div class="lik"><label><input type="radio" checked disabled>Separate parent login</label></div><p class="note">Only the parent edits the parent card. Students can view it in their login but cannot change it.</p>')
+    + `<div class="panel"><h3>Reading chronicle</h3><p class="h">Books and reviews logged by students, class teachers and the librarian. Student reviews wait for the class teacher’s approval.</p><div class="chk"><label><input type="checkbox" data-setarr="annex" value="Reading chronicle" ${DB.settings.annex.includes('Reading chronicle') ? 'checked' : ''}>Print the reading chronicle in the HPC (EduBrisk annexure)</label></div></div>`;
+
+  /* ---------------- Year Story: every approved moment, all year ---------------- */
+  yearStory = function (c, s, who) {
+    const items = DB.entries.filter((e) => e.classId === c.id && e.sid === s.id && anecOk(e)).map((e) => ({ d: e.date, src: ENTRY_SRC(e), t: entryTitle(e, true), body: e.text, tags: e.tags, status: e.status, id: e.id, entry: e }))
+      .sort((x, y) => (y.d || '').localeCompare(x.d || ''));
+    const B = booksOf(s.id, true);
+    return storyStats(c, s, items.map((x) => x.entry), true) + (B.length ? shelfPanel(s, B, who) : '') +
+      (items.length ? timeline(items, null, true) : `<div class="panel empty">No approved moments yet. Moments appear here as soon as the class teacher approves them.</div>`);
+  };
+
+  /* ---------------- Reading chronicle ---------------- */
+  const GENRES = ['Story', 'Adventure', 'Mystery', 'Science fiction', 'Fantasy', 'Biography', 'Poetry', 'Non-fiction', 'Comic / graphic novel', 'Folk tales', 'Other'];
+  const LANGS = ['English', 'Malayalam', 'Hindi', 'Other'];
+  const SPINE = ['#B91C1C', '#1D4ED8', '#047857', '#B45309', '#6D28D9', '#0F766E', '#BE185D', '#334155', '#CA8A04', '#4338CA'];
+  const spineCol = (t) => SPINE[[...String(t)].reduce((x, ch) => x + ch.charCodeAt(0), 0) % SPINE.length];
+  const stars = (n) => '★★★★★'.slice(0, n) + '<span class="st0">' + '★★★★★'.slice(0, 5 - n) + '</span>';
+  const byLabel = (b) => (b.by === 'self' ? 'Logged by the student' : `${staffName(b.staff)} · ${b.role}`);
+  const booksOf = (sid, ok) => (DB.books || []).filter((b) => b.sid === sid && (!ok || b.status === 'approved')).sort((x, y) => (x.end || x.date).localeCompare(y.end || y.date));
+  DB.books = [];
+  const bk = (classId, sid, title, author, genre, start, end, pages, rating, review, o = {}) => DB.books.push(Object.assign({ id: 'b' + uid(), classId, sid, title, author, genre, lang: 'English', start, end, pages, rating, review, by: 'self', staff: '', role: 'Student', status: 'approved', reason: '', date: end || start }, o));
+  const LIB = { by: 'staff', staff: 'sara', role: 'Librarian' };
+  /* Anaya · Grade 2 (logged by her class teacher and the librarian) */
+  bk('c2A', 'f1', 'Ammachi’s Amazing Machines', 'Rajiv Eipe', 'Story', '2026-06-15', '2026-06-22', 24, 5, 'Anaya loved the clever machines and drew her own “Anaya’s amazing toothbrush machine” afterwards.', { by: 'staff', staff: 'anita', role: 'Class teacher' });
+  bk('c2A', 'f1', 'Too Many Bananas', 'Kanchan Bannerjee', 'Story', '2026-07-08', '2026-07-10', 16, 4, 'Read it aloud to the class with expression and counted the bananas on every page.', { by: 'staff', staff: 'anita', role: 'Class teacher' });
+  bk('c2A', 'f1', 'Panchatantra: The Monkey and the Crocodile', 'Retold for children', 'Folk tales', '2026-08-04', '2026-08-12', 32, 5, 'Retold the story in Malayalam to her grandmother and said the monkey was clever because he stayed calm.', LIB);
+  bk('c2A', 'f1', 'Where’s That Cat?', 'Manjula Padmanabhan', 'Story', '2026-09-14', '2026-09-18', 20, 4, 'Found every hiding place before her friends; asked to borrow the next book in the series.', LIB);
+  bk('c2A', 'f1', 'The Magic Drum and Other Favourite Stories', 'Sudha Murty', 'Folk tales', '2026-10-20', '2026-11-12', 160, 5, 'First chapter book! Read two stories a week with her father and retold “The Magic Drum” at the class story circle.', { by: 'staff', staff: 'anita', role: 'Class teacher' });
+  /* Arjun · Grade 4 */
+  bk('c4A', 'p1', 'Grandma’s Bag of Stories', 'Sudha Murty', 'Folk tales', '2026-06-10', '2026-07-05', 170, 5, 'My favourite story was the one about the clever king. Grandma in the book is like my own ammamma because she also tells stories at night.');
+  bk('c4A', 'p1', 'The Blue Umbrella', 'Ruskin Bond', 'Story', '2026-07-20', '2026-08-02', 90, 4, 'Binya was kind to Ram Bharosa at the end. I learnt that being kind is better than being angry.');
+  bk('c4A', 'p1', 'Charlie and the Chocolate Factory', 'Roald Dahl', 'Fantasy', '2026-08-15', '2026-09-20', 190, 5, 'The chocolate river was the best part. Charlie won because he was honest and did not show off.');
+  bk('c4A', 'p1', 'Tenali Raman Stories', 'Amar Chitra Katha', 'Comic / graphic novel', '2026-10-01', '2026-10-08', 64, 4, 'Tenali solves every problem with a joke. I want to read more comics like this.', LIB);
+  bk('c4A', 'p1', 'Malgudi Schooldays', 'R. K. Narayan', 'Story', '2026-11-02', '2026-11-16', 120, 4, 'Swami is naughty but funny. His school is very different from mine and I liked reading about it.', { status: 'pending' });
+  /* Aarav · Grade 7 */
+  bk('c7A', 'm_aarav', 'A Wrinkle in Time', 'Madeleine L’Engle', 'Science fiction', '2026-06-08', '2026-07-01', 230, 5, 'Meg is not perfect, but she saves her father because she loves him. The idea of folding space (a tesseract) made me read about dimensions in my science book.');
+  bk('c7A', 'm_aarav', 'The Room on the Roof', 'Ruskin Bond', 'Story', '2026-07-05', '2026-07-30', 160, 4, 'Rusty leaves a strict home to find friends. It made me think about what freedom really means.', LIB);
+  bk('c7A', 'm_aarav', 'Wings of Fire', 'A. P. J. Abdul Kalam', 'Biography', '2026-08-10', '2026-09-25', 180, 5, 'Dr Kalam failed many times before his rockets worked. I copied his line about dreams into my diary.');
+  bk('c7A', 'm_aarav', 'The Hobbit', 'J. R. R. Tolkien', 'Fantasy', '2026-09-28', '2026-10-25', 310, 5, 'Bilbo did not want an adventure but became brave step by step. The riddle game with Gollum was my favourite chapter.');
+  bk('c7A', 'm_aarav', 'Journey to the Centre of the Earth', 'Jules Verne', 'Science fiction', '2026-10-28', '2026-11-19', 240, 4, 'Some science in it is wrong now, but I liked checking what we know today about the Earth’s layers.', { status: 'pending' });
+  /* Hussain · Grade 10 */
+  bk('c10A', 'hussain', 'Malgudi Days', 'R. K. Narayan', 'Story', '2026-06-05', '2026-07-02', 250, 4, 'Every story feels like a real small town. “An Astrologer’s Day” had the best twist.');
+  bk('c10A', 'hussain', 'Sapiens: A Graphic History (Vol. 1)', 'Yuval Noah Harari', 'Non-fiction', '2026-07-10', '2026-08-05', 250, 5, 'The comic format made human history easy to follow. It changed how I think about why humans cooperate.', LIB);
+  bk('c10A', 'hussain', 'The Story of My Experiments with Truth', 'M. K. Gandhi', 'Biography', '2026-08-15', '2026-10-10', 420, 4, 'Hard in places but honest. Gandhiji writes about his own mistakes, which I did not expect.');
+  bk('c10A', 'hussain', 'Gifted Hands', 'Ben Carson', 'Biography', '2026-10-12', '2026-11-08', 300, 5, 'A surgeon who struggled in school and turned it around by reading. Very close to my own dream of becoming a doctor.');
+  bk('c10A', 'hussain', 'Animal Farm', 'George Orwell', 'Story', '2026-11-02', '2026-11-18', 140, 5, 'A short book with a big message about power. “All animals are equal, but some are more equal than others” will stay with me.', { status: 'pending' });
+  /* a few for classmates so class views are not empty */
+  [['c10A', 'aditi', 'The Diary of a Young Girl', 'Anne Frank', 'Biography'], ['c10A', 'kavya', 'Harry Potter and the Philosopher’s Stone', 'J. K. Rowling', 'Fantasy'], ['c7A', 'm_diya', 'Matilda', 'Roald Dahl', 'Story'], ['c4A', 'p2', 'Panchatantra Tales', 'Retold for children', 'Folk tales'], ['c2A', 'f2', 'Too Many Bananas', 'Kanchan Bannerjee', 'Story']]
+    .forEach(([c, s, t, a, g], i) => bk(c, s, t, a, g, '2026-09-0' + (i + 1), '2026-10-1' + i, 120, 4, 'Enjoyed it and would recommend it to friends.'));
+  if (!DB.settings.annex.includes('Reading chronicle')) DB.settings.annex.push('Reading chronicle');
+
+  function shelf(B) {
+    return `<div class="bshelf"><div class="bspines">${B.map((b) => { const h = 70 + Math.min(40, Math.round((+b.pages || 80) / 12)), w = 18 + Math.min(16, Math.round((+b.pages || 80) / 40)); return `<span class="bsp" title="${esc(b.title)}" style="height:${h}px;width:${w}px;background:${spineCol(b.title)}"><i>${esc(b.title)}</i></span>`; }).join('')}</div><div class="bplank"></div></div>`;
+  }
+  function shelfPanel(s, B, who) {
+    const pages = B.reduce((t, b) => t + (+b.pages || 0), 0);
+    return `<div class="panel readp"><h3>📚 ${esc(s.info.name.split(' ')[0])}’s reading this year <span class="note">· ${B.length} book${B.length > 1 ? 's' : ''} · ${pages} pages</span></h3>${shelf(B)}
+      <div class="bcards">${B.slice().reverse().map((b) => `<div class="bcard" style="--bc:${spineCol(b.title)}"><div class="bct"><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div><div class="bcm"><span class="bstars">${stars(+b.rating || 0)}</span> · ${esc(b.genre)} · finished ${fmtD(b.end)}</div><q>${esc(b.review)}</q><small>${esc(byLabel(b))}</small></div>`).join('')}</div></div>`;
+  }
+  function bookForm(id, o = {}) {
+    const b = o.b || {};
+    return `<div class="g g3"><div class="fld"><label class="l">Book title *</label><input type="text" id="${id}T" value="${esc(b.title || '')}"></div><div class="fld"><label class="l">Author</label><input type="text" id="${id}A" value="${esc(b.author || '')}"></div>
+        <div class="fld"><label class="l">Kind of book</label><select id="${id}G">${GENRES.map((g) => `<option ${g === b.genre ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+        <div class="fld"><label class="l">Language</label><select id="${id}L">${LANGS.map((g) => `<option ${g === b.lang ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+        <div class="fld"><label class="l">Started</label><input type="date" id="${id}S" value="${esc(b.start || '')}" max="${TODAY}"></div><div class="fld"><label class="l">Finished</label><input type="date" id="${id}E" value="${esc(b.end || TODAY)}" max="${TODAY}"></div>
+        <div class="fld"><label class="l">Pages (about)</label><input type="number" id="${id}P" min="1" value="${esc(b.pages || '')}"></div>
+        <div class="fld"><label class="l">Rating</label><div class="srate" data-srate="${id}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-star="${id}|${n}" class="${n <= (b.rating || 0) ? 'on' : ''}">★</button>`).join('')}</div><input type="hidden" id="${id}R" value="${b.rating || 0}"></div></div>
+      <div class="fld" style="margin-top:8px"><label class="l">${o.reviewLabel || 'My review · what happened, what I liked, what it taught me'}</label><textarea id="${id}V" rows="3" placeholder="${o.ph || 'Write a few sentences in your own words.'}">${esc(b.review || '')}</textarea></div>`;
+  }
+  const readForm = (id) => ({ title: $(`#${id}T`).value.trim(), author: $(`#${id}A`).value.trim(), genre: $(`#${id}G`).value, lang: $(`#${id}L`).value, start: $(`#${id}S`).value, end: $(`#${id}E`).value, pages: $(`#${id}P`).value, rating: +$(`#${id}R`).value || 0, review: $(`#${id}V`).value.trim() });
+  const bookPill = (b) => (b.status === 'approved' ? '<span class="pill g">Approved · in your HPC</span>' : b.status === 'held' ? '<span class="pill w">Sent back</span>' : '<span class="pill o">Waiting for the class teacher</span>');
+  PAGES['stu-books'] = () => {
+    const [c, s] = me(), mine = booksOf(s.id), ok = mine.filter((b) => b.status === 'approved');
+    return head('My reading log', 'Add every book you finish this year with a short review. Your class teacher approves it, then it joins your Year Story and your HPC reading chronicle.') +
+      `<div class="tiles">${tile(ok.length, 'Books in my HPC')}${tile(ok.reduce((t, b) => t + (+b.pages || 0), 0), 'Pages read')}${tile(mine.filter((b) => b.status === 'pending').length, 'Waiting for approval', 'o')}</div>
+      <div class="panel composer"><h3>📖 Add a book I finished</h3>${bookForm('sb', { ph: 'What was it about? Which part did you like most? Would you tell a friend to read it?' })}<div class="acts"><button class="btn pri" data-bkadd="self|${c.id}|${s.id}">Send to my class teacher</button></div></div>
+      ${ok.length ? shelf(ok) : ''}
+      <div class="panel"><h3>My books</h3>${mine.length ? mine.slice().reverse().map((b) => `<div class="bkrow"><span class="bdot" style="background:${spineCol(b.title)}"></span><div style="flex:1"><b>${esc(b.title)}</b> <span class="note">${esc(b.author)} · ${esc(b.genre)} · ${fmtD(b.end)}</span> ${bookPill(b)}<div><span class="bstars">${stars(+b.rating || 0)}</span> ${esc(b.review)}</div>
+          ${b.status === 'held' ? `<div class="callout" style="margin-top:6px">Class teacher: ${esc(b.reason)}</div><textarea id="bkre_${b.id}" rows="2" style="width:100%">${esc(b.review)}</textarea><div class="acts"><button class="btn sm pri" data-bkresub="${b.id}">Edit and send again</button></div>` : ''}<div class="note">${esc(byLabel(b))}</div></div></div>`).join('') : '<p class="note">No books yet.</p>'}</div>`;
+  };
+  function reviewQueue(c) {
+    const L = (DB.books || []).filter((b) => b.classId === c.id && b.status === 'pending');
+    return `<div class="panel"><h3>📚 Book reviews waiting <span class="note">· ${L.length}</span></h3>${L.length ? L.map((b) => `<div class="bkrow"><span class="bdot" style="background:${spineCol(b.title)}"></span><div style="flex:1"><b>${esc(stuOf(c, b.sid).info.name)}</b> read <b>${esc(b.title)}</b> <span class="note">${esc(b.author)} · ${esc(b.genre)} · ${b.pages || '–'} pages · finished ${fmtD(b.end)}</span><div><span class="bstars">${stars(+b.rating || 0)}</span> “${esc(b.review)}”</div>
+        <div class="acts"><button class="btn pri sm" data-bkappr="${b.id}">Approve</button><input type="text" class="inl" id="bkh_${b.id}" placeholder="What should the student change?"><button class="btn sm" data-bkhold="${b.id}">Send back</button></div></div></div>`).join('') : '<p class="note">Nothing waiting.</p>'}</div>`;
+  }
+  const _ctAppr = PAGES['ct-approve'];
+  PAGES['ct-approve'] = () => _ctAppr() + reviewQueue(myClass());
+  function staffBooksPage(c, L, title, role) {
+    const s = stuOf(c, VIEW.bkSid) || c.students[0]; VIEW.bkSid = s.id;
+    const counts = c.students.map((x) => [x, booksOf(x.id, true).length]);
+    return head(title, `Log books read in class or borrowed from the library. Entries by ${role === 'Librarian' ? 'the librarian' : 'the class teacher'} go straight into the student’s reading chronicle.`) +
+      (L.length > 1 ? secPicker(L, c, 'bkCls') : '') +
+      `<div class="panel"><h3>${clsLabel(c)} · books read so far</h3><div class="bkgrid">${counts.map(([x, n]) => `<button class="bkst ${x.id === s.id ? 'on' : ''}" data-bksid="${x.id}"><b>${n}</b>${esc(x.info.name)}</button>`).join('')}</div></div>
+      <div class="panel composer"><h3>📖 Add a book for ${esc(s.info.name)}</h3>${bookForm('tb', { reviewLabel: 'Comment or the student’s review (as told to you)', ph: 'e.g. Read it in library period; retold the ending to the class.' })}<div class="acts"><button class="btn pri" data-bkadd="staff|${c.id}|${s.id}|${role}">Add to ${esc(s.info.name.split(' ')[0])}’s reading chronicle</button></div></div>
+      ${booksOf(s.id).length ? shelfPanel(s, booksOf(s.id, true), 'staff') : ''}`;
+  }
+  PAGES['ct-books'] = () => { const c = myClass(); return staffBooksPage(c, [c], 'Reading chronicle', 'Class teacher') + reviewQueue(c); };
+  PAGES['os-books'] = () => { const c = clsById(VIEW.bkCls) || DB.classes[0]; VIEW.bkCls = c.id; return staffBooksPage(c, DB.classes, 'Library · reading log', 'Librarian'); };
+
+  /* the HPC: reading chronicle pages after the official format */
+  function readingPages(c, s) {
+    if (!DB.settings.annex.includes('Reading chronicle')) return '';
+    const B = booksOf(s.id, true); if (!B.length) return '';
+    const fn = esc(s.info.name.split(' ')[0]), pages = B.reduce((t, b) => t + (+b.pages || 0), 0);
+    const gN = {}; B.forEach((b) => { gN[b.genre] = (gN[b.genre] || 0) + 1; }); const topG = Object.entries(gN).sort((a, b) => b[1] - a[1])[0][0];
+    const fav = B.slice().sort((a, b) => (+b.rating || 0) - (+a.rating || 0) || (+b.pages || 0) - (+a.pages || 0))[0];
+    const MON = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'], monOf = (d) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+String(d).slice(5, 7) - 1];
+    const perM = MON.map((m) => B.filter((b) => monOf(b.end) === m).length), mx = Math.max(1, ...perM);
+    const tag = '<span class="anxtag">EduBrisk annexure · not part of the NCERT/PARAKH format</span>';
+    const card = (b) => `<div class="rcard" style="--bc:${spineCol(b.title)}"><div class="rcov"><span>${esc(b.title)}</span></div><div class="rbody"><b>${esc(b.title)}</b><small>${esc(b.author)} · ${esc(b.genre)}${b.lang !== 'English' ? ' · ' + esc(b.lang) : ''}</small>
+      <div class="rmeta"><span class="bstars">${stars(+b.rating || 0)}</span> ${b.pages ? b.pages + ' pages · ' : ''}${fmtD(b.start)} – ${fmtD(b.end)}</div><q>${esc(b.review)}</q><em>${esc(byLabel(b))}</em></div></div>`;
+    const head1 = `<div class="anx2">${tag}<div class="yb rb"><div><small>Reading chronicle · ${esc(DB.session)}</small><h1>${fn}’s Reading Journey</h1><p>${esc(s.info.name)} · ${clsLabel(c)} · books logged by ${fn}, the class teacher and the librarian, approved by the class teacher</p></div><div class="yb-n"><b>${B.length}</b><span>books</span></div></div>
+      <div class="rstats"><span><b>${pages}</b>pages read</span><span><b>${Object.keys(gN).length}</b>kinds of books</span><span><b>${esc(topG)}</b>reads most</span><span><b${fav.title.length > 18 ? ' class="sm"' : ''}>${esc(fav.title)}</b>top-rated book</span></div>
+      <div class="rrow"><div class="ybox" style="flex:1.4"><h4>The bookshelf</h4>${shelf(B)}</div><div class="ybox" style="flex:1"><h4>Books finished each month</h4><div class="rmon">${MON.map((m, i) => `<span><i style="height:${Math.round(56 * perM[i] / mx)}px"></i>${perM[i] || ''}<b>${m}</b></span>`).join('')}</div></div></div>`;
+    const first = B.slice().reverse().slice(0, 4), rest = B.slice().reverse().slice(4);
+    let H = PAGE(`${head1}<h3 class="anxh">What ${fn} wrote about the books</h3><div class="rgrid">${first.map(card).join('')}</div></div>`);
+    for (let i = 0; i < rest.length; i += 8) H += PAGE(`<div class="anx2">${tag}<div class="yb rb mini"><h1>${fn}’s Reading Journey</h1><span>continued</span></div><div class="rgrid">${rest.slice(i, i + 8).map(card).join('')}</div></div>`);
+    return H;
+  }
+  const _annex = annexPages;
+  annexPages = function (c, s) { return _annex(c, s) + readingPages(c, s); };
+
+  /* ---------------- navigation ---------------- */
+  const _navFor = navFor;
+  navFor = function () {
+    const n = _navFor(), r = P().role;
+    if (r === 'edubrisk' && !n.some(([k]) => k === 'eb-repo')) n.push(['eb-repo', 'Curriculum repository']);
+    if (r === 'student') { const i = n.findIndex(([k]) => k === 'stu-parent'); const item = ['stu-parent', 'Parent card 👀']; if (i >= 0) n[i] = item; else n.push(item); const j = n.findIndex(([k]) => k === 'stu-story'); n.splice(j >= 0 ? j : n.length, 0, ['stu-books', 'My reading log']); }
+    if (r === 'ct') { const pend = (DB.books || []).filter((b) => b.classId === P().classId && b.status === 'pending').length; n.push(['ct-books', `Reading chronicle${pend ? ` <span class="cnt">${pend}</span>` : ''}`]); }
+    if (r === 'os' && (DB.staff.find((x) => x.id === P().staff) || {}).other === 'Librarian') n.push(['os-books', 'Library · reading log']);
+    return n;
+  };
+  const _stuTasks2 = PAGES['stu-tasks'];
+  PAGES['stu-tasks'] = () => { const [c, s] = me(); const n = booksOf(s.id, true).length; return _stuTasks2() + `<div class="panel"><h3>📚 Reading log</h3><p class="note">${n ? `${n} book${n > 1 ? 's' : ''} in your HPC so far.` : 'No books yet.'} Finished a book? Add it with a short review any time.</p><div class="acts"><button class="btn" data-page="stu-books">Open my reading log</button></div></div>`; };
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('input', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.rpd && VIEW.rpDraft && d.rpd !== 'grade' && d.rpd !== 'subject') setP(VIEW.rpDraft, d.rpd, t.value);
+    else if (d.na && !['sub', 'rid', 'ai'].includes(d.na)) setP(VIEW.na, d.na, t.value);
+    else if (d.actp) { const [cid, aid, ...k] = d.actp.split('|'); const a = clsById(cid).acts.find((x) => x.id === aid); if (!a.rub) a.rub = blankRub(); setP(a, k.join('|'), t.value); }
+    else if (d.rpq) { VIEW.rp.q = t.value; const pos = t.selectionStart; render(); const n = $('[data-rpq]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { /* */ } } }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target, d = t.dataset || {}; if (!SESSION) return;
+    if (d.rpf) { VIEW.rp[d.rpf] = t.value; if (d.rpf === 'g') VIEW.rp.sub = 'all'; rerender(); }
+    else if (d.rpd === 'grade') { VIEW.rpDraft.grade = t.value; const L = subjectsFor(stageOfGrade(t.value)); if (!L.includes(VIEW.rpDraft.subject)) VIEW.rpDraft.subject = L[0]; rerender(); }
+    else if (d.rpd === 'subject') VIEW.rpDraft.subject = t.value;
+    else if (d.rpmap) { VIEW.rpImport.sheets[+d.rpmap].sub = t.value; rerender(); }
+    else if (d.rpig) { const I = VIEW.rpImport; I.grade = t.value; I.sheets.forEach((sh) => { sh.sub = mapSubject(sh.sheet, t.value); }); rerender(); }
+    else if (d.rpup && t.files[0]) {
+      const f = t.files[0], r = new FileReader(), gm = /grade[\s_-]*(\d+)/i.exec(f.name);
+      r.onload = () => { try { const wb = XLSX.read(r.result, { type: 'array' }); VIEW.rpImport = repoParse(wb, f.name, gm ? gm[1] : VIEW.rp.g); if (!VIEW.rpImport.sheets.length) { VIEW.rpImport = null; toast('No sheet with the repository columns was found'); } render(); window.scrollTo(0, 0); } catch (x) { toast('Could not read that file'); } };
+      r.readAsArrayBuffer(f); t.value = '';
+    }
+    else if (d.na === 'sub') { VIEW.na = { sub: t.value, open: true, date: VIEW.na.date }; rerender(); }
+    else if (d.na === 'rid') { Object.assign(VIEW.na, { rid: t.value, ai: 0, filled: '', open: true }); if (!t.value) Object.assign(VIEW.na, { title: '', cg: '', comp: '', lo: '', desc: '', rub: blankRub() }); rerender(); }
+    else if (d.na === 'ai') { Object.assign(VIEW.na, { ai: +t.value, filled: '', open: true }); rerender(); }
+    else if (d.na === 'date') VIEW.na.date = t.value;
+    else if (d.actp && t.type === 'date') { const [cid, aid, k] = d.actp.split('|'); clsById(cid).acts.find((x) => x.id === aid)[k] = t.value; }
+  });
+  document.addEventListener('toggle', (e) => { const t = e.target; if (!t.dataset) return; if (t.dataset.naopen) VIEW.na.open = t.open; if (t.dataset.adopen) VIEW.adOpen = t.open ? t.dataset.adopen : null; }, true);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !SESSION) return; const d = b.dataset;
+    if (d.rpnew) { VIEW.rpEdit = 'new'; const st = stageOfGrade(VIEW.rp.g); VIEW.rpDraft = { grade: VIEW.rp.g, subject: VIEW.rp.sub !== 'all' ? VIEW.rp.sub : subjectsFor(st)[0], cg: '', comp: '', lo: '', acts: '', rub: blankRub() }; render(); }
+    else if (d.rpedit) { const it = DB.repo.find((x) => x.id === d.rpedit); VIEW.rpEdit = it.id; VIEW.rpDraft = { grade: it.grade, subject: it.subject, cg: it.cg, comp: it.comp, lo: it.lo, acts: it.acts.join('\n'), rub: JSON.parse(JSON.stringify(it.rub)) }; render(); window.scrollTo(0, 0); }
+    else if (d.rpcancel) { VIEW.rpEdit = null; render(); }
+    else if (d.rpsave) {
+      const D = VIEW.rpDraft; if (!String(D.comp).trim()) { toast('Write the competency first'); return; }
+      const vals = { grade: D.grade, stage: stageOfGrade(D.grade), subject: D.subject, cg: D.cg.trim(), comp: D.comp.trim(), lo: D.lo.trim(), acts: String(D.acts).split(/\n+/).map((x) => x.trim()).filter(Boolean), rub: D.rub, updated: TODAY, by: 'Anjali R' };
+      if (VIEW.rpEdit === 'new') addRepo(Object.assign(vals, { src: 'Added in backend' })); else Object.assign(DB.repo.find((x) => x.id === VIEW.rpEdit), vals);
+      Object.assign(VIEW.rp, { g: D.grade, sub: D.subject }); VIEW.rpEdit = null; toast('Saved · subject teachers of this grade and subject see it now'); render();
+    }
+    else if (d.rpdel) { const i = DB.repo.findIndex((x) => x.id === d.rpdel); const n = usedBy(d.rpdel); DB.repo.splice(i, 1); toast(n ? `Removed from the repository · ${n} school activit${n > 1 ? 'ies keep their' : 'y keeps its'} own copy` : 'Removed from the repository'); render(); }
+    else if (d.rpdl) repoTemplate(d.rpdl);
+    else if (d.rpicancel) { VIEW.rpImport = null; render(); }
+    else if (d.rpimp) {
+      const I = VIEW.rpImport; let add = 0, upd = 0;
+      I.sheets.filter((sh) => sh.sub).forEach((sh) => sh.items.forEach((it) => {
+        const ex = DB.repo.find((r) => r.grade === I.grade && r.subject === sh.sub && norm(r.comp) === norm(it.comp));
+        const vals = { cg: it.cg, comp: it.comp, lo: it.lo, acts: it.acts, rub: it.rub, src: 'Excel · ' + I.file, updated: TODAY, by: 'Anjali R' };
+        if (ex) { Object.assign(ex, vals); upd++; } else { addRepo(Object.assign({ grade: I.grade, subject: sh.sub }, vals)); add++; }
+      }));
+      VIEW.rp.g = I.grade; VIEW.rp.sub = 'all'; VIEW.rpImport = null; toast(`Imported · ${add} added, ${upd} updated`); render();
+    }
+    else if (d.newact2) {
+      const c = clsById(d.newact2), N = VIEW.na; if (!(N.title || '').trim()) { toast('Give the activity a title'); return; }
+      const a = blankAct(c.stage === 'secondary' ? ($('#naType') || {}).value : '');
+      Object.assign(a, { _stage: c.stage, subject: N.sub, title: N.title.trim(), date: N.date || TODAY, cg: N.cg || '', comp: N.comp || '', lo: N.lo || '', desc: N.desc || '', rub: JSON.parse(JSON.stringify(N.rub || blankRub())), owner: P().staff, cgs: c.stage === 'foundational' ? cgCodes(N.cg) : [], repoId: N.rid || null });
+      c.acts.push(a); VIEW.actId = a.id; VIEW.na = {}; toast('Activity created; assess each student below'); render();
+    }
+    else if (d.actreset) { const [cid, aid] = d.actreset.split('|'), a = clsById(cid).acts.find((x) => x.id === aid), it = DB.repo.find((r) => r.id === a.repoId); if (!it) return; Object.assign(a, { cg: it.cg, comp: it.comp, lo: it.lo, rub: JSON.parse(JSON.stringify(it.rub)) }); const at = it.acts.find((x) => actTitle(x) === a.title) || it.acts[0]; if (at) a.desc = actDesc(at); VIEW.adOpen = a.id; toast('Reset to the repository version'); rerender(); }
+    else if (d.star) { const [id, n] = d.star.split('|'); $(`#${id}R`).value = n; b.parentElement.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i < +n)); }
+    else if (d.bkadd) {
+      const [who, cid, sid, role] = d.bkadd.split('|'), id = who === 'self' ? 'sb' : 'tb', v = readForm(id); if (!v.title) { toast('Write the book title'); return; }
+      if (who === 'self' && v.review.length < 15) { toast('Write a few sentences about the book'); return; }
+      const c = clsById(cid), s = stuOf(c, sid);
+      DB.books.push(Object.assign({ id: 'b' + uid(), classId: cid, sid, status: who === 'self' ? 'pending' : 'approved', reason: '', date: TODAY }, v, who === 'self' ? { by: 'self', staff: '', role: 'Student' } : { by: 'staff', staff: P().staff, role }));
+      if (who === 'self') notify('ct-' + c.ct, `${s.info.name} added a book review: “${v.title}”`);
+      toast(who === 'self' ? 'Sent to your class teacher for approval' : `Added to ${s.info.name.split(' ')[0]}’s reading chronicle`); render();
+    }
+    else if (d.bksid) { VIEW.bkSid = d.bksid; rerender(); }
+    else if (d.bkappr) { const x = DB.books.find((y) => y.id === d.bkappr); x.status = 'approved'; x.reason = ''; notify('student', `Your review of “${x.title}” was approved`); toast('Approved · it joins the reading chronicle'); rerender(); }
+    else if (d.bkhold) { const x = DB.books.find((y) => y.id === d.bkhold), r = ($('#bkh_' + x.id) || {}).value || ''; if (!r.trim()) { toast('Say what to change'); return; } x.status = 'held'; x.reason = r.trim(); notify('student', `Your review of “${x.title}” was sent back`); toast('Sent back to the student'); rerender(); }
+    else if (d.bkresub) { const x = DB.books.find((y) => y.id === d.bkresub), v = ($('#bkre_' + x.id) || {}).value || ''; if (!v.trim()) return; x.review = v.trim(); x.status = 'pending'; x.reason = ''; toast('Sent again to your class teacher'); render(); }
+  });
+})();
+
+/* =====================================================================
+   ext3 · HPC notification centre (in-app only)
+   Three sources, each with its own colour: Teachers · Classmates & family · EduBrisk.
+   Two kinds: To do (counted on the bell, clears itself when the task is done)
+   and New (for information; parents get it as a weekly digest).
+   Everything is derived from the live data, so nothing has to be "marked read" by hand.
+   ===================================================================== */
+(function () {
+  const SRC = { t: ['Teachers', '#2563EB', '👩‍🏫'], c: ['Classmates & family', '#DB2777', '🧑‍🤝‍🧑'], e: ['EduBrisk', '#E07B39', '⚙️'] };
+  const srcLabel = (k, role) => (k === 'c' && !['student', 'parent'].includes(role) ? 'Students & families' : SRC[k][0]);
+  const isT = (e) => ['teacher', 'staff'].includes(ENTRY_SRC(e));
+  const who = (e) => (isT(e) ? staffName(e.author) : e.author);
+  const dd = (d) => new Date((d || TODAY) + 'T00:00:00');
+  const weekOf = (d) => { const x = dd(d); const k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return x.toISOString().slice(0, 10); };
+  const recent = (d, days) => (dd(TODAY) - dd(d)) / 864e5 <= days;
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b || a + 's'}`;
+  DB.seen = DB.seen || {};
+  const seenSet = () => (DB.seen[P().key] = DB.seen[P().key] || {});
+
+  /* ---------- what each person is told ---------- */
+  function notesFor(p) {
+    const T = [], I = [], r = p.role;
+    const todo = (src, o) => T.push(Object.assign({ src, todo: true }, o));
+    const info = (src, o) => I.push(Object.assign({ src, todo: false }, o));
+    if (r === 'student' || r === 'parent') {
+      const [c, s] = me(), first = s.info.name.split(' ')[0], mine = r === 'student';
+      const about = DB.entries.filter((e) => e.classId === c.id && e.sid === s.id && anecOk(e));
+      if (mine) {
+        const due = c.acts.filter((a) => !stuActDone(c, s, a));
+        if (due.length) todo('t', { id: 'refl', ico: '📝', title: `${plural(due.length, 'reflection')} to write`, sub: due.map((a) => `“${a.title}” · ${staffName(a.owner)}`).join(' · '), go: 'stu-acts', n: due.length });
+        const open = peerItems(c, s).filter((x) => x.state === 'open');
+        const mates = [...new Set(open.map((x) => x.pr.info.name.split(' ')[0]))];
+        if (open.length) todo('c', { id: 'peer', ico: '🤝', title: `Peer feedback open for ${plural(mates.length, 'classmate')}`, sub: mates.slice(0, 4).join(', ') + (mates.length > 4 ? '…' : ''), go: 'stu-peer', n: open.length });
+        DB.entries.filter((e) => e.author === s.info.name && e.status === 'held').forEach((e) => todo('t', { id: 'held' + e.id, ico: '↩️', title: `${staffName(c.ct)} sent back your moment`, sub: e.reason, go: 'stu-anec' }));
+        (DB.books || []).filter((b) => b.sid === s.id && b.status === 'held').forEach((b) => todo('t', { id: 'bh' + b.id, ico: '↩️', title: `${staffName(c.ct)} sent back your review of “${b.title}”`, sub: b.reason, go: 'stu-books' }));
+        DB.entries.filter((e) => e.author === s.info.name && e.status === 'approved' && e.sid !== s.id).forEach((e) => info('t', { id: 'ap' + e.id, ico: '✅', title: `Your moment about ${stuOf(c, e.sid).info.name} was approved`, date: e.date, go: 'stu-anec' }));
+      } else {
+        if (!parentVoice(c, s)) todo('t', { id: 'pcard', ico: '🗒️', title: 'Fill the parent card', sub: `${staffName(c.ct)} needs it by ${fmtD(DB.settings.t1[1])}`, go: 'par-card' });
+        DB.requests.filter((x) => x.sid === s.id && x.owner === 'parent' && x.status === 'open').forEach((x) => todo('t', { id: 'rq' + x.id, ico: '⏰', title: `Reminder from ${staffName(c.ct)}`, sub: x.what, go: 'par-card' }));
+        DB.entries.filter((e) => e.sid === s.id && e.kind === 'parent' && e.status === 'held').forEach((e) => todo('t', { id: 'held' + e.id, ico: '↩️', title: `${staffName(c.ct)} sent back your moment`, sub: e.reason, go: 'par-voice' }));
+      }
+      about.forEach((e) => info(isT(e) ? 't' : 'c', { id: 'm' + e.id, ico: (themeOf(e.tags) || [])[1] || '✨', title: e.author === s.info.name ? (mine ? 'Your own moment joined your Year Story' : `${first} added a moment about ${first === s.info.name ? '' : 'their year'}`.replace(' about their year', '')) : `${who(e)} wrote about ${mine ? 'you' : first}`, sub: e.text, date: e.date, go: mine ? 'stu-story' : 'par-story' }));
+      (DB.books || []).filter((b) => b.sid === s.id && b.status === 'approved').forEach((b) => info('t', { id: 'b' + b.id, ico: '📚', title: b.by === 'self' ? `${staffName(c.ct)} approved ${mine ? 'your' : first + '’s'} review of “${b.title}”` : `${staffName(b.staff)} added “${b.title}” to ${mine ? 'your' : first + '’s'} reading log`, sub: b.review, date: b.end || b.date, go: mine ? 'stu-books' : 'par-story' }));
+      const d1 = DB.settings.t1[1], left = Math.round((dd(d1) - dd(TODAY)) / 864e5);
+      if (left >= 0 && left <= 7) info('e', { id: 'dl' + d1, ico: '📅', title: `Term 1 entries close in ${plural(left, 'day')}`, sub: `Last day ${fmtD(d1)}`, date: TODAY, go: mine ? 'stu-tasks' : 'par-home' });
+      info('e', { id: 'rel' + s.hpc.state, ico: s.hpc.state === 'released' ? '🎉' : '🔒', title: s.hpc.state === 'released' ? `${mine ? 'Your' : first + '’s'} HPC is released` : `The HPC opens when the principal releases it`, sub: s.hpc.state === 'released' ? 'Open it from Holistic Progress Card' : 'You will see it here the same day', date: s.hpc.state === 'released' ? (s.hpc.log.slice(-1)[0] || [])[0] : '2026-11-02', go: mine ? 'stu-hpc' : 'par-hpc' });
+      if (!mine) DB.exams.filter((x) => syncOf(x.id, c.id).state === 'confirmed').forEach((x) => info('e', { id: 'ex' + x.id, ico: '📊', title: `${x.name} marks are in`, sub: 'They show in the HPC once it is released', date: syncOf(x.id, c.id).at, go: 'par-hpc' }));
+    }
+    else if (r === 'ct') {
+      const c = clsById(p.classId), pend = DB.entries.filter((e) => e.classId === c.id && e.status === 'pending');
+      const byS = pend.filter((e) => !isT(e)), byT = pend.filter(isT);
+      if (byS.length) todo('c', { id: 'apS', ico: '✋', title: `${plural(byS.length, 'moment')} waiting for your approval`, sub: [...new Set(byS.map((e) => e.author))].join(', '), go: 'ct-approve', n: byS.length });
+      if (byT.length) todo('t', { id: 'apT', ico: '✋', title: `${plural(byT.length, 'moment')} from other staff to approve`, sub: [...new Set(byT.map((e) => staffName(e.author)))].join(', '), go: 'ct-approve', n: byT.length });
+      const bk = (DB.books || []).filter((b) => b.classId === c.id && b.status === 'pending');
+      if (bk.length) todo('c', { id: 'bk', ico: '📚', title: `${plural(bk.length, 'book review')} to approve`, sub: [...new Set(bk.map((b) => stuOf(c, b.sid).info.name.split(' ')[0]))].join(', '), go: 'ct-books', n: bk.length });
+      const rs = DB.requests.filter((x) => x.classId === c.id && x.status === 'reason');
+      rs.forEach((x) => info('t', { id: 'rs' + x.id, ico: '💬', title: `${x.owner === 'parent' ? 'A parent' : staffName(x.owner)} gave a reason`, sub: `${stuOf(c, x.sid).info.name} · ${x.what}: “${x.reason}”`, date: x.sent, go: 'ct-remind' }));
+      const draft = c.students.filter((s) => ['draft', 'reopened'].includes(s.hpc.state)).length;
+      const left = Math.round((dd(DB.settings.t1[1]) - dd(TODAY)) / 864e5);
+      if (draft && left <= 7) todo('e', { id: 'comp', ico: '📅', title: `${plural(draft, 'card')} to compile · deadline in ${plural(Math.max(0, left), 'day')}`, sub: `${clsLabel(c)} is ${classPct(c)}% complete`, go: 'ct-compile', n: draft });
+      DB.entries.filter((e) => e.classId === c.id && isT(e) && e.status === 'approved' && e.author !== p.staff && recent(e.date, 30)).forEach((e) => info('t', { id: 'te' + e.id, ico: '📝', title: `${staffName(e.author)} wrote about ${stuOf(c, e.sid).info.name}`, sub: e.text, date: e.date, go: 'ct-student' }));
+      (DB.books || []).filter((b) => b.classId === c.id && b.by === 'staff' && b.staff !== p.staff).forEach((b) => info('t', { id: 'lb' + b.id, ico: '📚', title: `${staffName(b.staff)} logged “${b.title}” for ${stuOf(c, b.sid).info.name}`, date: b.date, go: 'ct-books' }));
+      DB.exams.filter((x) => syncOf(x.id, c.id).state === 'confirmed').forEach((x) => info('e', { id: 'ex' + x.id, ico: '📊', title: `${x.name} marks confirmed for ${clsLabel(c)}`, sub: `from ${syncOf(x.id, c.id).via}`, date: syncOf(x.id, c.id).at, go: 'ct-student' }));
+    }
+    else if (r === 'st') {
+      const L = myClasses();
+      const rq = DB.requests.filter((x) => x.owner === p.staff && x.status === 'open');
+      if (rq.length) todo('t', { id: 'rq', ico: '⏰', title: `${plural(rq.length, 'reminder')} from class teachers`, sub: rq.map((x) => `${stuOf(clsById(x.classId), x.sid).info.name}: ${x.what}`).join(' · '), go: 'st-req', n: rq.length });
+      L.forEach((c) => c.acts.filter((a) => mySubjects(c).includes(a.subject)).forEach((a) => { const n = c.students.filter((s) => !teacherAssessed(c, a, s)).length; if (n) todo('e', { id: 'as' + c.id + a.id, ico: '🧩', title: `${plural(n, 'student')} not assessed · ${a.title}`, sub: clsLabel(c), go: 'st-acts', n }); }));
+      L.forEach((c) => DB.exams.filter((x) => x.hpc && syncOf(x.id, c.id).state === 'confirmed').forEach((x) => { const subs = mySubjects(c); const n = c.students.filter((s) => subs.some((sb) => (s.exm || {})[x.id] && !((s.subRemarks || {})[x.id + '|' + sb]))).length; if (n) todo('e', { id: 'rm' + c.id + x.id, ico: '📊', title: `${x.name} marks are in · add remarks`, sub: `${clsLabel(c)}: ${n}`, go: 'st-marks', n, stack: 'rm' + x.id, stackSub: (k, tot) => `${plural(tot, 'student')} without a remark · ${k}` }); }));
+      DB.entries.filter((e) => e.author === p.staff && e.status === 'held').forEach((e) => todo('t', { id: 'held' + e.id, ico: '↩️', title: 'A class teacher sent back your moment', sub: e.reason, go: 'st-anec' }));
+    }
+    else if (r === 'os') {
+      DB.entries.filter((e) => e.author === p.staff && e.status === 'held').forEach((e) => todo('t', { id: 'held' + e.id, ico: '↩️', title: `${staffName(clsById(e.classId).ct)} sent back your moment`, sub: e.reason, go: 'os-mine' }));
+      DB.entries.filter((e) => e.author === p.staff && e.status === 'approved').forEach((e) => info('t', { id: 'ok' + e.id, ico: '✅', title: `${staffName(clsById(e.classId).ct)} approved your moment about ${stuOf(clsById(e.classId), e.sid).info.name}`, date: e.date, go: 'os-mine' }));
+    }
+    else if (r === 'principal') {
+      const all = DB.classes.flatMap((c) => c.students);
+      const ready = all.filter((s) => s.hpc.state === 'approved').length; if (ready) todo('e', { id: 'rel', ico: '🚀', title: `${plural(ready, 'card')} ready to release`, sub: 'Approved by class teachers', go: 'pr-release', n: ready });
+      const esc2 = DB.requests.filter((x) => x.status === 'open' && (x.escalated || x.due < TODAY)); if (esc2.length) todo('t', { id: 'esc', ico: '⚠️', title: `${plural(esc2.length, 'escalation')}`, sub: 'Entries ignored past the deadline', go: 'pr-esc', n: esc2.length });
+      info('e', { id: 'wk' + weekOf(TODAY), ico: '📈', title: 'Weekly completion summary', sub: DB.classes.map((c) => `${clsLabel(c)} ${classPct(c)}%`).join(' · '), date: weekOf(TODAY), go: 'pr-home' });
+    }
+    else if (r === 'schooladmin') {
+      DB.classes.forEach((c) => DB.exams.forEach((x) => { const y = syncOf(x.id, c.id); if (y.state === 'ready') todo('e', { id: 'rd' + x.id + c.id, ico: '⬇️', title: `${x.name} is published in iAspire`, sub: `${clsLabel(c)} · pull and check it`, go: 'sa-marks', stack: 'rd' + x.id }); if (y.state === 'review') todo('e', { id: 'rv' + x.id + c.id, ico: '🔍', title: `${x.name} pulled · waiting for your check`, sub: clsLabel(c), go: 'sa-marks', stack: 'rv' + x.id }); }));
+      DB.exams.forEach((x) => { const L = DB.classes.filter((c) => syncOf(x.id, c.id).state === 'confirmed'); if (L.length) info('e', { id: 'cf' + x.id + L.length, ico: '📊', title: `${x.name} confirmed for ${plural(L.length, 'division')}`, sub: L.map(clsLabel).join(', '), date: L.map((c) => syncOf(x.id, c.id).at).sort().pop(), go: 'sa-marks' }); });
+    }
+    else if (r === 'edubrisk') {
+      const inc = (DB.repo || []).filter((it) => !it.lo || !(it.acts || []).length);
+      if (inc.length) todo('e', { id: 'repo', ico: '🧭', title: `${plural(inc.length, 'repository item')} need details`, sub: 'Learning outcome or activities missing', go: 'eb-repo', n: inc.length });
+      DB.schools.filter((x) => x.status === 'validation').forEach((x) => todo('e', { id: 'sv' + x.id, ico: '🧾', title: `${x.name}: workbook needs validation`, sub: x.note, go: 'eb-schools' }));
+    }
+    /* stack repeats (e.g. one exam across several divisions) into one line */
+    const out = []; T.forEach((x) => { const k = x.stack; const ex = k && out.find((y) => y.stack === k); if (ex) { ex.n = (ex.n || 1) + (x.n || 1); ex.parts.push(x.sub); } else out.push(Object.assign({ parts: [x.sub] }, x)); });
+    out.forEach((x) => { if (x.stackSub && x.parts.length > 1) x.sub = x.stackSub(x.parts.map((y) => y.replace(/: \d+$/, '')).join(', '), x.n); else if (x.stackSub) x.sub = x.stackSub(x.parts[0].replace(/: \d+$/, ''), x.n); });
+    const S = seenSet(); I.forEach((x) => { x.unseen = !S[x.id]; });
+    I.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    return { todo: out, info: I };
+  }
+  window.hpcNotes = notesFor;
+
+  /* ---------- the panel ---------- */
+  VIEW.nt = VIEW.nt || { open: false, tab: null };
+  const card = (x, role) => `<button class="ntc${x.todo ? ' todo' : ''}${x.unseen ? ' new' : ''}" data-ntgo="${x.go || ''}" style="--sc:${SRC[x.src][1]}"><span class="nti">${x.ico || '•'}</span><span class="ntb"><b>${esc(x.title)}</b>${x.sub ? `<small>${esc(String(x.sub).slice(0, 140))}${String(x.sub).length > 140 ? '…' : ''}</small>` : ''}${x.date ? `<em>${fmtD(x.date)}</em>` : ''}</span>${x.n > 1 ? `<span class="ntn">${x.n}</span>` : ''}${x.todo ? '<span class="ntgo">Open ›</span>' : ''}</button>`;
+  function digest(list, role) {
+    /* parents: one card per source per week */
+    const W = {}; list.forEach((x) => { const k = weekOf(x.date); (W[k] = W[k] || []).push(x); });
+    return Object.keys(W).sort().reverse().map((k) => { const L = W[k], end = dd(k); end.setDate(end.getDate() + 6); const unseen = L.some((x) => x.unseen);
+      return `<div class="ntd${unseen ? ' new' : ''}"><div class="ntdh"><b>Week of ${fmtD(k)}</b><span>${plural(L.length, 'update')}</span></div>${L.map((x) => `<button class="ntdl" data-ntgo="${x.go}"><span>${x.ico}</span><span><b>${esc(x.title)}</b>${x.sub ? ` · ${esc(String(x.sub).slice(0, 90))}${String(x.sub).length > 90 ? '…' : ''}` : ''}</span></button>`).join('')}</div>`; }).join('');
+  }
+  function panel() {
+    const p = P(), N = window.hpcNotes(p), role = p.role;
+    const per = (k) => ({ todo: N.todo.filter((x) => x.src === k), info: N.info.filter((x) => x.src === k) });
+    const tabs = ['t', 'c', 'e'];
+    if (VIEW.nt.who !== p.key) { VIEW.nt.who = p.key; VIEW.nt.tab = null; }
+    let tab = VIEW.nt.tab; if (!tabs.includes(tab)) tab = ['student', 'parent'].includes(role) ? 't' : (tabs.find((k) => per(k).todo.length) || tabs[0] || 't');
+    VIEW.nt.tab = tab;
+    const X = per(tab), cap = 6, shown = X.info.slice(0, cap);
+    return `<div class="ntp-h"><div><b>Notifications</b><small>Holistic Progress Card · in-app only</small></div><button class="ntx" data-ntclose="1" aria-label="Close">×</button></div>
+      <div class="ntt">${tabs.map((k) => { const P2 = per(k), n = P2.todo.length, u = P2.info.filter((x) => x.unseen).length; return `<button data-nttab="${k}" aria-current="${k === tab}" style="--sc:${SRC[k][1]}"><i></i>${srcLabel(k, role)}${n ? `<span class="cnt">${n}</span>` : u ? '<span class="ntdot"></span>' : ''}</button>`; }).join('')}</div>
+      <div class="ntbody">${X.todo.length ? `<div class="nts">To do <span>· clears itself when done</span></div>${X.todo.map((x) => card(x, role)).join('')}` : ''}
+        ${X.info.length ? `<div class="nts">${role === 'parent' ? 'Weekly digest' : 'New'}</div>${role === 'parent' ? digest(X.info, role) : shown.map((x) => card(x, role)).join('')}${role !== 'parent' && X.info.length > cap ? `<div class="ntm">${X.info.length - cap} older · ${['student'].includes(role) ? 'all of them stay in your Year Story' : 'kept for 30 days'}</div>` : ''}` : ''}
+        ${!X.todo.length && !X.info.length ? `<div class="nte">Nothing new here yet.</div>` : ''}</div>
+      <div class="ntf"><span><i style="background:${SRC.t[1]}"></i>Teachers</span><span><i style="background:${SRC.c[1]}"></i>${srcLabel('c', role)}</span><span><i style="background:${SRC.e[1]}"></i>EduBrisk</span><span class="sp"></span><span>Assignments and tests: Test Module · Memory Chime: separate</span></div>`;
+  }
+  function markSeen() { if (!VIEW.nt.open) return; const N = window.hpcNotes(P()), S = seenSet(); N.info.filter((x) => x.src === VIEW.nt.tab).forEach((x) => { S[x.id] = 1; }); }
+  function paint() {
+    if (!SESSION) return;
+    let el = $('#ntPanel'); if (!el) { el = document.createElement('div'); el.id = 'ntPanel'; document.body.appendChild(el); }
+    el.hidden = !VIEW.nt.open; if (VIEW.nt.open) el.innerHTML = panel();
+    const b = $('#bell'); if (!b) return;
+    const N = window.hpcNotes(P()), n = N.todo.length, u = N.info.some((x) => x.unseen);
+    b.hidden = false; b.innerHTML = `🔔${n ? `<span class="cnt">${n}</span>` : u ? '<span class="ntdot b"></span>' : ''}`; b.title = `${plural(n, 'thing')} to do`;
+    const bb = $('#bellBox'); if (bb) bb.hidden = true;
+  }
+  const _render = render;
+  render = function () { _render(); paint(); };
+
+  /* ---------- dashboard card (frontend home) ---------- */
+  const _board = hpcBoard;
+  hpcBoard = function () {
+    const p = P(), N = window.hpcNotes(p), role = p.role;
+    const tile = (k) => { const T = N.todo.filter((x) => x.src === k), I = N.info.filter((x) => x.src === k), u = I.filter((x) => x.unseen).length, top = T[0] || I[0];
+      return `<button class="ndt" data-ntopen="${k}" style="--sc:${SRC[k][1]}"><span class="ndh"><i></i>${srcLabel(k, role)}</span><b>${T.length ? `${T.length} to do` : u ? `${u} new` : '—'}</b><small>${top ? esc(top.title) : 'Nothing new'}</small></button>`; };
+    const due = N.todo[0];
+    return _board() + `<div class="ndash"><div class="ndash-h"><b>HPC updates</b>${due ? `<span>Due: ${esc(due.title)}</span>` : '<span>Nothing due</span>'}</div><div class="ndash-g">${['t', 'c', 'e'].map(tile).join('')}</div></div>`;
+  };
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', (e) => {
+    if (!SESSION) return;
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'bell') { e.stopImmediatePropagation(); e.preventDefault(); VIEW.nt.open = !VIEW.nt.open; if (VIEW.nt.open) { paint(); markSeen(); } else paint(); return; }
+    if (d.nttab) { e.stopImmediatePropagation(); VIEW.nt.tab = d.nttab; paint(); markSeen(); return; }
+    if (d.ntclose) { e.stopImmediatePropagation(); VIEW.nt.open = false; paint(); return; }
+    if (d.ntopen) { e.stopImmediatePropagation(); VIEW.nt.open = true; VIEW.nt.tab = d.ntopen; paint(); markSeen(); return; }
+    if (d.ntgo !== undefined) { e.stopImmediatePropagation(); VIEW.nt.open = false; if (d.ntgo) { VIEW.page = d.ntgo; render(); window.scrollTo(0, 0); } else paint(); }
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && VIEW.nt && VIEW.nt.open) { VIEW.nt.open = false; paint(); } });
+})();
+
+/* =====================================================================
+   ext4 · (1) students and parents are told only about approved or released HPC parts
+          (2) only the HOD can delete curriculum repository items
+          (3) Preparatory: one rubric table with the teacher's tick, no separate tick page table
+   ===================================================================== */
+(function () {
+  /* ---------- 1 · notifications for students and parents: approved / released only ---------- */
+  const _notes = window.hpcNotes;
+  const keep = (x) => /^(m|b|ap)/.test(x.id) || (x.id === 'relreleased');
+  window.hpcNotes = function (p) {
+    const N = _notes(p);
+    if (p.role === 'student' || p.role === 'parent') {
+      N.info = N.info.filter(keep);
+      if (p.role === 'student') N.todo = [];
+      else N.todo = N.todo.filter((x) => x.id === 'pcard' || /^rq/.test(x.id)); /* the parent card is the parent's own to fill */
+    }
+    return N;
+  };
+
+  /* ---------- 2 · repository: HOD-only delete ---------- */
+  DB.beUsers = [{ id: 'anjali', name: 'Anjali R', role: 'Onboarding team' }, { id: 'meera', name: 'Dr Meera Krishnan', role: 'HOD · Academics', hod: true }, { id: 'sanjay', name: 'Sanjay V', role: 'Content team' }];
+  VIEW.beUser = VIEW.beUser || 'anjali';
+  const beUser = () => DB.beUsers.find((u) => u.id === VIEW.beUser);
+  const _repo = PAGES['eb-repo'];
+  PAGES['eb-repo'] = () => {
+    let h = _repo(); const u = beUser();
+    const sw = `<div class="fbar" style="align-items:center"><label class="fsel"><span>Signed in as (demo switch)</span><select data-beuser="1">${DB.beUsers.map((x) => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)} · ${esc(x.role)}</option>`).join('')}</select></label>
+      <span class="note">${u.hod ? 'As HOD you can delete competencies.' : 'You can add and edit. Only the HOD can delete a competency.'}</span></div>`;
+    if (!u.hod) h = h.replace(/ <button class="btn sm danger" data-rpdel="[^"]+">Delete<\/button>/g, '');
+    const i = h.indexOf('<div class="tiles">'); return i > 0 ? h.slice(0, i) + sw + h.slice(i) : sw + h;
+  };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset && t.dataset.beuser) { VIEW.beUser = t.value; render(); } });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.rpdel && !beUser().hod) { e.stopImmediatePropagation(); toast('Only the HOD can delete a competency'); } }, true);
+
+  /* ---------- 3 · Preparatory: rubric and teacher's tick in one table ---------- */
+  let CUR = null;
+  const _fpN = fpNcert;
+  fpNcert = function (s) { CUR = s; try { return _fpN(s); } finally { CUR = null; } };
+  const _fw = fpFramework;
+  fpFramework = function (cls, a, first) {
+    let h = _fw(cls, a, first);
+    if (cls.stage !== 'preparatory' || !CUR) return h;
+    const as = CUR.as[a.id] || {}, i = h.indexOf('<table><tr><th colspan="4" class="oh ctr">ASSESSMENT RUBRIC</th>'); if (i < 0) return h;
+    const j = h.indexOf('</table>', i) + 8;
+    const rub = (ab, k) => esc(((a.rub || {})[ab] || {})[k] || '');
+    const tbl = `<table><tr><th colspan="4" class="oh ctr">ASSESSMENT RUBRIC AND TEACHER’S FEEDBACK</th></tr><tr class="pe2 ctr"><th style="width:90px">Abilities</th><th>Beginner</th><th>Proficient</th><th>Advanced</th></tr>
+      ${ABIL.map((ab) => `<tr style="height:50px"><td class="b pe">${ab}</td>${['B', 'P', 'A'].map((k, n) => { const on = fpLevel(as, ab) === n + 1; return `<td style="font-size:9.4px;${on ? 'background:#EEF4FF;' : ''}"><div style="display:flex;gap:6px;align-items:flex-start">${CB(on)}<span class="v">${rub(ab, k)}</span></div></td>`; }).join('')}</tr>`).join('')}</table>`;
+    h = h.slice(0, i) + tbl + h.slice(j);
+    return h.replace(/Tick the relevant performance level based on the individual student’s performance for each ability for this activity\./, 'The teacher ticks (✓) the box for the level each ability reached in this activity.');
+  };
+  const _tp = fpTeacherP;
+  fpTeacherP = function (s, a) {
+    const h = _tp(s, a), i = h.indexOf('<table><tr><th colspan="4" class="oh ctr" style="font-size:13px">Teacher’s Feedback</th>');
+    if (i < 0) return h;
+    const k = h.indexOf('to indicate the performance level of each ability.</div>', i); if (k < 0) return h;
+    const end = k + 'to indicate the performance level of each ability.</div>'.length;
+    return h.slice(0, i) + '' + h.slice(end);
+  };
+})();
+
+</script>
 </body>
 </html>
