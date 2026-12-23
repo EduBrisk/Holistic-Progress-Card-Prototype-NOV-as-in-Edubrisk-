@@ -3783,6 +3783,7 @@ h3.sech{margin:18px 0 6px;font-size:15px}
 .cofin em{color:#64748B;font-size:9.5px}
 table.cotab{table-layout:fixed;width:100%}
 table.cotab td,table.cotab th{white-space:normal !important;overflow-wrap:anywhere;vertical-align:top}
+.picksub{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748B;margin:12px 0 6px}
 </style>
 <script>
 /* =====================================================================
@@ -4848,6 +4849,27 @@ table.cotab td,table.cotab th{white-space:normal !important;overflow-wrap:anywhe
     else if (d.strand) { const [cid, sub, k] = pair(d.strand), c = clsById(cid); SD(c, sub)[k] = t.value; DB.requests.forEach((r) => { if (r.classId === cid && r.key === `${sub}::${k}` && r.status === 'open') { if (t.value) r.owner = t.value; else { r.status = 'reason'; r.reason = 'Strand no longer offered in this division'; } } });
       toast(t.value ? `${k} in ${clsLabel(c)}: ${staffName(t.value)} · earlier activities stay with their owner` : `${k} not offered in ${clsLabel(c)}`); rerender(); }
   });
+})();
+/* admin view picker: frontend people grouped by role so co-curricular teachers and support staff are easy to find */
+(function () {
+  const GROUPS = [['Leadership', (x) => x.role === 'principal'], ['Class teachers', (x) => x.role === 'ct'],
+    ['Subject teachers', (x) => x.role === 'st' && !['lata', 'arun', 'kavitha', 'divya', 'jose'].includes(x.staff)],
+    ['Co-curricular teachers · music, dance, art, yoga, PE', (x) => x.role === 'st' && ['lata', 'arun', 'kavitha', 'divya', 'jose'].includes(x.staff)],
+    ['Support staff · librarian, counsellor, coach, special educator, club', (x) => x.role === 'os'],
+    ['Students', (x) => x.role === 'student'], ['Parents', (x) => x.role === 'parent']];
+  const card = (x) => `<button class="pickc${x.key === P().key ? ' on' : ''}" data-pickas="${x.key}"><b>${esc(personName(x))}</b><span>${esc(roleOf(x))}${x.classId ? ' · ' + clsLabel(clsById(x.classId)) : ''}</span></button>`;
+  openPick = function () {
+    const fe = PERSONAS.filter((x) => IFACE(x.role) === 'frontend');
+    $('#pickBody').innerHTML = `<div class="pickgrp"><h4>${IFACE_NAME.frontend}</h4>${GROUPS.map(([t, f]) => { const L = fe.filter(f); return L.length ? `<div class="picksub">${t}</div><div class="pickgrid">${L.map(card).join('')}</div>` : ''; }).join('')}</div>` +
+      ['schooladmin', 'backend'].map((ifc) => `<div class="pickgrp"><h4>${IFACE_NAME[ifc]}</h4><div class="pickgrid">${PERSONAS.filter((x) => IFACE(x.role) === ifc).map(card).join('')}</div></div>`).join('');
+    $('#pick').hidden = false;
+  };
+  /* the Switch view list, grouped the same way */
+  const _syncSel = () => { const s = $('#asSel'); if (!s || !SESSION || !SESSION.admin) return; const fe = PERSONAS.filter((x) => IFACE(x.role) === 'frontend');
+    s.innerHTML = GROUPS.map(([t, f]) => `<optgroup label="${t}">${fe.filter(f).map((x) => `<option value="${x.key}">${esc(x.label)}</option>`).join('')}</optgroup>`).join('') + ['schooladmin', 'backend'].map((ifc) => `<optgroup label="${IFACE_NAME[ifc]}">${PERSONAS.filter((x) => IFACE(x.role) === ifc).map((x) => `<option value="${x.key}">${esc(x.label)}</option>`).join('')}</optgroup>`).join('');
+    s.value = P().key; s.dataset.grouped = '1'; };
+  const _r = render; render = function () { _r(); const s = $('#asSel'); if (s && !s.dataset.grouped) _syncSel(); else if (s && SESSION) s.value = P().key; };
+  document.addEventListener('click', (e) => { if (e.target.closest('#bLogin') || e.target.closest('#bOut')) { const s = $('#asSel'); if (s) delete s.dataset.grouped; } }, true);
 })();
 
 </script>
